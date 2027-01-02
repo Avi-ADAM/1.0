@@ -1129,7 +1129,7 @@
   }
   .le-bar {
     position: sticky;
-    bottom: 0;
+    bottom: var(--foot-now);
     z-index: 5;
     background: rgb(var(--surface-rgb));
     border: 1px solid var(--surface-line);

@@ -15,10 +15,12 @@
     "hideKey": "Hide",
     "algo": "Algorithm",
     "createdAt": "Created at",
-    "signedEvents": "Your signed events",
     "retry": "Retry",
-    "backToMe": "Back to profile",
     "nothing": "- no data -"
+  },
+  "security": {
+    "title": "Security & devices",
+    "intro": "Who can sign as you, and from which devices. If a device is lost, this is where to take care of it."
   },
   "income": {
     "title": "What I have earned here",
@@ -147,7 +149,8 @@
     "show": {
       "all": "All",
       "work": "Work",
-      "resources": "Resources"
+      "resources": "Resources",
+      "shifts": "Shifts"
     },
     "whichResource": "Which resource to show",
     "allResources": "All resources",
@@ -192,7 +195,8 @@
       "resources": "resources with rikmas",
       "mine": "my list of resources",
       "received": "money received",
-      "ledger": "loans and blocked dates"
+      "ledger": "loans and blocked dates",
+      "shifts": "coming shifts"
     },
     "block": {
       "open": "Block dates",

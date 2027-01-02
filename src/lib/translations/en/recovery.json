@@ -73,7 +73,7 @@
     "refresh": "Refresh",
     "complete": "Finish recovery & register this device",
     "done": "Device registered. Your rikma partners will share the keys with it the next time the encrypted data is opened.",
-    "noGuardians": "This account has no guardians in force. You can use a chain reset on the devices page.",
+    "noGuardians": "This account has no guardians in force. You can use a chain reset, at the bottom of this page.",
     "protested": "An old device of this account objected to the recovery. Guardians need to approve again."
   },
   "error": "Something went wrong: {{reason}}",

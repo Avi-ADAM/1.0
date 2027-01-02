@@ -181,11 +181,11 @@ export const ROUTED = {
     // the settings page — both live under /me, so one gate covers them.
     // Plus its public copy at /mcp — the connector's documentation URL.
     mcp: at('/me', '/mcp'),
-    // T9 social recovery: the settings page under /me (plus the banner on the
-    // settings page and on /me/devices), and the banner on onboarding's last step.
+    // T9 social recovery: its part of /me/settings/security, the row that leads
+    // there from the settings page, and the banner on onboarding's last step.
     recovery: at('/me', '/onboard'),
-    // /me/devices — T7 pairing, revocation, chain reset.
-    devices: at('/me/devices'),
+    // /me/settings/security — T7 pairing, revocation, chain reset.
+    devices: at('/me/settings/security'),
     // Archive/edit proposals surface as lev cards and on the rikma's object pages.
     archive: at('/lev', /\/moach\/[^/]+/),
     // A rikma's address & public look (PLAN_RIKMA_SUBDOMAINS): its public page at

@@ -15,7 +15,7 @@
   type Props = {
     /** Compact = dot + label; expanded adds the device pubkey fingerprint */
     expanded?: boolean;
-    /** Optional href to a details page (e.g., /me/identity) */
+    /** Optional href to a details page (e.g., /me/settings/security) */
     href?: string;
     /** RTL caption language override; defaults to Hebrew */
     lang?: 'he' | 'en';

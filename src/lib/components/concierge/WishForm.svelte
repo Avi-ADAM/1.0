@@ -10,6 +10,7 @@
   import { fade } from 'svelte/transition';
   import '$lib/styles/concierge.css';
   import { goto, replaceState } from '$app/navigation';
+  import { page } from '$app/state';
   import { toast } from 'svelte-sonner';
   import {
     clearGuestDraft,
@@ -1672,7 +1673,8 @@
         <span class="hdr-sub hide-xs">{$t('concierge.new.brandSub')}</span>
       </div>
     </div>
-    <nav class="hdr-nav hide-sm">
+    <!-- A member has these in the site's menu. A guest still sees what is inside, and is told how to get there. -->
+    {#if anon || !page.data.twoSides}<nav class="hdr-nav hide-sm">
       <a
         href="/lev"
         class="nav-lnk"
@@ -1698,7 +1700,7 @@
         onclick={(e) => navGuard(e, '/moach', $t('concierge.new.nav.moach'))}
         >{$t('concierge.new.nav.moach')}</a
       >
-    </nav>
+    </nav>{/if}
     <div class="hdr-right">
       {#if anon}
         <button

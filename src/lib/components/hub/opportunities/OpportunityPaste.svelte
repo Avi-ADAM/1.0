@@ -44,16 +44,16 @@
   }
 </script>
 
-<section class="rounded-2xl bg-white/5 border border-white/10 p-4">
+<section class="rounded-2xl bg-night-card/5 border border-night-line/10 p-4">
   <h2 class="text-sm font-bold">{$t('hub.opps.paste.title')}</h2>
-  <p class="mt-1 text-xs text-white/60">{$t('hub.opps.paste.sub')}</p>
+  <p class="mt-1 text-xs text-night-ink/60">{$t('hub.opps.paste.sub')}</p>
   <textarea
     bind:value={text}
     rows="4"
     maxlength="4000"
     dir="auto"
     placeholder={$t('hub.opps.paste.textPh')}
-    class="mt-3 w-full rounded-xl bg-black/20 border border-white/10 p-3 text-sm text-white placeholder:text-white/40"
+    class="mt-3 w-full rounded-xl bg-night-well/20 border border-night-line/10 p-3 text-sm text-night-ink placeholder:text-night-ink/40"
   ></textarea>
   <input
     bind:value={url}
@@ -61,15 +61,15 @@
     dir="ltr"
     inputmode="url"
     placeholder={$t('hub.opps.paste.urlPh')}
-    class="mt-2 w-full rounded-xl bg-black/20 border border-white/10 px-3 py-2 text-sm text-white placeholder:text-white/40"
+    class="mt-2 w-full rounded-xl bg-night-well/20 border border-night-line/10 px-3 py-2 text-sm text-night-ink placeholder:text-night-ink/40"
   />
   <div class="mt-3 flex items-center gap-3">
     <button
       type="button"
       disabled={busy || (!text.trim() && !url.trim())}
-      class="text-sm font-bold rounded-full px-4 py-2 bg-white text-bluesun disabled:opacity-40"
+      class="text-sm font-bold rounded-full px-4 py-2 bg-night-on text-night disabled:opacity-40"
       onclick={add}
     >{busy ? $t('hub.opps.paste.adding') : $t('hub.opps.paste.add')}</button>
-    {#if note}<span class="text-xs text-white/70" role="status">{note}</span>{/if}
+    {#if note}<span class="text-xs text-night-ink/70" role="status">{note}</span>{/if}
   </div>
 </section>

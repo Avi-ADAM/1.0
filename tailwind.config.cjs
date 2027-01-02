@@ -40,7 +40,7 @@ const config = {
     extend: {
       fontFamily: {
         'rubik': ['Rubik', 'sans-serif'],
-        'litt': ['Bellefair', 'Gan']
+        'litt': ['var(--litt-font, Bellefair)', 'Gan']
       },
       backgroundImage: {
         goldGrad:
@@ -118,6 +118,20 @@ const config = {
         surfaceInk: 'rgb(var(--surface-ink-rgb) / <alpha-value>)',
         surfaceMuted: 'rgb(var(--surface-muted-rgb) / <alpha-value>)',
         surfaceLine: 'var(--surface-line)',
+        // A page drawn in light ink on a dark ground (/hub, /forum): the ground, its ink, a wash and
+        // a hairline of it, a card, a field, what is chosen, and the gold. By day in Business the
+        // same names are the cream page, slate, white cards and blue: `--night-*` in app.postcss,
+        // where a `-min` is how solid a faint one has to be there.
+        night: {
+          DEFAULT: 'rgb(var(--night-rgb) / <alpha-value>)',
+          ink: 'rgb(var(--night-ink-rgb) / max(<alpha-value>, var(--night-ink-min)))',
+          wash: 'rgb(var(--night-wash-rgb) / <alpha-value>)',
+          line: 'rgb(var(--night-line-rgb) / max(<alpha-value>, var(--night-card-min)))',
+          card: 'rgb(var(--night-card-rgb) / max(<alpha-value>, var(--night-card-min)))',
+          well: 'rgb(var(--night-well-rgb) / max(<alpha-value>, var(--night-card-min)))',
+          on: 'rgb(var(--night-on-rgb) / <alpha-value>)',
+          gold: 'rgb(var(--night-gold-rgb) / max(<alpha-value>, var(--night-ink-min)))'
+        },
         neww: 'var(--neww)',
         lturk: 'var(--lturk)',
         mturk: 'var(--mturk)',
@@ -247,6 +261,7 @@ const config = {
       // הוספת variants עבור personal ו-business
       addVariant('personal', '.personal &');
       addVariant('business', '.business &');
+      addVariant('business-day', 'html.business:not(.dark) &');
 
       // variants עם מצבים נוספים
       addVariant('personal-hover', '.personal &:hover');

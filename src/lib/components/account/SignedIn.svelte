@@ -11,6 +11,8 @@
     addPasskey, disconnect, listPasskeys, listSessions, passkeysHere, removePasskey, type Passkey, type Session
   } from '$lib/auth/account';
   import { revokeDevice } from '$lib/client/devicePairing';
+  import SettingsSection from '$lib/components/settings/SettingsSection.svelte';
+  import { btnPrimary, btnSecondary, field } from '$lib/components/settings/ui.js';
 
   let sessions = $state.raw<Session[] | null>(null);
   let passkeys = $state.raw<Passkey[] | null>(null);
@@ -68,67 +70,53 @@
 </script>
 
 {#if sessions}
-  <section class="space-y-3 rounded-xl border p-4">
-    <h2 class="font-semibold">{$t('devices.sessions.title')}</h2>
-    <p class="text-xs text-zinc-500">{$t('devices.sessions.hint')}</p>
-    <ul class="space-y-2">
-      {#each sessions as s (s.id)}
-        <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2 text-sm">
-          <span class="font-medium" dir="auto">{s.label ?? '?'}</span>
-          {#if s.current}
-            <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">{$t('devices.sessions.current')}</span>
-          {/if}
-          <span class="text-xs text-zinc-500">
-            {$t(`devices.sessions.how.${s.how}`)} · {$t('devices.sessions.seen')}
-            {day.format(s.seenAt)}
-          </span>
-          {#if !s.current}
-            <button
-              type="button"
-              class="ms-auto rounded-lg border border-rose-300 px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 disabled:opacity-40"
-              disabled={busy}
-              onclick={() => close({ id: s.id })}>{$t('devices.sessions.disconnect')}</button
-            >
-          {/if}
-        </li>
-      {/each}
-    </ul>
+  <SettingsSection id="sessions" icon="🚪" title={$t('devices.sessions.title')} desc={$t('devices.sessions.hint')}>
+    {#each sessions as s (s.id)}
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 md:px-5">
+        <bdi class="font-medium">{s.label ?? '?'}</bdi>
+        {#if s.current}
+          <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-sm text-emerald-800">{$t('devices.sessions.current')}</span>
+        {/if}
+        <span class="text-sm text-surfaceMuted">
+          {$t(`devices.sessions.how.${s.how}`)} · {$t('devices.sessions.seen')}
+          {day.format(s.seenAt)}
+        </span>
+        {#if !s.current}
+          <button type="button" class="{btnSecondary} ms-auto" disabled={busy} onclick={() => close({ id: s.id })}>
+            {$t('devices.sessions.disconnect')}
+          </button>
+        {/if}
+      </div>
+    {/each}
     {#if sessions.some((s) => !s.current)}
-      <button type="button" class="rounded-lg border px-3 py-1 text-sm disabled:opacity-40" disabled={busy} onclick={() => close({ others: true })}>
-        {$t('devices.sessions.disconnectOthers')}
-      </button>
+      <div class="px-4 py-3 md:px-5">
+        <button type="button" class={btnSecondary} disabled={busy} onclick={() => close({ others: true })}>
+          {$t('devices.sessions.disconnectOthers')}
+        </button>
+      </div>
     {/if}
-  </section>
+  </SettingsSection>
 {/if}
 
 {#if passkeys && (canAdd || passkeys.length)}
-  <section class="space-y-3 rounded-xl border p-4">
-    <h2 class="font-semibold">{$t('devices.passkeys.title')}</h2>
-    <p class="text-xs text-zinc-500">{$t('devices.passkeys.hint')}</p>
-    {#if passkeys.length}
-      <ul class="space-y-2">
-        {#each passkeys as p (p.id)}
-          <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2 text-sm">
-            <span class="font-medium" dir="auto">{p.label ?? 'passkey'}</span>
-            {#if p.personKey}
-              <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">{$t('devices.passkeys.person')}</span>
-            {/if}
-            <span class="text-xs text-zinc-500">
-              {#if p.usedAt}{$t('devices.sessions.seen')} {day.format(p.usedAt)}{:else}{$t('devices.passkeys.unused')}{/if}
-            </span>
-            <button
-              type="button"
-              class="ms-auto rounded-lg border border-rose-300 px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 disabled:opacity-40"
-              disabled={busy}
-              onclick={() => remove(p)}>{$t('devices.passkeys.remove')}</button
-            >
-          </li>
-        {/each}
-      </ul>
-    {/if}
+  <SettingsSection id="passkeys" icon="👆" title={$t('devices.passkeys.title')} desc={$t('devices.passkeys.hint')}>
+    {#each passkeys as p (p.id)}
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 md:px-5">
+        <bdi class="font-medium">{p.label ?? 'passkey'}</bdi>
+        {#if p.personKey}
+          <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-sm text-emerald-800">{$t('devices.passkeys.person')}</span>
+        {/if}
+        <span class="text-sm text-surfaceMuted">
+          {#if p.usedAt}{$t('devices.sessions.seen')} {day.format(p.usedAt)}{:else}{$t('devices.passkeys.unused')}{/if}
+        </span>
+        <button type="button" class="{btnSecondary} ms-auto" disabled={busy} onclick={() => remove(p)}>
+          {$t('devices.passkeys.remove')}
+        </button>
+      </div>
+    {/each}
     {#if canAdd}
       <form
-        class="flex flex-wrap items-center gap-2"
+        class="flex flex-wrap items-center gap-2 px-4 py-3 md:px-5"
         onsubmit={(e) => {
           e.preventDefault();
           void add();
@@ -136,7 +124,7 @@
       >
         {#if askPassword}
           <input
-            class="w-56 rounded-lg border px-2 py-1 text-sm"
+            class="{field} !w-56"
             type="password"
             autocomplete="current-password"
             aria-label={$t('devices.passkeys.password')}
@@ -144,14 +132,14 @@
             bind:value={password}
           />
         {/if}
-        <button type="submit" class="rounded-lg bg-primary px-3 py-2 text-sm text-white disabled:opacity-40" disabled={busy || (askPassword && !password)}>
+        <button type="submit" class={btnPrimary} disabled={busy || (askPassword && !password)}>
           {$t('devices.passkeys.add')}
         </button>
       </form>
     {/if}
-  </section>
+  </SettingsSection>
 {/if}
 
 {#if note}
-  <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800" role="status">{note}</p>
+  <p class="rounded-xl border border-surfaceLine bg-surface p-4 text-surfaceInk" role="status">{note}</p>
 {/if}

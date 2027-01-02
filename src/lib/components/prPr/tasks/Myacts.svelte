@@ -1,7 +1,9 @@
 <script>
+  import EmptyDoors from '$lib/components/nav/EmptyDoors.svelte';
   import { nameOf } from '$lib/translation/memberName';
   import { toast } from 'svelte-sonner';
   import { updateTask } from '$lib/client/actionClient';
+  import { missionHref } from '$lib/notices/links';
   import { t, isRtl} from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   // ─── Props ───────────────────────────────────────────────────────────────────
@@ -105,7 +107,12 @@
     const groups = {};
     filteredActs().forEach((act) => {
       const key = act._missimaId;
-      if (!groups[key]) groups[key] = { name: act._missimaName, acts: [] };
+      if (!groups[key])
+        groups[key] = {
+          name: act._missimaName,
+          href: key && act._projectId ? missionHref(act._projectId, key) : null,
+          acts: []
+        };
       groups[key].acts.push(act);
     });
     return Object.values(groups);
@@ -160,26 +167,26 @@
   // ─── Helpers ──────────────────────────────────────────────────────────────────
   const priorityConfig = {
     red: {
-      border: 'border-rose-500',
-      bg: 'bg-rose-500/10',
+      border: 'border-rose-500 business-day:border-night-line',
+      bg: 'bg-rose-500/10 business-day:bg-white',
       badge: 'bg-rose-500 text-white',
       dot: 'bg-rose-500'
     },
     yellow: {
-      border: 'border-amber-400',
-      bg: 'bg-amber-400/10',
+      border: 'border-amber-400 business-day:border-night-line',
+      bg: 'bg-amber-400/10 business-day:bg-white',
       badge: 'bg-amber-400 text-black',
       dot: 'bg-amber-400'
     },
     green: {
-      border: 'border-emerald-400',
-      bg: 'bg-emerald-400/10',
+      border: 'border-emerald-400 business-day:border-night-line',
+      bg: 'bg-emerald-400/10 business-day:bg-white',
       badge: 'bg-emerald-400 text-black',
       dot: 'bg-emerald-400'
     },
     white: {
-      border: 'border-slate-400',
-      bg: 'bg-slate-400/5',
+      border: 'border-slate-400 business-day:border-night-line',
+      bg: 'bg-slate-400/5 business-day:bg-white',
       badge: 'bg-slate-300 text-slate-800',
       dot: 'bg-slate-400'
     }
@@ -213,23 +220,23 @@
 <!-- ═══════════════════════════════════════════════════════════ TEMPLATE ══ -->
 
 <div
-  class="my-acts-root min-h-screen bg-[#0c0c14] dark:bg-[#0c0c14] text-slate-100 pb-24"
+  class="my-acts-root min-h-screen bg-[#0c0c14] text-slate-100 business-day:text-slate-800 business-day:bg-night pb-24"
   {dir}
 >
   <!-- ── Header ──────────────────────────────────────────────────────────── -->
   <header
-    class="sticky top-0 z-30 bg-[#0c0c14]/90 backdrop-blur-md border-b border-white/5 px-4 pt-safe"
+    class="sticky top-0 z-30 bg-[#0c0c14]/90 business-day:bg-night/90 backdrop-blur-md border-b border-night-line/5 px-4 pt-safe"
   >
     <div class="max-w-2xl mx-auto">
       <!-- Title row -->
       <div class="flex items-center justify-between py-3">
         <div>
           <h1
-            class="text-xl font-bold bg-gradient-to-r from-amber-400 to-rose-400 bg-clip-text text-transparent tracking-tight"
+            class="text-xl font-bold bg-gradient-to-r from-amber-400 to-rose-400 business:from-night-ink business:to-night-ink bg-clip-text text-transparent tracking-tight"
           >
             {$t('tasks.screenTitle')}
           </h1>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 business-day:text-slate-600 mt-0.5">
             {filteredActs().length}
             {$t('tasks.tasksCount')}
           </p>
@@ -239,8 +246,8 @@
           onclick={() => (groupByMission = !groupByMission)}
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-all
             {groupByMission
-            ? 'bg-amber-400/10 border-amber-400/40 text-amber-400'
-            : 'border-white/10 text-slate-400 hover:border-white/20'}"
+            ? 'bg-amber-400/10 border-amber-400/40 text-amber-400 business-day:text-amber-800'
+            : 'border-night-line/10 text-slate-400 business-day:text-slate-600 hover:border-night-line/20'}"
         >
           <svg
             class="w-3.5 h-3.5"
@@ -269,8 +276,8 @@
             onclick={() => (activeFilter = f)}
             class="shrink-0 px-3 py-1 rounded-full text-xs font-medium transition-all border
               {activeFilter === f
-              ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-black border-transparent shadow-lg shadow-amber-500/20'
-              : 'bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200'}"
+              ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-black business:from-barbi business:to-barbi business:text-gold border-transparent shadow-lg shadow-amber-500/20'
+              : 'bg-night-card/5 border-night-line/10 text-slate-400 business-day:text-slate-600 hover:border-night-line/20 hover:text-slate-200 business-day:hover:text-slate-800'}"
           >
             {$t('tasks.' + labels[f])}
           </button>
@@ -279,7 +286,7 @@
 
       <!-- Priority filter dots -->
       <div class="flex items-center gap-3 pb-3">
-        <span class="text-xs text-slate-500 shrink-0"
+        <span class="text-xs text-slate-500 business-day:text-slate-600 shrink-0"
           >{$t('tasks.priorityLabel')}:</span
         >
         {#each ['all', 'red', 'yellow', 'green', 'white'] as p}
@@ -293,15 +300,15 @@
             {#if p === 'all'}
               <span
                 class="text-xs {activePriority === 'all'
-                  ? 'text-amber-400'
-                  : 'text-slate-500'}">{$t('tasks.filterAll')}</span
+                  ? 'text-amber-400 business-day:text-amber-800'
+                  : 'text-slate-500 business-day:text-slate-600'}">{$t('tasks.filterAll')}</span
               >
             {:else}
               {@const cfg = priorityConfig[p]}
               <span
                 class="w-3 h-3 rounded-full border-2 transition-all {cfg.dot}
                 {activePriority === p
-                  ? 'scale-125 ring-2 ring-white/30'
+                  ? 'scale-125 ring-2 ring-night-ink/30'
                   : 'opacity-60'}"
               >
               </span>
@@ -312,7 +319,7 @@
         <!-- Sort -->
         <button
           onclick={() => (sortMode = sortMode === 'date' ? 'priority' : 'date')}
-          class="ms-auto text-xs text-slate-500 hover:text-slate-300 transition-colors flex items-center gap-1"
+          class="ms-auto text-xs text-slate-500 business-day:text-slate-600 hover:text-slate-300 business-day:hover:text-slate-800 transition-colors flex items-center gap-1"
         >
           <svg
             class="w-3 h-3"
@@ -334,8 +341,8 @@
             onclick={() => (selectedProject = 'all')}
             class="shrink-0 px-3 py-1 rounded-lg text-xs font-medium transition-all border
               {selectedProject === 'all'
-              ? 'bg-white/10 border-white/20 text-white'
-              : 'bg-white/5 border-white/5 text-slate-500 hover:border-white/10'}"
+              ? 'bg-night-wash/10 border-night-line/20 text-night-ink'
+              : 'bg-night-card/5 border-night-line/5 text-slate-500 business-day:text-slate-600 hover:border-night-line/10'}"
           >
             {$t('tasks.allProjects')}
           </button>
@@ -344,8 +351,8 @@
               onclick={() => (selectedProject = p.id)}
               class="shrink-0 px-3 py-1 rounded-lg text-xs font-medium transition-all border
                 {selectedProject === p.id
-                ? 'bg-amber-400/20 border-amber-400/40 text-amber-400'
-                : 'bg-white/5 border-white/5 text-slate-500 hover:border-white/10'}"
+                ? 'bg-amber-400/20 border-amber-400/40 text-amber-400 business-day:text-amber-800'
+                : 'bg-night-card/5 border-night-line/5 text-slate-500 business-day:text-slate-600 hover:border-night-line/10'}"
             >
               {p.name}
             </button>
@@ -361,8 +368,14 @@
     {#if filteredActs().length === 0}
       <div class="flex flex-col items-center justify-center py-24 text-center">
         <div class="text-5xl mb-4">🎉</div>
-        <p class="text-lg font-semibold text-slate-300">{$t('tasks.emptyState')}</p>
-        <p class="text-sm text-slate-500 mt-1">{$t('tasks.emptyStateDesc')}</p>
+        <p class="text-lg font-semibold text-slate-300 business-day:text-slate-800">{$t('tasks.emptyState')}</p>
+        <p class="text-sm text-slate-500 business-day:text-slate-600 mt-1">{$t('tasks.emptyStateDesc')}</p>
+        <EmptyDoors
+          doors={[
+            { href: '/me/offerings', name: $t('nav.room.missions') },
+            { href: '/timers', name: $t('nav.room.timers') }
+          ]}
+        />
       </div>
     {:else if groupByMission}
       <!-- ── Grouped view ── -->
@@ -370,14 +383,14 @@
         <section>
           <div class="flex items-center gap-2 px-1 mb-2">
             <div
-              class="w-1 h-4 rounded-full bg-gradient-to-b from-amber-400 to-rose-500"
+              class="w-1 h-4 rounded-full bg-gradient-to-b from-amber-400 to-rose-500 business:from-barbi business:to-barbi"
             ></div>
             <h2
-              class="text-xs font-semibold text-amber-400/80 uppercase tracking-wider"
+              class="text-xs font-semibold text-amber-400/80 business-day:text-amber-800 uppercase tracking-wider"
             >
-              {group.name}
+              {#if group.href}<a class="name-link text-amber-400/80 business-day:text-amber-800" href={group.href}>{group.name}</a>{:else}{group.name}{/if}
             </h2>
-            <span class="text-xs text-slate-600">({group.acts.length})</span>
+            <span class="text-xs text-slate-600 business:text-slate-400 business-day:text-slate-600">({group.acts.length})</span>
           </div>
           <div class="space-y-3">
             {#each group.acts as act (act.id)}
@@ -404,22 +417,22 @@
     aria-modal="true"
   >
     <div
-      class="w-full max-w-sm bg-[#16162a] border border-white/10 rounded-2xl p-6 shadow-2xl"
+      class="w-full max-w-sm bg-[#16162a] business-day:bg-white border border-night-line/10 rounded-2xl p-6 shadow-2xl"
       onclick={(e) => e.stopPropagation()}
     >
-      <p class="text-center text-lg font-semibold text-slate-100 mb-6">
+      <p class="text-center text-lg font-semibold text-slate-100 business-day:text-slate-800 mb-6">
         {$t('tasks.confirmMarkDone')}
       </p>
       <div class="flex gap-3">
         <button
           onclick={() => (confirmingDone = null)}
-          class="flex-1 py-3 rounded-xl border border-white/10 text-slate-400 hover:bg-white/5 transition-colors text-sm"
+          class="flex-1 py-3 rounded-xl border border-night-line/10 text-slate-400 business-day:text-slate-600 hover:bg-night-card/5 transition-colors text-sm"
         >
           {$t('tasks.cancel')}
         </button>
         <button
           onclick={() => busabe(confirmingDone)}
-          class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-black font-bold hover:opacity-90 transition-opacity text-sm"
+          class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-black business:from-barbi business:to-barbi business:text-gold font-bold hover:opacity-90 transition-opacity text-sm"
         >
           {$t('tasks.yes')} ✓
         </button>
@@ -457,13 +470,13 @@
           <!-- Overdue badge -->
           {#if overdue}
             <span
-              class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 mb-1"
+              class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 business-day:text-red-700 mb-1"
             >
               ⚠ {$t('tasks.filterOverdue')}
             </span>
           {/if}
           <h3
-            class="font-semibold text-sm text-slate-100 leading-snug {done
+            class="font-semibold text-sm text-slate-100 business-day:text-slate-800 leading-snug {done
               ? 'line-through opacity-60'
               : ''}"
           >
@@ -472,10 +485,10 @@
           <!-- Mission & Project breadcrumb -->
           {#if !groupByMission}
             <p class="text-xs mt-0.5 truncate flex items-center gap-1.5">
-              <span class="text-amber-400/60">{act._missimaName}</span>
+              <a class="name-link text-amber-400/60 business-day:text-amber-800" href={missionHref(act._projectId, act._missimaId)}>{act._missimaName}</a>
               {#if act._projectName}
-                <span class="text-slate-600">•</span>
-                <span class="text-rose-400/50 italic">{act._projectName}</span>
+                <span class="text-slate-600 business:text-slate-400 business-day:text-slate-600">•</span>
+                <a class="name-link text-rose-400/50 business:text-slate-400 business-day:text-slate-600 italic" href="/moach/{act._projectId}">{act._projectName}</a>
               {/if}
             </p>
           {/if}
@@ -510,13 +523,13 @@
               {($nameOf(vali) || '?')[0].toUpperCase()}
             </div>
           {/if}
-          <span class="text-[11px] text-slate-400">
+          <span class="text-[11px] text-slate-400 business-day:text-slate-600">
             {$t('tasks.assignedBy')}:
-            <span class="text-slate-300">{$nameOf(vali)}</span>
+            <span class="text-slate-300 business-day:text-slate-800">{$nameOf(vali)}</span>
           </span>
           <!-- Validator approved indicator -->
           {#if act.valiIshur}
-            <span class="ms-auto text-[10px] text-emerald-400 font-medium"
+            <span class="ms-auto text-[10px] text-emerald-400 business-day:text-emerald-700 font-medium"
               >✓ {$t('tasks.validatorApproved')}</span
             >
           {/if}
@@ -524,16 +537,16 @@
       {/if}
 
       <!-- ── Dates ── -->
-      <div class="flex items-center gap-4 mt-2.5 text-[11px] text-slate-500">
+      <div class="flex items-center gap-4 mt-2.5 text-[11px] text-slate-500 business-day:text-slate-600">
         {#if act.dateS}
           <span>
-            <span class="text-slate-600">{$t('tasks.startDate')}: </span>
+            <span class="text-slate-600 business:text-slate-400 business-day:text-slate-600">{$t('tasks.startDate')}: </span>
             {formatDate(act.dateS)}
           </span>
         {/if}
         {#if act.dateF}
-          <span class={overdue ? 'text-rose-400 font-medium' : ''}>
-            <span class="text-slate-600">{$t('tasks.endDate')}: </span>
+          <span class={overdue ? 'text-rose-400 business-day:text-red-700 font-medium' : ''}>
+            <span class="text-slate-600 business:text-slate-400 business-day:text-slate-600">{$t('tasks.endDate')}: </span>
             {formatDate(act.dateF)}
           </span>
         {/if}
@@ -543,16 +556,16 @@
       {#if act.status !== undefined && act.status !== null}
         <div class="mt-3">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-[10px] text-slate-500">{$t('tasks.progress')}</span>
+            <span class="text-[10px] text-slate-500 business-day:text-slate-600">{$t('tasks.progress')}</span>
             <span
               class="text-[11px] font-mono font-bold {done
-                ? 'text-emerald-400'
-                : 'text-amber-400'}"
+                ? 'text-emerald-400 business-day:text-emerald-700'
+                : 'text-amber-400 business-day:text-amber-800'}"
             >
               {act.status ?? 0}%
             </span>
           </div>
-          <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+          <div class="h-1.5 bg-night-card/5 rounded-full overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-500 {progressColor(
                 act.status
@@ -565,13 +578,13 @@
 
       <!-- ── Expandable details ── -->
       {#if expanded}
-        <div class="mt-3 space-y-2 border-t border-white/5 pt-3">
+        <div class="mt-3 space-y-2 border-t border-night-line/5 pt-3">
           {#if act.des}
             <div>
-              <p class="text-[10px] text-slate-500 mb-0.5">
+              <p class="text-[10px] text-slate-500 business-day:text-slate-600 mb-0.5">
                 {$t('tasks.description')}
               </p>
-              <p class="text-xs text-slate-300 leading-relaxed">{act.des}</p>
+              <p class="text-xs text-slate-300 business-day:text-slate-800 leading-relaxed">{act.des}</p>
             </div>
           {/if}
           {#if act.link}
@@ -579,7 +592,7 @@
               href={act.link}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 transition-colors"
+              class="flex items-center gap-1.5 text-xs text-amber-400 business-day:text-amber-800 hover:text-amber-300 business-day:hover:text-amber-800 transition-colors"
             >
               <svg
                 class="w-3 h-3"
@@ -614,7 +627,7 @@
                     class="w-full accent-amber-400"
                   />
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-mono text-amber-400"
+                    <span class="text-xs font-mono text-amber-400 business-day:text-amber-800"
                       >{draftProgress}%</span
                     >
                     <div class="flex gap-2">
@@ -624,13 +637,13 @@
                           delete ep[act.id];
                           editingProgress = ep;
                         }}
-                        class="text-xs px-3 py-1 rounded-lg border border-white/10 text-slate-400 hover:bg-white/5"
+                        class="text-xs px-3 py-1 rounded-lg border border-night-line/10 text-slate-400 business-day:text-slate-600 hover:bg-night-card/5"
                       >
                         {$t('tasks.cancel')}
                       </button>
                       <button
                         onclick={() => updStat(act.id, draftProgress)}
-                        class="text-xs px-3 py-1 rounded-lg bg-amber-400 text-black font-semibold hover:bg-amber-300"
+                        class="text-xs px-3 py-1 rounded-lg bg-amber-400 text-black business:bg-barbi business:text-gold font-semibold hover:bg-amber-300 business:hover:bg-goldink"
                       >
                         {$t('tasks.save')}
                       </button>
@@ -644,7 +657,7 @@
                       ...editingProgress,
                       [act.id]: act.status ?? 0
                     })}
-                  class="text-xs text-slate-500 hover:text-amber-400 transition-colors flex items-center gap-1"
+                  class="text-xs text-slate-500 business-day:text-slate-600 hover:text-amber-400 business-day:hover:text-amber-800 transition-colors flex items-center gap-1"
                 >
                   <svg
                     class="w-3 h-3"
@@ -667,12 +680,12 @@
 
       <!-- ── Action row ── -->
       <div
-        class="flex items-center justify-between mt-3 pt-2 border-t border-white/5"
+        class="flex items-center justify-between mt-3 pt-2 border-t border-night-line/5"
       >
         <!-- Expand toggle -->
         <button
           onclick={() => toggleExpand(act.id)}
-          class="text-[11px] text-slate-500 hover:text-slate-300 transition-colors flex items-center gap-1"
+          class="text-[11px] text-slate-500 business-day:text-slate-600 hover:text-slate-300 business-day:hover:text-slate-800 transition-colors flex items-center gap-1"
         >
           <svg
             class="w-3 h-3 transition-transform {expanded ? 'rotate-180' : ''}"
@@ -694,13 +707,13 @@
                 // myIshur mutation - implement with your mutation code
                 toast.info($t('tasks.confirmDo'));
               }}
-              class="text-[11px] px-3 py-1.5 rounded-lg border border-rose-400/30 text-rose-300
+              class="text-[11px] px-3 py-1.5 rounded-lg border border-rose-400/30 text-rose-300 business-day:text-red-700
                      hover:bg-rose-400/10 transition-colors font-medium"
             >
               {$t('tasks.confirmDo')}
             </button>
           {:else if act.myIshur && !done}
-            <span class="text-[11px] text-amber-400/70">{$t('tasks.confirmed')}</span>
+            <span class="text-[11px] text-amber-400/70 business-day:text-amber-800">{$t('tasks.confirmed')}</span>
           {/if}
 
           <!-- Mark done -->
@@ -708,14 +721,14 @@
             <button
               onclick={() => (confirmingDone = act.id)}
               class="text-[11px] px-3 py-1.5 rounded-lg
-                     bg-gradient-to-r from-amber-400 to-rose-500 text-black font-bold
+                     bg-gradient-to-r from-amber-400 to-rose-500 text-black business:from-barbi business:to-barbi business:text-gold font-bold
                      hover:opacity-90 transition-opacity shadow-md shadow-amber-500/20"
             >
               {$t('tasks.markDone')}
             </button>
           {:else}
             <span
-              class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1"
+              class="text-[11px] text-emerald-400 business-day:text-emerald-700 font-semibold flex items-center gap-1"
             >
               <svg
                 class="w-3.5 h-3.5"

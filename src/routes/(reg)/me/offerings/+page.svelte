@@ -1,4 +1,5 @@
 <script>
+  import EmptyDoors from '$lib/components/nav/EmptyDoors.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import MissionOffersEditor from '$lib/components/offerings/MissionOffersEditor.svelte';
@@ -32,7 +33,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('offerings.page.title')}</title>
+  <title>{$t('offerings.page.title')} · 1lev1</title>
 </svelte:head>
 
 <div
@@ -67,6 +68,12 @@
         <p class="text-sm text-gray-500 dark:text-gray-400 text-center py-2">
           {$t('offerings.page.empty_doing')}
         </p>
+        <EmptyDoors
+          doors={[
+            { href: '/hub/opportunities', name: $t('nav.room.chances') },
+            { href: '/availableMission', name: $t('nav.page.foundMissions') }
+          ]}
+        />
       {:else}
         {#each data.doing as m (m.id)}
           {#if $timers.some((x) => String(x.mId) === m.id)}

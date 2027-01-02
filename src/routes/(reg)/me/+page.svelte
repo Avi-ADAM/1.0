@@ -634,9 +634,9 @@
   /** Which editor each panel state belongs to, and the colour of its circle. */
   const EDITOR_OF = {
     a1: { key: 'skills', accent: '#16a34a' },
-    a2: { key: 'tafkidims', accent: '#db2777' },
+    a2: { key: 'tafkidims', accent: 'rgb(var(--c-pink-600))' },
     a3: { key: 'mashaabims', accent: '#8a9a0b' },
-    a4: { key: 'vallues', accent: '#c026d3' },
+    a4: { key: 'vallues', accent: 'var(--values)' },
     a5: { key: 'workWays', accent: '#0d9488' }
   };
   /** Close the open editor the way its own cancel button does. */
@@ -677,9 +677,9 @@
     return [
       ...doing,
       cat('skills', $t('pages.me.sk'), '#16a34a', '🧠', meData?.skills?.data, $t('pages.me.message2'), 'skills'),
-      cat('roles', $t('pages.me.rl'), '#db2777', '🎭', meData?.tafkidims?.data, $t('pages.me.message3'), 'tafkidims'),
+      cat('roles', $t('pages.me.rl'), 'rgb(var(--c-pink-600))', '🎭', meData?.tafkidims?.data, $t('pages.me.message3'), 'tafkidims'),
       cat('resources', $t('pages.me.ms'), '#8a9a0b', '🧰', meData?.sps?.data, $t('pages.me.message4'), 'mashaabims'),
-      cat('values', $t('pages.me.valuesLabel'), '#c026d3', '💛', meData?.vallues?.data, $t('pages.me.message5'), 'vallues'),
+      cat('values', $t('pages.me.valuesLabel'), 'var(--values)', '💛', meData?.vallues?.data, $t('pages.me.message5'), 'vallues'),
       cat('workways', $t('pages.me.ww'), '#0d9488', '🌿', meData?.work_ways?.data, $t('pages.me.message6'), 'workWays')
     ];
   });
@@ -731,10 +731,9 @@
 </script>
 
 <svelte:head>
-  <title>{$t('pages.me.title')}</title>
+  <title>{$t('nav.room.profile')} · 1💗1</title>
 </svelte:head>
 <svelte:window
-  bind:innerWidth={vw}
   bind:innerHeight={vh}
   onkeydown={(e) => {
     if (e.key === 'Escape' && editing && !mass) closeEditor();
@@ -1077,7 +1076,7 @@
       />
     {/key}
   {:else if addP == false}
-    <div class="me-page-bg transition-colors duration-500" class:stack={!orbit}>
+    <div class="me-page-bg transition-colors duration-500" class:stack={!orbit} bind:clientWidth={vw}>
       <!-- כדורים מרחפים ברקע לסימטריה מלאה -->
       <div class="bg-orb bg-orb-tr"></div>
       <div class="bg-orb bg-orb-bl"></div>
@@ -1363,7 +1362,7 @@
     position: fixed;
     top: 0;
     inset-inline-end: 0;
-    width: 100%;
+    width: calc(100% - var(--nav-w));
     z-index: 800;
     text-align: center;
     padding: 0.35rem 0.5rem;
@@ -1376,8 +1375,10 @@
   .center-upload {
     position: fixed;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    inset-inline: var(--nav-w) 0;
+    width: fit-content;
+    margin-inline: auto;
+    transform: translateY(-50%);
     z-index: 9;
     background: white;
     border-radius: 1em;
@@ -1505,9 +1506,10 @@
     --editor-w: min(92vw, max(var(--editor-h), calc(var(--editor-h) * 1.5)), 760px);
     position: fixed;
     z-index: 77;
-    left: 50%;
+    inset-inline: var(--nav-w) 0;
+    margin-inline: auto;
     top: calc((100dvh - var(--foot-h, 0px)) / 2);
-    translate: -50% -50%;
+    translate: 0 -50%;
     width: var(--editor-w);
     height: var(--editor-h);
     border-radius: 50%;
@@ -1618,7 +1620,7 @@
   }
 
   .body {
-    width: 100vw;
+    width: calc(100vw - var(--nav-w));
     height: 100vh;
     overflow: hidden;
     overflow: clip;
@@ -1670,6 +1672,24 @@
       rgba(212, 175, 55, 0.15) 0%,
       #0f172a 70%
     );
+  }
+
+  /* Business: the site's cream (navy by night), and nothing drifting behind it. */
+  :global(html.business) .me-page-bg {
+    background: var(--bg);
+  }
+  :global(html.business) .me-page-bg::before,
+  :global(html.business) .me-page-bg::after,
+  :global(html.business) .bg-orb {
+    display: none;
+  }
+
+  /* The circle of values: fuchsia, and brown in Business, where the roles beside it are the blue. */
+  :global(html) {
+    --values: #c026d3;
+  }
+  :global(html.business) {
+    --values: #92400e;
   }
 
   /* כדורים מרחפים ברקע למראה פרימיום */

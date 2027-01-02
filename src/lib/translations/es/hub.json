@@ -263,5 +263,48 @@
       "sub": "Tu agente preparó esta invitación. No se envía nada hasta que hagas clic.",
       "nobody": "No se encontró al miembro del enlace, o ya no acepta invitaciones."
     }
+  },
+  "home": {
+    "waiting": "Me espera",
+    "doing": "Ahora en marcha",
+    "trade": "Compras y ventas",
+    "found": "Encontrado para ti",
+    "news": "Nuevo desde ayer",
+    "missions": "{{count; 1:Una misión en curso; default:{{count}} misiones en curso;}}",
+    "stopped": "Detenido. Las horas esperan a guardarse",
+    "save": "Guardar",
+    "notStopped": "El temporizador no se detuvo. Inténtalo de nuevo",
+    "all": {
+      "heart": "Todo, en el Corazón",
+      "timers": "Temporizadores",
+      "bought": "Todas las compras",
+      "sold": "Todas las ventas",
+      "wishes": "Todos los deseos",
+      "rikmas": "Todas las rikmas",
+      "found": "Todas las sugerencias"
+    },
+    "kind": {
+      "buy": "Compra",
+      "sale": "Venta",
+      "wish": "Deseo",
+      "mission": "Misión",
+      "resource": "Recurso",
+      "task": "Tarea",
+      "shift": "Turno"
+    },
+    "why": {
+      "invited": "Invitación personal",
+      "skills": "{{count; 1:Encaja con una de tus habilidades; default:Encaja con {{count}} de tus habilidades;}}",
+      "roles": "{{count; 1:Encaja con uno de tus roles; default:Encaja con {{count}} de tus roles;}}",
+      "resource": "Tienes un recurso así"
+    },
+    "stage": {
+      "approval": "Pendiente de aprobación",
+      "active": "En curso",
+      "pending": "En coordinación",
+      "open": "Abierto",
+      "matching": "Buscando coincidencias",
+      "negotiating": "En acuerdo"
+    }
   }
 }

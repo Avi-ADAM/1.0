@@ -13,8 +13,8 @@
    the partner's name. A bar only has to be told apart from its neighbour,
    a name has to be read - and #e0a800 / #3aa7a0 measure 2.0:1 and 2.9:1 as
    text on the card. Same hues, one step deeper, all >=4.5:1 on the fill. */
-export const PALETTE = ['#ff0092', '#e0a800', '#3aa7a0', '#8b5cf6'];
-export const INK = ['#b80069', '#8a6a15', '#0f766e', '#6d28d9'];
+export const PALETTE = ['rgb(var(--hot-rgb))', '#e0a800', '#3aa7a0', '#8b5cf6'];
+export const INK = ['var(--barbi-pink)', '#8a6a15', '#0f766e', '#6d28d9'];
 
 export const SEED_PARTNERS = [
   {

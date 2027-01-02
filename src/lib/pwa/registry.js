@@ -16,7 +16,7 @@
  * @typedef {object} Shortcut
  * @property {string} key    Names its icon (`static/pwa/shortcuts/<key>-<size>.png`, drawn by the same script) and its text, `pwa.shortcuts.<key>`.
  * @property {string} path   The page it opens.
- * @property {string} label  Key in `common.json` — the word the site's own menu uses, so the two cannot drift.
+ * @property {string} label  Key in `nav.json` — the word the site's own menu uses, so the two cannot drift.
  * @property {string} icon   Lucide icon the picture is drawn from.
  */
 
@@ -25,13 +25,13 @@
  * @type {Shortcut[]}
  */
 export const SHORTCUTS = [
-  { key: 'lev', path: '/lev', label: 'nav.lev', icon: 'heart' },
-  { key: 'moach', path: '/moach', label: 'nav.moach', icon: 'boxes' },
-  { key: 'wish', path: '/wish/new', label: 'footer.newWish', icon: 'sparkles' },
-  { key: 'timers', path: '/timers', label: 'footer.timers', icon: 'timer' },
-  { key: 'calendar', path: '/me/calendar', label: 'footer.calendar', icon: 'calendar-days' },
-  { key: 'hub', path: '/hub', label: 'nav.hub', icon: 'compass' },
-  { key: 'profile', path: '/me', label: 'footer.profile', icon: 'user' }
+  { key: 'lev', path: '/lev', label: 'room.lev', icon: 'heart' },
+  { key: 'moach', path: '/moach', label: 'room.rikmas', icon: 'boxes' },
+  { key: 'wish', path: '/wish/new', label: 'page.newWish', icon: 'sparkles' },
+  { key: 'timers', path: '/timers', label: 'room.timers', icon: 'timer' },
+  { key: 'calendar', path: '/me/calendar', label: 'room.month', icon: 'calendar-days' },
+  { key: 'hub', path: '/hub', label: 'room.home', icon: 'compass' },
+  { key: 'profile', path: '/me', label: 'room.profile', icon: 'user' }
 ];
 
 export const SHORTCUT_ICON_SIZES = [96, 192];

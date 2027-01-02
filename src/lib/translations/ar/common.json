@@ -225,16 +225,16 @@
     "all": "كل محادثات الريكما"
   },
   "forumPage": {
-    "title": "Choose a forum from the list",
-    "body": "Open an existing conversation, search by project, or share a direct forum link.",
-    "hint": "On desktop the thread opens here. On mobile the list gives way to the conversation."
+    "title": "اختر محادثة من القائمة",
+    "body": "افتح محادثة موجودة، أو ابحث بحسب الريكما، أو شارك رابطًا مباشرًا إليها.",
+    "hint": "على الحاسوب تُفتح المحادثة هنا. على الهاتف تحل المحادثة محل القائمة."
   },
   "forumLayout": {
-    "title": "Forums",
-    "subtitle": "All conversations relevant to you in one place",
-    "search": "Search by title, project or message",
-    "blocked": "You do not have permission to view that forum.",
-    "loadError": "We could not load your forums right now."
+    "title": "المحادثات",
+    "subtitle": "كل المحادثات التي تخصك في مكان واحد",
+    "search": "ابحث بالعنوان أو بالريكما أو بالرسالة",
+    "blocked": "ليس لديك إذن لعرض هذه المحادثة.",
+    "loadError": "لم نتمكن من تحميل محادثاتك الآن."
   },
   "forumThread": {
     "back": "Back to list",

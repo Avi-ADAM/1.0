@@ -28,6 +28,7 @@
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
+  import Related from '$lib/components/nav/Related.svelte';
   import { commitmentOf } from '$lib/shifts/commitment';
   import { forum, isChatOpen, newChat, nowChatId } from '$lib/stores/pendMisMes.js';
 
@@ -146,6 +147,17 @@
     isChatOpen.set(true);
   }
 
+  // Where the work leads: the product it is sold in, and, for whoever does it, their own pages.
+  let product = $derived(
+    (attrs?.matanot_recipe_missions?.data ?? []).map((l) => l.attributes?.matanot?.data).find((p) => p?.id)
+  );
+  let related = $derived(/** @type {(import('$lib/components/nav/Related.svelte').RelatedRow | false | undefined)[]} */ ([
+    product && { key: 'soldIn', href: `/gift/${product.id}`, name: product.attributes?.name },
+    mine && { key: 'left', href: '/myacts', name: $t('nav.room.acts') },
+    mine && { key: 'clock', href: '/timers', name: $t('nav.room.timers') },
+    mine && { key: 'hours', href: '/me/calendar', name: $t('nav.room.month') }
+  ]));
+
   let missionValue = $derived(
     (Number(attrs?.hoursassinged) || 0) * (Number(attrs?.perhour) || 0)
   );
@@ -207,7 +219,7 @@
         />
         <span>
           <small>{$t('mission.bethas.by')}</small>
-          {$nameOf(attrs.users_permissions_user?.data?.attributes) || '-'}
+          {#if ownerId}<a class="name-link" href="/user/{ownerId}">{$nameOf(attrs.users_permissions_user?.data?.attributes) || '-'}</a>{:else}-{/if}
         </span>
       </div>
     </header>
@@ -408,6 +420,7 @@
         </section>
       </div>
     </div>
+    <Related rows={related} />
   {/if}
 </div>
 

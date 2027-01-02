@@ -76,7 +76,7 @@
     <div class={extra} style="height: {height}px" aria-hidden="true"></div>
     <aside
       bind:offsetHeight={height}
-      class="value-notice fixed inset-x-3 bottom-16 z-40 mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 p-3 text-start text-sm text-amber-950 shadow-lg dark:border-amber-700 dark:bg-amber-950 dark:text-amber-50"
+      class="value-notice fixed start-[calc(.75rem+var(--nav-w))] end-3 bottom-[calc(var(--foot-now)+.5rem)] transition-[bottom] duration-300 motion-reduce:transition-none z-40 mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 p-3 text-start text-sm text-amber-950 shadow-lg dark:border-amber-700 dark:bg-amber-950 dark:text-amber-50"
       role="note"
       aria-label={$t('common.valueNotice.title')}
     >
@@ -84,7 +84,7 @@
     </aside>
   {:else}
     <aside
-      class="value-notice sticky bottom-16 z-40 {extra} rounded-xl border border-amber-300 bg-amber-50 p-3 text-start text-sm text-amber-950 shadow-md dark:border-amber-700 dark:bg-amber-950 dark:text-amber-50"
+      class="value-notice sticky bottom-[calc(var(--foot-now)+.5rem)] transition-[bottom] duration-300 motion-reduce:transition-none z-40 {extra} rounded-xl border border-amber-300 bg-amber-50 p-3 text-start text-sm text-amber-950 shadow-md dark:border-amber-700 dark:bg-amber-950 dark:text-amber-50"
       role="note"
       aria-label={$t('common.valueNotice.title')}
     >

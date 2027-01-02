@@ -1,8 +1,8 @@
 {
   "title": "המכשירים שלי",
   "thisDevice": "המכשיר הזה",
-  "certified": "מזווג (cert)",
-  "tofu": "TOFU בלבד",
+  "certified": "אושר ממכשיר אחר",
+  "tofu": "נרשם בכניסה הראשונה",
   "recovered": "שוחזר באישור אפוטרופסים",
   "revoked": "מבוטל",
   "revokedReset": "מבוטל (איפוס)",

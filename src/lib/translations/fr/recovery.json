@@ -73,7 +73,7 @@
     "refresh": "Actualiser",
     "complete": "Terminer la récupération et enregistrer cet appareil",
     "done": "Appareil enregistré. Vos associés de rikma partageront les clés avec lui à la prochaine ouverture des données chiffrées.",
-    "noGuardians": "Ce compte n’a aucun garant en vigueur. Vous pouvez utiliser une réinitialisation de la chaîne sur la page des appareils.",
+    "noGuardians": "Ce compte n’a aucun garant en vigueur. Vous pouvez utiliser une réinitialisation de la chaîne, en bas de cette page.",
     "protested": "Un ancien appareil de ce compte s’est opposé à la récupération. Les garants doivent approuver de nouveau."
   },
   "error": "Un problème est survenu : {{reason}}",

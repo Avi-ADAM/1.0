@@ -926,7 +926,7 @@
   }
   .sp-bar {
     position: sticky;
-    bottom: 0;
+    bottom: var(--foot-now, 0px);
     margin: 16px -16px 0;
     padding: 12px 16px;
     display: flex;

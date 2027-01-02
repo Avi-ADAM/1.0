@@ -118,7 +118,7 @@
       },
       "error": {
         "label": "Error",
-        "help": "La configuración de la identidad falló: mira la página de identidad"
+        "help": "La configuración de la identidad falló. Los detalles están en la página «Seguridad y dispositivos»"
       }
     }
   },

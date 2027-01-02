@@ -158,21 +158,21 @@
 
 <div
   dir={$isRtl ? 'rtl' : 'ltr'}
-  class="relative h-screen overflow-hidden bg-[radial-gradient(circle_at_top,theme(colors.slate.700),theme(colors.slate.900)_44%,#140116)] text-white"
+  class="relative h-screen overflow-hidden bg-[radial-gradient(circle_at_top,theme(colors.slate.700),theme(colors.slate.900)_44%,#140116)] text-night-ink business-day:bg-none business-day:bg-night"
 >
-  <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_32%,rgba(236,72,153,0.12))]"></div>
+  <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_32%,rgba(236,72,153,0.12))] business:hidden"></div>
 
   <main class="relative mx-auto grid h-full w-full max-w-7xl grid-cols-1 gap-4 p-3 sm:p-5 lg:grid-cols-[390px_minmax(0,1fr)]">
     <aside
-      class="{isThreadRoute ? 'hidden lg:flex' : 'flex'} min-h-0 flex-col rounded-md border border-gold/25 bg-slate-950/62 p-3 shadow-2xl shadow-fuchsia-950/30 backdrop-blur-xl sm:p-4"
+      class="{isThreadRoute ? 'hidden lg:flex' : 'flex'} min-h-0 flex-col rounded-md border border-gold/25 business-day:border-night-line bg-slate-950/62 business-day:bg-white p-3 shadow-2xl shadow-fuchsia-950/30 business:shadow-none backdrop-blur-xl sm:p-4"
     >
       <header class="mb-4">
         <div class="flex items-end justify-between gap-3">
           <div>
-            <h1 class="text-2xl font-black text-gold sm:text-3xl">{$t('common.forumLayout.title')}</h1>
-            <p class="mt-1 text-sm text-pink-100/70">{$t('common.forumLayout.subtitle')}</p>
+            <h1 class="text-2xl font-black text-night-gold sm:text-3xl">{$t('common.forumLayout.title')}</h1>
+            <p class="mt-1 text-sm text-pink-100/70 business-day:text-slate-600">{$t('common.forumLayout.subtitle')}</p>
           </div>
-          <span class="rounded-full border border-barbi/50 bg-barbi/15 px-3 py-1 text-xs font-bold text-pink-50">
+          <span class="rounded-full border border-barbi/50 bg-barbi/15 px-3 py-1 text-xs font-bold text-pink-50 business-day:text-slate-800">
             {inboxReady ? forums.length : '…'}
           </span>
         </div>
@@ -181,11 +181,11 @@
           <input
             bind:value={query}
             placeholder={$t('common.forumLayout.search')}
-            class="w-full rounded-md border border-white/10 bg-white/[0.065] px-4 py-3 text-sm text-white placeholder:text-pink-100/45 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/25"
+            class="w-full rounded-md border border-night-line/10 bg-night-card/[0.065] px-4 py-3 text-sm text-night-ink placeholder:text-pink-100/45 business-day:placeholder:text-slate-600 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/25"
           />
         </label>
         {#if projectFilter}
-          <p class="mt-3 flex items-center justify-between gap-2 rounded-md border border-gold/30 bg-gold/10 px-3 py-2 text-xs text-gold">
+          <p class="mt-3 flex items-center justify-between gap-2 rounded-md border border-gold/30 bg-gold/10 px-3 py-2 text-xs text-night-gold">
             <span>{$t('common.forumInbox.filtered')}</span>
             <a href="/forum" class="font-bold underline">{$t('common.forumInbox.showAll')}</a>
           </p>
@@ -201,13 +201,13 @@
         {#if inboxReady}
           <ForumInboxList forums={filteredForums} {selectedId} />
         {:else}
-          <p class="py-8 text-center text-sm text-pink-100/70">{$t('common.loading')}</p>
+          <p class="py-8 text-center text-sm text-pink-100/70 business-day:text-slate-600">{$t('common.loading')}</p>
         {/if}
       </div>
     </aside>
 
     <section
-      class="{isThreadRoute ? 'flex' : 'hidden lg:flex'} min-h-0 flex-col overflow-hidden rounded-md border border-white/10 bg-slate-950/50 shadow-2xl shadow-black/30 backdrop-blur-xl"
+      class="{isThreadRoute ? 'flex' : 'hidden lg:flex'} min-h-0 flex-col overflow-hidden rounded-md border border-night-line/10 bg-slate-950/50 business-day:bg-white shadow-2xl shadow-black/30 business:shadow-none backdrop-blur-xl"
     >
       {@render children()}
     </section>

@@ -97,6 +97,7 @@
   "proEmpty": "Todavía no hay ninguna misión con temporizador.",
   "proNoMatch": "Ninguna misión coincide con este filtro.",
   "proHours": "{{done}} h",
+  "month": "Este mes: {{hours}} h",
   "proHoursOf": "{{done}} de {{target}} h",
   "proProgressLabel": "Progreso frente a las horas asignadas",
   "proStart": "Iniciar",

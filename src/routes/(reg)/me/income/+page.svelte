@@ -51,14 +51,15 @@
 </script>
 
 <svelte:head>
-  <title>{$t('me.income.title')}</title>
+  <title>{$t('nav.room.income')} · 1lev1</title>
 </svelte:head>
 
 <div dir={$isRtl ? 'rtl' : 'ltr'} class="max-w-2xl pb-20 mx-auto px-3 py-4 space-y-4">
   <header class="text-center">
-    <h1 class="text-2xl font-extrabold text-barbi">💗 {$t('me.income.title')}</h1>
+    <h1 class="text-2xl font-extrabold text-barbi">💗 {$t('nav.room.income')}</h1>
+    <p class="font-semibold text-gray-700 dark:text-gray-200">{$t('me.income.title')}</p>
     <p class="text-sm text-gray-500 dark:text-gray-400">{$t('me.income.sub')}</p>
-    <a href="/me" class="text-xs text-gray-400 hover:text-barbi">← {$t('me.income.backToMe')}</a>
+    <a href="/me" class="text-xs text-gray-400 business-day:text-[var(--tm)] hover:text-barbi"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span> {$t('me.income.backToMe')}</a>
   </header>
 
   {#if data.failed}
@@ -131,7 +132,7 @@
           to: monthName(current.lastMonth)
         })}
       </p>
-      <MyIncomeChart series={current} />
+      <MyIncomeChart series={current} mine={data.mine} />
     </section>
 
     {#if current.concurrentPeak > 1}

@@ -225,16 +225,16 @@
     "all": "All of the rikma's conversations"
   },
   "forumPage": {
-    "title": "Choose a forum from the list",
-    "body": "Open an existing conversation, search by rikma, or share a direct forum link.",
+    "title": "Choose a conversation from the list",
+    "body": "Open an existing conversation, search by rikma, or share a direct link to it.",
     "hint": "On desktop the thread opens here. On mobile the list gives way to the conversation."
   },
   "forumLayout": {
-    "title": "Forums",
+    "title": "Conversations",
     "subtitle": "All conversations relevant to you in one place",
     "search": "Search by title, rikma or message",
-    "blocked": "You do not have permission to view that forum.",
-    "loadError": "We could not load your forums right now."
+    "blocked": "You do not have permission to view that conversation.",
+    "loadError": "We could not load your conversations right now."
   },
   "forumThread": {
     "back": "Back to list",

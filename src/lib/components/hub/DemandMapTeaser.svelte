@@ -39,28 +39,28 @@
 <a
   href="/demand"
   class="group relative flex items-center gap-3 px-4 py-4 rounded-2xl no-underline overflow-hidden
-         bg-white/5 border border-white/10 backdrop-blur
+         bg-night-card/5 border border-night-line/10 backdrop-blur
          transition-transform active:scale-[0.98]"
 >
   <span class="relative text-2xl shrink-0">🗺️</span>
   <span class="relative flex-1 min-w-0">
-    <span class="block text-sm font-bold text-white leading-tight">
+    <span class="block text-sm font-bold text-night-ink leading-tight">
       {labels.title}
       {#if demand.total > 0}
-        <span class="font-normal text-white/50">· {demand.total} {labels.items}</span>
+        <span class="font-normal text-night-ink/70">· {demand.total} {labels.items}</span>
       {/if}
     </span>
     {#if parts.length}
-      <span class="mt-1 flex gap-2 text-xs text-white/70">
+      <span class="mt-1 flex gap-2 text-xs text-night-ink/70">
         {#each parts as [emoji, n] (emoji)}
           <span class="whitespace-nowrap">{emoji} {n}</span>
         {/each}
       </span>
     {:else}
-      <span class="block text-xs text-white/60 mt-0.5 truncate">{labels.sub}</span>
+      <span class="block text-xs text-night-ink/60 mt-0.5 truncate">{labels.sub}</span>
     {/if}
   </span>
   <span
-    class="relative shrink-0 text-xs font-bold text-white bg-white/10 rounded-full px-3 py-1.5 whitespace-nowrap"
+    class="relative shrink-0 text-xs font-bold text-night-ink bg-night-wash/10 rounded-full px-3 py-1.5 whitespace-nowrap"
   >{labels.btn}</span>
 </a>

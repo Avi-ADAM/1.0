@@ -262,5 +262,48 @@
       "sub": "Your agent prepared this invitation. Nothing is sent until you click.",
       "nobody": "The member in this link was not found, or is no longer open to invitations."
     }
+  },
+  "home": {
+    "waiting": "Waiting for me",
+    "doing": "Doing now",
+    "trade": "Buying and selling",
+    "found": "Found for you",
+    "news": "New since yesterday",
+    "missions": "{{count; 1:One mission in progress; default:{{count}} missions in progress;}}",
+    "stopped": "Stopped. The hours wait to be saved",
+    "save": "Save",
+    "notStopped": "The timer did not stop. Try again",
+    "all": {
+      "heart": "All, in the Heart",
+      "timers": "Timers",
+      "bought": "All purchases",
+      "sold": "All sales",
+      "wishes": "All wishes",
+      "rikmas": "All rikmas",
+      "found": "All suggestions"
+    },
+    "kind": {
+      "buy": "Purchase",
+      "sale": "Sale",
+      "wish": "Wish",
+      "mission": "Mission",
+      "resource": "Resource",
+      "task": "Task",
+      "shift": "Shift"
+    },
+    "why": {
+      "invited": "A personal invitation",
+      "skills": "{{count; 1:Fits one of your skills; default:Fits {{count}} of your skills;}}",
+      "roles": "{{count; 1:Fits one of your roles; default:Fits {{count}} of your roles;}}",
+      "resource": "You have one like it"
+    },
+    "stage": {
+      "approval": "Pending Approval",
+      "active": "In Progress",
+      "pending": "In Coordination",
+      "open": "Open",
+      "matching": "Finding matches",
+      "negotiating": "Agreeing"
+    }
   }
 }

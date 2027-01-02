@@ -1,8 +1,8 @@
 {
   "title": "我的设备",
   "thisDevice": "本设备",
-  "certified": "已配对（证书）",
-  "tofu": "仅首次信任（TOFU）",
+  "certified": "已由另一台设备批准",
+  "tofu": "首次登录时登记",
   "recovered": "经守护人恢复",
   "revoked": "已撤销",
   "revokedReset": "已撤销（重置）",

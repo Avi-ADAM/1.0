@@ -78,6 +78,8 @@ declare global {
       salesSplit?: boolean;
       /** The declaration, the second screen of /signup. */
       declaration?: boolean;
+      /** An open sheet of the site's menu ($lib/nav/state.svelte), so the back button closes it. */
+      nav?: 'plus' | 'all';
     }
   }
 }

@@ -1,6 +1,9 @@
 {
   "title": "Bot",
   "timerTitle": "Help & actions Bot",
+  "talkWith": "Who are you talking with?",
+  "withAgent": "With the agent",
+  "withPeople": "With people",
   "welcomeTitle": "Welcome to 1💗1",
   "initialMessage": "Ask me anything about the site! I can also help you report bugs, suggest features, submit a partnership inquiry, or contact the team.",
   "errorMessage": "Sorry, something went wrong.",

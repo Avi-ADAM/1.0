@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סקיצת ניווט: קניות ועבודה</title>
+<meta name="claude:search" content="סקיצה לחיצה של תפריט אחד לאתר 1lev1: ארבעה צדדים וכפתור פלוס למטה, שורת חדרים מעליהם, ומגירה של כל הדפים. לוחצים בין הדפים, ומנסים שלוש משימות שסופרות נגיעות. בטלפון זה תפריט תחתון, ובמסך רחב עמודה. כל השמות והסכומים מומצאים. שמות נוספים: אבטיפוס ניווט, מוקאפ תפריט, clickable navigation prototype.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#17121a);--card:light-dark(#fff,#231b27);--line:light-dark(#ddd6c6,#40344a);
+--ink:light-dark(#221f28,#f4eef2);--mute:light-dark(#645d6c,#b8acbb);
+--pink:light-dark(#b0175f,#ff80b7);--soft:light-dark(#fbe3ee,#46203a);
+--gold:light-dark(#7a5a06,#efce76);--sand:light-dark(#f5eacb,#3f341a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1{font-size:32px;line-height:1.1;margin:0;font-weight:800}
+h2{font-size:19px;margin:0;font-weight:700}
+p{margin:0}ul{list-style:none;margin:0;padding:0}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+main{max-width:640px;margin:0 auto;padding:22px 16px 150px;display:grid;gap:14px;align-content:start}
+header{display:grid;gap:6px}header p{color:var(--mute)}
+p a,li a,small a{text-decoration-color:color-mix(in srgb,var(--pink) 45%,transparent);text-underline-offset:.22em}
+p a:hover,li a:hover,small a:hover{color:var(--pink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px 4px}
+.card>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px}
+.card>div a{color:var(--pink);font-weight:600;white-space:nowrap}
+.card li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0;min-height:56px}
+.card li b{font-weight:700}.card small{display:block;font-size:14.5px;color:var(--mute)}
+.card li>i{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.card li>i.go{background:var(--soft);color:var(--pink);font-weight:700;border-radius:99px;padding:5px 14px}
+.n{display:inline-block;background:var(--sand);color:var(--gold);border-radius:99px;font-size:14px;font-weight:700;padding:1px 10px;margin-inline-start:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.tabs>*{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;text-decoration:none;font-size:15px}
+.tabs .on{background:var(--sand);color:var(--gold);border-color:transparent;font-weight:700}
+.steps{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--mute)}
+.steps>*{flex:1;text-align:center;border-bottom:4px solid var(--line);padding-bottom:4px;text-decoration:none}
+.steps .did{border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}.steps .on{border-color:var(--pink);color:var(--pink);font-weight:700}
+.near{background:var(--sand);border-radius:18px;padding:14px 16px}
+.near h2{color:var(--gold);font-size:17px;margin-bottom:4px}
+.near li{display:flex;gap:10px;padding:6px 0}.near span{flex:none;width:92px;color:var(--gold)}
+.big{font-size:40px;font-weight:800;line-height:1.1}
+.card>.bar{display:block;padding:0;height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:#b0175f}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tiles a{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;font-weight:700;padding-bottom:10px}
+.tiles a i{display:block;height:96px;margin-bottom:8px}.tiles a>*{padding-inline:12px}.tiles small{display:block;color:var(--mute);font-weight:400}
+.clocks{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.clocks li{width:166px;height:166px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;font-weight:700;line-height:1.25;border:5px solid #c79a3a;background:radial-gradient(circle,#3a1030d9 0 53%,#0000 54%),conic-gradient(from 210deg,#ff2e8a,#f7b733,#3bd1b2,#8a5cff,#ff2e8a)}
+.clocks time{font-size:25px;font-variant-numeric:tabular-nums}.clocks small{font-weight:400;font-size:14px}.clocks a{color:#fff}
+.ring{--r:min(136px,35vw);--s:min(74px,20vw);position:relative;width:min(340px,100%);height:calc(var(--r)*2 + var(--s) + 10px);margin:4px auto}
+.ring>*{position:absolute;inset:0;margin:auto;display:grid;place-content:center;border-radius:50%;text-align:center;text-decoration:none}
+.ring a{width:var(--s);height:var(--s);font-size:14px;font-weight:700;line-height:1.1;background:var(--card);border:2px solid #c79a3a;transform:rotate(calc(var(--i)*36deg)) translateY(calc(var(--r)*-1)) rotate(calc(var(--i)*-36deg))}
+.ring b{width:112px;height:112px;background:#b0175f;color:#fff;border:5px solid #c79a3a;font-size:20px}
+.heart{border-radius:24px;overflow:hidden;color:#fff;background:linear-gradient(170deg,#2b2148,#14202f)}
+.heart header{background:linear-gradient(100deg,#8a6420,#e6c67a 45%,#a77a2b);color:#2a1c02;padding:18px}.heart header p{color:#3a2806}
+.heart>div{padding:16px;display:grid;gap:12px}.heart a{text-underline-offset:.22em}
+.heart .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.heart .three span{border-radius:12px;text-align:center;padding:12px 4px;font-weight:700;background:#fff2}
+.heart .three span:first-child{background:#0f9d6b}
+.card>.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px;padding-bottom:12px}
+.cal>*{min-height:38px;border-radius:9px;padding-top:3px;border:1px solid var(--line)}.cal i{display:block;height:7px;border-radius:9px;margin:4px 5px 0}
+.g{background:#b0175f}.y{background:#c79a3a}
+.card>.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:170px;align-items:end;text-align:center;padding-bottom:10px}
+.cols div{display:grid;gap:2px}.cols i{border-radius:6px 6px 0 0}.cols i+i{border-radius:0}
+.talk li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px;width:fit-content;max-width:84%}.talk .mine{margin-inline-start:auto;background:var(--soft);border-color:transparent}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;font-size:17px}
+.btn{display:inline-block;background:#b0175f;color:#fff!important;border:0;border-radius:99px;padding:11px 22px;font-weight:700;text-decoration:none!important;cursor:pointer;justify-self:start}
+svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+
+#dock{position:fixed;inset-inline:0;bottom:0;z-index:3;max-width:640px;margin:auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px #0000001f;padding-bottom:env(safe-area-inset-bottom)}
+.rooms{display:flex;height:42px;transition:height .2s;overflow:hidden;border-bottom:1px solid var(--line);padding-inline:8px 4px}
+.less .rooms{height:0;border:0}.shut .rooms{display:none}
+.rooms div{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}
+.rooms a{flex:none;display:grid;place-items:center;padding:0 6px;text-decoration:none;font-size:15px;color:var(--mute);white-space:nowrap}
+.rooms a[aria-current]{color:var(--pink);font-weight:700;box-shadow:inset 0 -3px var(--pink)}
+.rooms button{flex:none;width:40px;border:0;background:none;color:var(--gold);cursor:pointer;display:grid;place-items:center}
+.sides{display:grid;grid-template-columns:repeat(5,1fr);height:62px}
+.sides>*{display:grid;place-content:center;justify-items:center;text-decoration:none;font-size:13px;color:var(--mute);border:0;background:none;cursor:pointer;position:relative}
+.sides [aria-current]{color:var(--pink);font-weight:700}.sides [aria-current] svg{fill:var(--soft)}
+.plus{width:46px;height:46px;border-radius:50%;background:#b0175f;color:#fff;display:grid;place-items:center}.plus svg{width:28px;height:28px;stroke-width:2.4}
+.sides em{position:absolute;top:3px;inset-inline-start:calc(50% + 7px);background:#c79a3a;color:#201500;font:700 12px/17px Assistant,Arial;border-radius:99px;padding:0 6px}
+
+#col{display:none}
+dialog{border:0;color:inherit;background:var(--bg);width:100%;max-width:640px;max-height:86vh;margin:auto auto 0;border-radius:24px 24px 0 0;padding:18px 16px 26px;overflow-y:auto}
+dialog::backdrop{background:#0b060d99}
+dialog>div{display:grid;gap:14px}dialog h2{margin-bottom:4px}
+.top{display:flex;justify-content:space-between;align-items:center}.top button{border:0;background:none;font-size:16px;color:var(--pink);font-weight:700;min-height:44px;cursor:pointer}
+.kinds{display:grid;gap:8px}.kinds a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-decoration:none;font-weight:700}
+.kinds small{display:block;font-weight:400;color:var(--mute);font-size:14.5px}.kinds.two{grid-template-columns:1fr 1fr}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.map a{display:block;padding:7px 0;text-decoration:none;border-top:1px solid var(--line)}
+.map h2{color:var(--pink);font-size:17px}.map h2 a{border:0;padding:0}.map a:hover{color:var(--pink)}
+#find{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+.try{background:#b0175f;color:#fff;border-radius:18px;padding:14px 16px}.try li button{width:100%;text-align:start;border:0;border-top:1px solid #fff5;background:none;color:#fff;padding:11px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}
+.try p{font-size:15px;opacity:.92;margin:2px 0 8px}
+#goal{position:sticky;top:0;z-index:2;background:#b0175f;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+#goal:empty{display:none}#goal button{border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.shot .try{display:none}
+.mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid #fff5;padding-top:10px;font-size:15px}.mode span{flex-basis:100%}
+.mode button{border:1px solid #fff9;background:none;color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}.mode [aria-pressed=true]{background:#fff;color:#b0175f;font-weight:700}
+
+@media(min-width:900px){
+body{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto 1fr}
+#goal{grid-column:2}
+#dock,.mode{display:none}
+#col{display:flex;flex-direction:column;grid-row:1/3;gap:12px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-inline-end:1px solid var(--line);padding:16px 14px}
+#col h2{font-size:16px;display:flex;gap:8px;align-items:center;color:var(--mute)}#col h2.on{color:var(--pink)}#col h2 svg{width:21px;height:21px}
+#col h2 a{padding:0!important;font-weight:700}#col a{display:block;text-decoration:none;padding:3px 29px;border-radius:9px;line-height:1.55}#col a:hover{background:var(--bg)}
+#col a[aria-current]{background:var(--soft);color:var(--pink);font-weight:700}
+#col .btn{align-self:stretch;text-align:center}#col .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}#col .foot button{border:0;background:none;color:var(--gold);font-weight:700;cursor:pointer;min-height:40px}
+main{max-width:920px;width:100%;padding:34px 34px 60px;grid-template-columns:repeat(2,minmax(0,1fr))}
+main>*{grid-column:1/-1}main>.card:not(.wide){grid-column:auto}
+dialog{margin:auto;border-radius:24px}.map{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="col" aria-label="כל הדפים"></nav>
+<div id="goal" role="status"></div>
+<main id="page"></main>
+<nav id="dock" aria-label="ניווט ראשי"></nav>
+<dialog id="plus" aria-label="מה להתחיל"></dialog>
+<dialog id="all" aria-label="כל הדפים"></dialog>
+<script>
+{
+const $ = (q, el = document) => el.querySelector(q);
+const a = (text, to) => `<a href="#${to}">${text}</a>`;
+const ICON = {
+  home: '<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5c-2.6-1.9-3.6-3-3.6-4.3a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.300-1 2.400-3.600 4.300z"/>',
+  buy: '<path d="M5 8h14l-1 13H6z"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/>',
+  work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+  me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  all: '<path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="4"/>'
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+
+// The map: four sides, and the rooms of each. Everything the menus show is read from here.
+const SIDES = [
+  { key: 'home', name: 'בית', rooms: [['home', 'בית'], ['heart', 'הלב'], ['chats', 'שיחות']] },
+  { key: 'buy', name: 'קניות', rooms: [['wishes', 'משאלות'], ['bought', 'הקניות שלי'], ['discover', 'גילוי']] },
+  { key: 'work', name: 'עבודה', rooms: [['rikmas', 'רקמות'], ['missions', 'משימות'], ['acts', 'מטלות'], ['timers', 'טיימרים'], ['sold', 'מכירות'], ['finds', 'הזדמנויות']] },
+  { key: 'me', name: 'אני', rooms: [['me', 'הפרופיל'], ['month', 'החודש שלי'], ['income', 'הכנסות'], ['setup', 'הגדרות']] }
+];
+
+const card = (title, more, rows, cls = '') => `<section class="card ${cls}"><div><h2>${title}</h2>${more || ''}</div><ul>${rows.map(([t, s, e]) => `<li><span><b>${t}</b><small>${s || ''}</small></span>${e || ''}</li>`).join('')}</ul></section>`;
+const head = (title, sub) => `<header><h1>${title}</h1><p>${sub || ''}</p></header>`;
+const near = (rows) => `<section class="near"><h2>קשור לכאן</h2><ul>${rows.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul></section>`;
+const tabs = (list, on) => `<div class="tabs">${list.map((x, i) => (i === on ? `<span class="on">${x}</span>` : `<span>${x}</span>`)).join('')}</div>`;
+const steps = (at, wish, deal) => `<div class="steps">${[['גיבוש', wish], ['אישור', deal], ['ביצוע', deal], ['נסגרה', null]].map(([n, to], i) => (i === at ? `<span class="on">${n}</span>` : i < at && to ? `<a class="did" href="#${to}">${n}</a>` : `<span class="${i < at ? 'did' : ''}">${n}</span>`)).join('')}</div>`;
+const go = (t) => `<i class="go">${t}</i>`, val = (t) => `<i>${t}</i>`;
+const gefen = a('רקמת גפן', 'rikma-gefen'), bakery = a('המאפייה השכונתית', 'rikma-bakery'), wood = a('רקמת הנגרים', 'rikma-wood');
+const DISCOVER = ['מוצרים', 'רקמות', 'משימות פתוחות', 'משאבים מבוקשים', 'מפת הביקוש'];
+const DOORS = ['הדופק', 'הסכמות', 'שיחות', 'עשייה', 'ערך', 'אנשים'];
+const SALES = ['מכירות', 'בקשות אליי', 'משאלות אליי', 'הצעות אישיות', 'המוצרים שלי'];
+
+// name: [side, room it belongs to, html]
+const PAGES = {
+  home: ['home', 'home', () => head('בוקר טוב, נועה', '12 דברים מחכים לך. אחד יאושר בשתיקה ביום שלישי.') +
+    card('מחכה לי<span class="n">12</span>', a('לכולם, בלב', 'heart'), [[a('שעות של דני, 5 שעות עיצוב', 'heart'), gefen, go('לאישור')], [a('הצעת מחיר לשיפוץ המטבח', 'wish-kitchen'), `אתמול, מאת ${wood}`, go('לצפייה')]]) +
+    card('עכשיו בעבודה', a('לטיימרים', 'timers'), [[a('עיצוב לוגו', 'mission-logo'), gefen, go('01:42 · עצירה')], [a('תמונות למוצר', 'acts'), `להיום, ${bakery}`]]) +
+    card('קנייה ומכירה', a('לכל הקניות', 'bought'), [[a('ארונות למטבח', 'deal-kitchen'), `קנייה, ${wood}`, val('בביצוע')], [a('לוגו ושלט למכולת', 'deal-logo'), `מכירה, ${gefen}`, val('בביצוע')]])],
+  heart: ['home', 'heart', () => head('הלב', 'כל מה שמחכה לך, אחד אחד') +
+    `<section class="heart"><header><h2>שעות של דני לאישור</h2><p>5 שעות על ${a('עיצוב לוגו', 'mission-logo')}</p></header><div><p>${a('דני כהן', 'dani')} · ${gefen}</p><p>בלי תגובה, השעות יאושרו ביום שלישי.</p><div class="three"><span>הסכמה</span><span>שיחה</span><span>גרסה אחרת</span></div></div></section>` +
+    card('הבא בתור', '', [[a('הצעת מחיר לשיפוץ המטבח', 'wish-kitchen'), wood]])],
+  chats: ['home', 'chats', () => head('שיחות', 'עם אנשים, על דבר מסוים') +
+    card('לאחרונה', '', [[a('ארונות למטבח', 'chat-kitchen'), `${wood}: המידות הגיעו, תודה`, val('10:20')], ['עיצוב לוגו', `${gefen}: שלחתי שתי גרסאות`, val('אתמול')], ['הזמנות ליום שישי', bakery, val('יום ד׳')]], 'wide')],
+  wishes: ['buy', 'wishes', () => head('משאלות', 'מה שביקשתם, ומי הציע') +
+    card('פתוחות', a('משאלה חדשה', 'new-wish'), [[a('שיפוץ המטבח', 'wish-kitchen'), 'שתי הצעות, מחכה לך', go('לצפייה')], ['עוגה ליום הולדת 80', 'מחפשים מי שיאפה']]) +
+    card('טיוטות', '', [['שיעורי גיטרה לילדה', 'נשמר ביום שני', go('להמשיך')]])],
+  'wish-kitchen': ['buy', 'wishes', () => head('שיפוץ המטבח', 'משאלה פתוחה') + steps(0) +
+    card('הצעות', '', [[wood, 'ארונות ומשטח', val('3,200 ₪')], [a('דני כהן', 'dani'), 'תכנון המטבח', val('900 ₪')]]) +
+    near([['כבר יצא מכאן', a('ארונות למטבח', 'deal-kitchen')], ['התוכנית', a('מה השיפוץ ידרוש', 'plan')], ['השיחה', a('על המידות והצבע', 'chat-kitchen')], ['עוד הצעות', a('לחפש בגילוי', 'discover')]])],
+  bought: ['buy', 'bought', () => head('הקניות שלי', '') + tabs(['קניות', 'מחכות לאישור'], 0) +
+    card('פתוחות', '', [[a('ארונות למטבח', 'deal-kitchen'), wood, val('בביצוע')], ['סל ירקות שבועי', 'חוות אלון', val('יגיע מחר')]]) + card('נסגרו', '', [['תיקון אופניים', 'שולם בנובמבר']])],
+  'deal-kitchen': ['buy', 'bought', () => head('ארונות למטבח', `קנייה, אצל ${wood}`) + steps(2, 'wish-kitchen', 'deal-kitchen') +
+    `<section class="card wide"><div><h2>סוכם: 3,200 ₪</h2><span>שולמו 1,000 ₪</span></div><div class="bar"><i style="width:31%"></i></div></section>` +
+    card('השיחה', a('לכל השיחות', 'chats'), [[a('המידות הגיעו, תודה', 'chat-kitchen'), `${wood}, 10:20`]]) +
+    near([['מאיפה זה בא', a('המשאלה: שיפוץ המטבח', 'wish-kitchen')], ['מי עושה', wood], ['כל הקניות', a('הקניות שלי', 'bought')]])],
+  discover: ['buy', 'discover', () => head('גילוי', '') + tabs(DISCOVER, 0) +
+    `<div class="tiles">${[['לחם שאור', 'המאפייה השכונתית', 'rikma-bakery', '#e2b872,#8a4f1d'], ['ארונות לפי מידה', 'רקמת הנגרים', 'rikma-wood', '#b98a5e,#4b2f1b'], ['לוגו לעסק קטן', 'רקמת גפן', 'rikma-gefen', '#ff7ab3,#5b1d6b'], ['סל ירקות שבועי', 'חוות אלון', 'discover', '#8fce7a,#1f6b3a']].map(([n, by, to, c]) => `<a href="#${to}"><i style="background:linear-gradient(140deg,${c})"></i><span>${n}</span><small>${by}</small></a>`).join('')}</div>`],
+  rikmas: ['work', 'rikmas', () => head('הרקמות שלי', '') +
+    card('שותפה בשתיים', '', [[gefen, 'החלק שלי 12%, החודש 12 שעות', go('שתיים מחכות')], [bakery, 'החלק שלי 40%, החודש 6 שעות']], 'wide')],
+  'rikma-gefen': ['work', 'rikmas', () => head('רקמת גפן', `עיצוב ושילוט, עם ${a('דני כהן', 'dani')}`) + tabs(DOORS, 3) +
+    card('עשייה', a('טיימרים ברקמה', 'gefen-timers'), [[a('עיצוב לוגו', 'mission-logo'), '12 מתוך 20 שעות'], [a('לשלוח סקיצה ליוסי', 'acts'), 'מטלה, מחר']]) +
+    card('נמכר', a('כל המכירות שלי', 'sold'), [[a('לוגו ושלט למכולת', 'deal-logo'), 'בביצוע', val('2,400 ₪')]])],
+  'rikma-bakery': ['work', 'rikmas', () => head('המאפייה השכונתית', 'לחמים ועוגות') + tabs(DOORS, 0) +
+    card('מה קורה', '', [['אפיית בוקר', '6 שעות החודש'], [a('תמונות למוצר', 'acts'), 'מטלה, היום']])],
+  'rikma-wood': ['buy', 'discover', () => head('רקמת הנגרים', 'רקמה שאינך חברה בה') +
+    card('מה הם מוכרים', '', [['ארונות לפי מידה', 'מחיר לפי מידות']]) + near([['אצלך', a('ארונות למטבח', 'deal-kitchen')], ['הציעו לך', a('שיפוץ המטבח', 'wish-kitchen')], ['לבקש משהו', a('משאלה חדשה', 'new-wish')]])],
+  'gefen-timers': ['work', 'rikmas', () => head('טיימרים ברקמת גפן', `כאן: רק ${gefen}. ${a('הטיימרים שלי בכל הרקמות', 'timers')}`) + tabs(DOORS, 3) +
+    card('פועלים עכשיו', '', [[a('עיצוב לוגו', 'mission-logo'), 'נועה', go('01:42 · עצירה')]], 'wide')],
+  missions: ['work', 'missions', () => head('משימות', 'מה בביצוע, ומה מוצע') +
+    card('בביצוע', a('לטיימרים', 'timers'), [[a('עיצוב לוגו', 'mission-logo'), gefen, val('12 / 20 ש׳')], ['אפיית בוקר', bakery, val('6 / 24 ש׳')]]) + card('מה אני מציעה', '', [['צילום מוצרים', '180 ₪ לשעה', go('עריכה')]])],
+  'mission-logo': ['work', 'rikmas', () => head('עיצוב לוגו', `משימה ב${gefen}`) +
+    `<section class="card wide"><div><h2>12 מתוך 20 שעות</h2><span>80 ₪ לשעה</span></div><div class="bar"><i style="width:60%"></i></div></section>` +
+    near([['בשביל מי', a('לוגו ושלט למכולת', 'deal-logo')], ['מה נשאר', a('לשלוח סקיצה ליוסי', 'acts')], ['השעות', a('12 שעות בחודש שלי', 'month')], ['הטיימר', a('פועל, 01:42', 'timers')]])],
+  acts: ['work', 'acts', () => head('מטלות', 'מכל הרקמות') +
+    card('היום', '', [['תמונות למוצר', bakery, go('סיום')]]) + card('בהמשך', '', [['לשלוח סקיצה ליוסי', `מחר, במשימה ${a('עיצוב לוגו', 'mission-logo')}, ${gefen}`]])],
+  timers: ['work', 'timers', () => head('טיימרים', `החודש: ${a('18 שעות', 'month')}`) +
+    `<ul class="clocks">${[['01:42', 'עיצוב לוגו', 'mission-logo', gefen], ['00:00', 'אפיית בוקר', 'rikma-bakery', bakery]].map(([t, n, to, r]) => `<li><time>${t}</time>${a(n, to)}<small>${r}</small></li>`).join('')}</ul>`],
+  sold: ['work', 'sold', () => head('מכירות', '') + tabs(SALES, 0) +
+    card('פתוחות', '', [[a('לוגו ושלט למכולת', 'deal-logo'), `${gefen}, ליוסי לוי`, val('2,400 ₪')], ['לחמים ליום שישי', bakery, val('320 ₪')]], 'wide')],
+  'deal-logo': ['work', 'sold', () => head('לוגו ושלט למכולת', `מכירה של ${gefen}, ליוסי לוי`) + steps(2) +
+    `<section class="card wide"><div><h2>סוכם: 2,400 ₪</h2><span>שולמו 1,200 ₪</span></div><div class="bar"><i style="width:50%"></i></div></section>` +
+    card('השיחה', a('לכל השיחות', 'chats'), [['שלחתי שתי גרסאות', `${gefen}, אתמול`]]) +
+    near([['מי עושה', gefen], ['העבודה', a('עיצוב לוגו, 12 מתוך 20 שעות', 'mission-logo')], ['השעות שלי', a('החודש שלי', 'month')], ['מה נכנס לי', a('הכנסות', 'income')]])],
+  finds: ['work', 'finds', () => head('הזדמנויות', 'מה שמתאים לכישורים שבפרופיל') +
+    card('בשבילך', a('כל המשימות הפתוחות', 'discover'), [['צילום מוצרים לחנות', 'שלוש שעות, השבוע', go('לפרטים')], [`${wood} מחפשת מעצבת`, 'קטלוג חדש', go('לפרטים')]], 'wide')],
+  me: ['me', 'me', () => head('נועה', `עיצוב וצילום. נכנסו עד היום ${a('1,940 ₪', 'income')}`) +
+    `<div class="ring"><b>נועה</b>${[['רקמות', 'rikmas'], ['משימות', 'missions'], ['מטלות', 'acts'], ['מוצרים', 'sold'], ['משאלות', 'wishes'], ['כישורים', 'me'], ['תפקידים', 'me'], ['משאבים', 'month'], ['ערכים', 'me'], ['דרכי עבודה', 'me']].map(([n, to], i) => `<a style="--i:${i}" href="#${to}">${n}</a>`).join('')}</div>`],
+  month: ['me', 'month', () => {
+    const work = { 3: 'g', 4: 'y', 7: 'g', 10: 'g', 11: 'y', 14: 'g', 18: 'y' };
+    return head('החודש שלי', 'דצמבר 2026') +
+      `<section class="card"><div><span class="big">1,440 ₪</span><span>השווי שצברתי</span></div><ul><li><span><b>${a('18 שעות', 'timers')}</b><small>12 ב${gefen}, 6 ב${bakery}</small></span></li><li><span><b>${a('עיצוב לוגו', 'mission-logo')}</b><small>12 שעות לפי 80 ₪</small></span><i>960 ₪</i></li></ul></section>` +
+      `<section class="card"><div><h2>לוח השנה</h2></div><div class="cal">${'<span style="border:0"></span>'.repeat(2)}${Array.from({ length: 31 }, (_, i) => `<span>${i + 1}${work[i + 1] ? `<i class="${work[i + 1]}"></i>` : ''}</span>`).join('')}</div></section>`;
+  }],
+  income: ['me', 'income', () => head('הכנסות', 'מה כבר נכנס, מכל הרקמות') +
+    `<section class="card wide"><div><span class="big">1,940 ₪</span><span>בשלושה חודשים</span></div><div class="cols">${[['אוקטובר', 300, 0], ['נובמבר', 420, 260], ['דצמבר', 650, 310]].map(([m, g, y]) => `<div><i class="g" style="height:${g / 8}px"></i>${y ? `<i class="y" style="height:${y / 8}px"></i>` : ''}<span>${m}</span></div>`).join('')}</div><ul><li><b>${gefen}</b><i>1,370 ₪</i></li><li><b>${bakery}</b><i>570 ₪</i></li></ul></section>`],
+  setup: ['me', 'setup', () => head('הגדרות', '') + card('כללי', '', [['מראה ושפה', 'עיגולים או רשימות, בהיר או כהה'], ['התראות', 'מה מגיע ולאן'], ['סוכנים וחיבורים', ''], ['אבטחה ומכשירים', '']], 'wide')],
+  dani: ['buy', 'discover', () => head('דני כהן', `עיצוב פנים. שותף ב${gefen}`) + near([['הציע לך', a('שיפוץ המטבח', 'wish-kitchen')], ['יחד', gefen], ['לדבר', a('לשיחות', 'chats')]])],
+  'chat-kitchen': ['home', 'chats', () => head('ארונות למטבח', `על ${a('העסקה', 'deal-kitchen')}, עם ${wood}`) +
+    '<ul class="talk"><li class="mine">הגובה מתחת לחלון הוא 92 ס״מ.</li><li>מצוין, אז המשטח ייכנס בלי חיתוך.</li><li>המידות הגיעו, תודה.</li></ul>'],
+  'new-wish': ['buy', 'wishes', () => head('מה צריך?', 'במילים שלכם. אפשר לכתוב עכשיו ולדייק אחר כך.') + '<textarea id="wish" aria-label="המשאלה"></textarea><a class="btn" href="#wishes">להמשיך</a>' + near([['לא בטוחים?', a('לתכנן יחד, צעד צעד', 'plan')]])],
+  plan: ['buy', 'wishes', () => head('מה השיפוץ ידרוש', 'תוכנית שאפשר לשלוח, וכל אחד ממלא מה שהוא יודע') +
+    card('שורות', '', [['תכנון', a('דני כהן', 'dani'), val('הציע')], ['ארונות', wood, val('סוכם')], ['חשמל', 'עוד אין מי', go('לבקש')]], 'wide') + near([['המשאלה', a('שיפוץ המטבח', 'wish-kitchen')]])]
+};
+
+const TASKS = [
+  ['לבדוק כמה כסף נכנס מרקמת גפן', 'income'],
+  ['למצוא את השיחה על ארונות המטבח', 'chat-kitchen'],
+  ['להגיע מהלוגו אל העסקה שבשבילה הוא נעשה', 'deal-logo']
+];
+let task = null, taps = 0;
+// The other way to show the rooms: only after a tap on a side, until a page is chosen.
+let onTap = false, openRow = false;
+const last = {}, seen = [];
+const here = () => { const h = location.hash.slice(1); return PAGES[h] ? h : 'home'; };
+const nameOf = (id) => { for (const s of SIDES) for (const [k, n] of s.rooms) if (k === id) return n; return { 'wish-kitchen': 'שיפוץ המטבח', 'deal-kitchen': 'ארונות למטבח', 'deal-logo': 'לוגו ושלט למכולת', 'mission-logo': 'עיצוב לוגו', 'rikma-gefen': 'רקמת גפן', 'rikma-bakery': 'המאפייה השכונתית', 'rikma-wood': 'רקמת הנגרים', 'gefen-timers': 'טיימרים ברקמת גפן', dani: 'דני כהן', 'chat-kitchen': 'שיחה: ארונות למטבח', 'new-wish': 'משאלה חדשה', plan: 'מה השיפוץ ידרוש' }[id]; };
+
+// Where a side and its first room share a name, the heading itself is the link.
+const own = (s) => s.rooms.filter(([, n]) => n !== s.name);
+const title = (s) => (own(s).length < s.rooms.length ? `<a href="#${s.rooms[0][0]}">${s.name}</a>` : s.name);
+
+const goal = () => { $('#goal').innerHTML = task ? `<span>${task[2] ? `הגעתם, ב-${taps} נגיעות` : `${task[0]} · נגיעות: ${taps}`}</span><button id="stop">${task[2] ? 'לסגור' : 'לוותר'}</button>` : ''; };
+
+function draw() {
+  const id = here(), [side, room, html] = PAGES[id];
+  last[side] = id;
+  const at = seen.indexOf(id); if (at > -1) seen.splice(at, 1); seen.unshift(id);
+  const tryIt = id === 'home' && !task ? `<section class="try"><h2>לנסות: שלוש משימות</h2><p>סקיצה. השמות והסכומים מומצאים. הנגיעות נספרות.</p><ul>${TASKS.map((x, i) => `<li><button id="task${i}" data-task="${i}">${x[0]}</button></li>`).join('')}</ul><div class="mode"><span>ולהשוות: מתי רואים את שורת החדרים?</span><button data-mode="always" aria-pressed="${!onTap}">תמיד</button><button data-mode="tap" aria-pressed="${onTap}">רק אחרי נגיעה בצד</button></div></section>` : '';
+  $('#page').innerHTML = tryIt + html();
+  const rooms = SIDES.find((s) => s.key === side).rooms;
+  const tab = (s) => `<a data-side="${s.key}" href="#${s.key === side ? s.rooms[0][0] : last[s.key] || s.rooms[0][0]}" ${s.key === side ? 'aria-current="true"' : ''}>${icon(s.key)}${s.name}${s.key === 'home' ? '<em>12</em>' : ''}</a>`;
+  $('#dock').innerHTML = `<div class="rooms"><div>${rooms.map(([k, n]) => `<a href="#${k}" ${k === room ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</div><button data-open="all" aria-label="כל הדפים">${icon('all')}</button></div><div class="sides">${tab(SIDES[0])}${tab(SIDES[1])}<button data-open="plus" aria-label="להתחיל משהו"><span class="plus">${icon('plus')}</span></button>${tab(SIDES[2])}${tab(SIDES[3])}</div>`;
+  $('#col').innerHTML = `<button class="btn" data-open="plus">להתחיל משהו</button>${SIDES.map((s) => `<div><h2 class="${s.key === side ? 'on' : ''}">${icon(s.key)}${title(s)}</h2>${own(s).map(([k, n]) => `<a href="#${k}" ${k === room ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</div>`).join('')}<div class="foot"><button data-open="all">חיפוש בכל הדפים (Ctrl K)</button></div>`;
+  $('#dock').classList.toggle('shut', onTap && !openRow);
+  const on = $('.rooms [aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 40;
+  if (task && !task[2] && id === task[1]) task[2] = true;
+  goal();
+}
+
+const MORE = [['new-wish', 'משאלה חדשה'], ['plan', 'לתכנן יחד'], ['rikma-gefen', 'רקמת גפן'], ['rikma-bakery', 'המאפייה השכונתית']];
+const list = (rows) => rows.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('');
+function drawMap(q) {
+  const hit = (rows) => rows.filter(([, n]) => n.includes(q));
+  $('#map').innerHTML = q
+    ? `<div><h2>נמצאו</h2>${list(hit([...SIDES.flatMap((s) => s.rooms), ...MORE])) || 'אין דף בשם הזה'}</div>`
+    : SIDES.map((s) => `<div><h2>${title(s)}</h2>${list(own(s))}</div>`).join('');
+}
+function open(which) {
+  const back = seen.slice(1, 4);
+  $('#all').innerHTML = `<div><div class="top"><h2>כל הדפים</h2><button data-close>סגירה</button></div><input id="find" type="search" placeholder="לאן?" aria-label="חיפוש דף">${back.length ? `<div class="tabs">${back.map((k) => `<a href="#${k}">${nameOf(k)}</a>`).join('')}</div>` : ''}<div class="map" id="map"></div><div><h2>הרקמות שלי</h2><div class="tabs">${gefen}${bakery}</div></div><div class="tabs"><span>מדריך</span><span>מראה ושפה</span><span>פגישות, באתר אחר</span></div></div>`;
+  drawMap('');
+  const kinds = { buy: ['לבקש', [['new-wish', 'משאלה', 'מה שצריך, במילים שלך'], ['plan', 'לתכנן יחד', 'מה זה ידרוש, ומי ימלא מה']]], work: ['להציע', [['sold', 'הצעה אישית', 'קישור ללקוח שכבר דיברתם איתו'], ['missions', 'שירות', 'מה שאפשר להזמין ממך'], ['sold', 'מוצר', 'למכירה, אצל אחת הרקמות']]], rikma: ['ברקמה', [['acts', 'מטלה'], ['missions', 'משימה'], ['rikmas', 'משאב'], ['rikmas', 'רקמה חדשה']]] };
+  const order = PAGES[here()][0] === 'work' ? ['rikma', 'work', 'buy'] : ['buy', 'work', 'rikma'];
+  $('#plus').innerHTML = `<div><div class="top"><h2>מה להתחיל?</h2><button data-close>סגירה</button></div>${order.map((k) => `<div><h2>${kinds[k][0]}</h2><div class="kinds ${k === 'rikma' ? 'two' : ''}">${kinds[k][1].map(([to, n, s]) => `<a href="#${to}">${n}${s ? `<small>${s}</small>` : ''}</a>`).join('')}</div></div>`).join('')}</div>`;
+  $('#' + which).showModal();
+  if (which === 'all' && innerWidth >= 900) $('#find').focus();
+}
+const shut = () => document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+
+addEventListener('click', (e) => {
+  const el = e.target.closest('a[href^="#"],button,dialog');
+  if (!el) return;
+  if (el.tagName === 'DIALOG') { if (e.target === el) el.close(); return; }
+  if (el.dataset.task) { task = [...TASKS[el.dataset.task]]; taps = 0; draw(); return; }
+  if (el.id === 'stop') { task = null; draw(); return; }
+  if (el.hasAttribute('data-close')) { shut(); return; }
+  if (el.dataset.mode) { onTap = el.dataset.mode === 'tap'; openRow = false; draw(); return; }
+  if (onTap && !openRow && el.dataset.side === PAGES[here()][0]) { e.preventDefault(); openRow = true; if (task && !task[2]) taps++; draw(); return; }
+  if (el.tagName === 'A') openRow = !!el.dataset.side;
+  if (el.dataset.open || el.tagName === 'A') { if (task && !task[2]) taps++; goal(); }
+  if (el.dataset.open) open(el.dataset.open);
+  else if (el.tagName === 'A') { shut(); if (el.hash.slice(1) === here()) { draw(); scrollTo(0, 0); } }
+});
+addEventListener('input', (e) => { if (e.target.id === 'find') drawMap(e.target.value.trim()); });
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); shut(); open('all'); } });
+addEventListener('hashchange', () => { draw(); scrollTo(0, 0); $('#dock').classList.remove('less'); });
+let y = 0;
+addEventListener('scroll', () => { if (Math.abs(scrollY - y) > 8) { $('#dock').classList.toggle('less', scrollY > y && scrollY > 60); y = scrollY; } }, { passive: true });
+draw();
+}
+</script>
+</body>
+</html>

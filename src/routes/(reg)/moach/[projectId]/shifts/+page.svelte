@@ -108,7 +108,7 @@
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h1 class="text-2xl font-bold">{$t('shifts.page.title')}</h1>
     {#if data.mode !== 'off'}
-      <a class="text-sm underline" href="/me/shifts">{$t('shifts.me.link')}</a>
+      <a class="text-sm underline" href="/me/calendar?show=shifts">{$t('shifts.me.link')}</a>
     {/if}
   </div>
 

@@ -225,16 +225,16 @@
     "all": "Toutes les conversations de la rikma"
   },
   "forumPage": {
-    "title": "Choisissez un forum dans la liste",
-    "body": "Ouvrez une conversation existante, cherchez par rikma, ou partagez un lien direct vers un forum.",
+    "title": "Choisissez une conversation dans la liste",
+    "body": "Ouvrez une conversation existante, cherchez par rikma, ou partagez un lien direct vers elle.",
     "hint": "Sur ordinateur, le fil s’ouvre ici. Sur mobile, la liste laisse place à la conversation."
   },
   "forumLayout": {
-    "title": "Forums",
+    "title": "Conversations",
     "subtitle": "Toutes les conversations qui vous concernent au même endroit",
     "search": "Rechercher par titre, rikma ou message",
-    "blocked": "Vous n’avez pas l’autorisation de voir ce forum.",
-    "loadError": "Nous n’avons pas pu charger vos forums pour l’instant."
+    "blocked": "Vous n’avez pas l’autorisation de voir cette conversation.",
+    "loadError": "Nous n’avons pas pu charger vos conversations pour l’instant."
   },
   "forumThread": {
     "back": "Retour à la liste",

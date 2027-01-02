@@ -29,6 +29,6 @@
     "customerLabel": "Usuario o correo exacto en 1lev1",
     "customerPh": "usuario o correo",
     "customerHintRecurring": "Una venta recurrente abre una tarjeta de reporte mensual; un cliente identificado también confirma cada mes cuánto transfirió.",
-    "customerHintPaid": "La venta se registra como pagada: la compra aparece en la página de acuerdos del cliente, sin necesidad de confirmación."
+    "customerHintPaid": "La venta se registra como pagada: la compra aparece en Mis compras del cliente, sin necesidad de confirmación."
   }
 }

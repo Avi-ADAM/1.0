@@ -89,6 +89,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
     return {
       sale: result.sale,
       kind: result.kind,
+      // The same address is a purchase to one side and a sale to the other ($lib/nav).
+      navRoom: result.kind === 'sale' ? 'sold' : 'bought',
       due,
       updates,
       edits,

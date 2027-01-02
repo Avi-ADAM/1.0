@@ -117,7 +117,7 @@
       },
       "error": {
         "label": "Erreur",
-        "help": "La configuration de l’identité a échoué - voir la page d’identité pour les détails"
+        "help": "La configuration de l’identité a échoué. Les détails sont sur la page « Sécurité et appareils »"
       }
     }
   },

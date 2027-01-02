@@ -83,7 +83,7 @@ const letterRefused = (error: unknown): boolean => {
 
 export function mailQueue(
   db: QueueDb,
-  send: (letter: Letter) => Promise<Sent>,
+  send: (letter: Letter, urgent: boolean) => Promise<Sent>,
   deps: { failed: (error: unknown) => unknown; now?: () => number; newId?: () => string; note?: (line: string) => void }
 ) {
   const { failed, now = Date.now, newId = () => crypto.randomUUID(), note = () => {} } = deps;
@@ -113,7 +113,7 @@ export function mailQueue(
       const urgentOnly = Number(hour) >= PACE.hour || Number(day) >= PACE.day;
 
       const [next] = await run(
-        `select id, letter, tries from mail.queue where not_before <= $1${urgentOnly ? ' and urgent = 1' : ''}
+        `select id, letter, tries, urgent from mail.queue where not_before <= $1${urgentOnly ? ' and urgent = 1' : ''}
          order by urgent desc, queued_at, id limit 1`,
         [at]
       );
@@ -139,7 +139,7 @@ export function mailQueue(
   async function step(): Promise<boolean> {
     const next = await take();
     if (!next) return false;
-    const out = await send(JSON.parse(String(next.letter)) as Letter);
+    const out = await send(JSON.parse(String(next.letter)) as Letter, Number(next.urgent) === 1);
 
     if (out.ok) {
       await drop(next.id);

@@ -77,6 +77,8 @@ export interface ForumView {
   recipients: string[];
   /** 'rikma' = the rikma's general conversation; the client names it in the reader's language. */
   channel: 'rikma' | null;
+  /** The reader belongs to the rikma, so its name here opens it from the inside. */
+  isMember: boolean;
   /**
    * What the conversation is about, when its page can show the subject's timeline
    * to this reader: a member of the rikma. An outsider in the thread (a
@@ -296,6 +298,7 @@ export function normalizeForum(entity: any, userId: string): ForumView | null {
   });
   const lastMessage = sortedMessages[sortedMessages.length - 1] || null;
   const recipients = participantIdsForForum(entity);
+  const isMember = projectMembers(project).includes(String(userId));
 
   return {
     id: String(entity.id),
@@ -312,7 +315,8 @@ export function normalizeForum(entity: any, userId: string): ForumView | null {
     messages: sortedMessages,
     recipients,
     channel: kind === 'project' && isRikmaForumSubject(attrs?.subject) ? 'rikma' : null,
-    timeline: projectMembers(project).includes(String(userId)) ? forumSubjectOf(attrs) : null,
+    isMember,
+    timeline: isMember ? forumSubjectOf(attrs) : null,
     md: {
       pid: projectId,
       projectName,

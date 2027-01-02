@@ -238,7 +238,7 @@
   },
   "gift": {
     "gift": "Produit",
-    "seeProject": "Voir le projet",
+    "seeProject": "Voir la rikma",
     "buyNow": "Acheter maintenant",
     "notAvailable": "Non disponible",
     "unlimited": "Illimité",
@@ -361,8 +361,6 @@
     "saveKeyWarning": "Enregistrez-la maintenant - elle ne sera plus affichée.",
     "cancel": "Annuler",
     "create": "Créer",
-    "identityTitle": "Votre identité cryptographique",
-    "identityDesc": "Une clé de signature personnelle qui ne vit que dans votre navigateur. Le serveur n’en détient jamais de copie - même nous ne pouvons pas falsifier d’actions en votre nom.",
     "identityManage": "Détails",
     "noEmails": "Ne pas m’envoyer d’e-mails",
     "days": [
@@ -443,7 +441,7 @@
     "message9": "Votre liste de rikmas - une rikma est un groupe qui collabore. Cliquez sur un nom pour aller à son cerveau ; le plus en crée une nouvelle",
     "myfr": "Mes rikmas",
     "crnfr": "Créer une nouvelle rikma",
-    "message12": "Barre de navigation inférieure - cerveau de la rikma, discussion, créer un nouveau projet, le cœur, et le menu du profil"
+    "message12": "Le menu : Accueil, Achats, Activité et Moi. Le plus lance quelque chose de nouveau, et le bouton à points ouvre toutes les pages"
   },
   "meSettings": {
     "title": "Paramètres",
@@ -484,8 +482,8 @@
     "subtitle": "Tous vos produits de toutes les rikmas - et la gestion des ventes en un seul endroit",
     "newProduct": "Nouveau produit",
     "search": "Rechercher des produits...",
-    "filterByProject": "Filtrer par projet",
-    "allProjects": "Tous les projets",
+    "filterByProject": "Filtrer par rikma",
+    "allProjects": "Toutes les rikmas",
     "noProducts": "Aucun produit trouvé",
     "noProductsDesc": "Vous n’avez aucun produit disponible à la vente pour l’instant",
     "loading": "Chargement des produits...",
@@ -493,7 +491,7 @@
     "productName": "Nom du produit",
     "price": "Prix",
     "quantity": "Quantité disponible",
-    "project": "Projet",
+    "project": "Rikma",
     "actions": "Actions",
     "sellButton": "Vendre",
     "refresh": "Actualiser les données",
@@ -513,7 +511,7 @@
     "linkCopied": "Lien copié dans le presse-papiers",
     "linkCopyFailed": "Échec de la copie du lien",
     "refreshed": "Données des produits actualisées",
-    "unknownProject": "Projet inconnu",
+    "unknownProject": "Rikma inconnue",
     "claimsMineOne": "Vous avez 1 déclaration de vente en attente de votre réponse sur la page Lev",
     "claimsMineMany": "Vous avez {{count}} déclarations de vente en attente de votre réponse sur la page Lev",
     "claimsWaitingOne": "1 déclaration de vente en attente du consentement du détenteur",

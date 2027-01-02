@@ -142,7 +142,8 @@ asked wherever it is listed or opened. Off: `PUBLISH_SCAN=off`; needs `CONTENT_R
 **All mail leaves in one slow line** (`src/lib/server/mailQueue.ts`): one a minute for the whole site, with a cap for the hour
 and the day, kept in the Postgres all its copies share. Send only with `sendMailSafe` (`ok` means it was taken, not that it left);
 `urgent` for a mail somebody waits for, `goodForMs` for one that expires. A block stops the line and tells the team
-(`mailAlarm.ts`). Off: `MAIL_QUEUE=off`.
+(`mailAlarm.ts`). Off: `MAIL_QUEUE=off`. Who carries it is `MAIL_OWN` (`off` = Zoho, `notices`, `all` = our own Stalwart,
+`docs/inprogress/PLAN_OWN_MAIL.md`); what a recipient's server refuses comes back later, to `/api/mail/bounce`.
 
 **Server→Strapi fetch** is globally patched in `hooks.server.js` to stamp the
 `x-strapi-gate` secret (nginx blocks ungated requests) and CORS for the

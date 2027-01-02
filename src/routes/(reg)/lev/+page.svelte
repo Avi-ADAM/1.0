@@ -14,7 +14,9 @@
   import { readNoticePrefs } from '$lib/notices';
 
   // New architecture imports
-  import { finalSwiperArray, mergedFeed } from '$lib/stores/levDerived';
+  import { finalSwiperArray, mergedFeed, processedWegets } from '$lib/stores/levDerived';
+  import { waitsOnOthers } from '$lib/notices/fold';
+  import { nav } from '$lib/nav/state.svelte';
   import { clientSurface } from '$lib/translation/clientSurface.svelte';
   import { levGroups, provideLevTranslations } from '$lib/components/lev/levTranslations';
   import { isCardsView, projectFilter, levView, milon } from '$lib/stores/levStores';
@@ -182,6 +184,18 @@
     purchases: aniCounts.buy ?? 0
   });
 
+  // The menu's badge: the count the home page opens with, kept true while I answer here.
+  // A monthly resource's cycles are one card in the feed and a vote each, so they come unfolded.
+  const VOTES = new Set(anisForFocus('votes'));
+  const waiting = $derived(
+    [...$mergedFeed.filter((i) => i.ani !== 'wegets'), ...$processedWegets].filter(
+      (i) => VOTES.has(i.ani) && !i.already && !waitsOnOthers(i)
+    ).length
+  );
+  $effect(() => {
+    if ($dataMode === 'full') nav.waiting = waiting;
+  });
+
   /**
    * Projects represented in the feed, for the project filter — counted before
    * the project filter itself, so the chip you are *not* on is still offered
@@ -291,6 +305,17 @@
     mode = 5;
     isOpen = true;
   }
+
+  /** What the open window shows has a page of its own. */
+  const fullPage = $derived(
+    mode == 1 && eizeish
+      ? `/user/${eizeish}`
+      : mode == 2 && eizep
+        ? `/project/${eizep}`
+        : mode == 5 && eizeme
+          ? `/availableMission/${eizeme}`
+          : null
+  );
 
   function hover(event) {
     u = event.id;
@@ -632,7 +657,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('lev.page.title')}</title>
+  <title>{$t('nav.room.lev')} · 1💗1</title>
 </svelte:head>
 
 {#if loading}
@@ -670,6 +695,12 @@
               />
             </svg>
           </button>
+          {#if fullPage}
+            <a class="full-page" href={fullPage}>
+              {$t('nav.ui.fullPage')}
+              <span class="inline-block ltr:-scale-x-100" aria-hidden="true">←</span>
+            </a>
+          {/if}
           {#if mode == 1}
             <span>
               <Hevel userId={eizeish} onProj={proj} />
@@ -823,11 +854,22 @@
 {/if}
 
 <style>
+  .full-page {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    margin: 0.25rem 1rem 0;
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
   .chips {
     position: fixed;
     /* Below the cards/coins switch, which owns top:1rem center (z-[1000]) */
     top: 4.5rem;
-    inset-inline: 1rem;
+    inset-inline: calc(1rem + var(--nav-w)) 1rem;
     z-index: 40;
     display: flex;
     flex-direction: column;

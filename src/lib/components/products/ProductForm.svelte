@@ -1282,7 +1282,7 @@
 
   <!-- save bar (phone/tablet), above the app's bottom nav -->
   <div
-    class="sticky bottom-24 z-10 flex items-center gap-3 rounded-2xl border border-[#eee2a6] bg-[#fffdf7] p-3 shadow-[0_-6px_30px_rgba(0,0,0,.18)] lg:hidden"
+    class="sticky bottom-[calc(var(--foot-now)+.5rem)] transition-[bottom] duration-300 motion-reduce:transition-none z-10 flex items-center gap-3 rounded-2xl border border-[#eee2a6] bg-[#fffdf7] p-3 shadow-[0_-6px_30px_rgba(0,0,0,.18)] lg:hidden"
   >
     <div class="min-w-0 flex-1">
       <strong class="block truncate text-xl font-extrabold text-[#c8155f]" dir="auto">{totalText}</strong>

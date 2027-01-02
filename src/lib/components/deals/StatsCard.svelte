@@ -69,6 +69,8 @@
 
   .stats-card.gold { --accent: #fcd34d; }
   .stats-card.pink { --accent: #f472b6; }
+  /* A pale number on a white card: by day Business writes it in its blue. */
+  :global(html.business:not(.dark)) .stats-card:is(.gold, .pink) { --accent: var(--surface-accent); }
 
   .stats-card:hover {
     transform: translateY(-4px);

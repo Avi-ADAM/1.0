@@ -16,7 +16,6 @@
   <StatsCard
     label={$t('deals.activeDeals')}
     value={stats.activeDeals}
-    sub={`<span style="color:#4ade80">↑ 1</span> ${$t('deals.fromLastMonth')}`}
     iconKind="urgent"
     variant="gold"
   />

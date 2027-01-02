@@ -65,7 +65,7 @@
     "offerings": {
       "q": "How do I publish what I offer?",
       "a": "Your offerings are how rikmas and customers find you.",
-      "s1": "Open My offerings.",
+      "s1": "Open Missions.",
       "s2": "Add a service, product, knowledge, equipment or time you are willing to give.",
       "s3": "Save. Your offerings show on the discovery pages and in matches.",
       "go": "To my offerings"
@@ -173,7 +173,7 @@
       "a": "Shifts suit a mission that needs several people at several times.",
       "s1": "In the rikma brain, open Shifts and mark when you can.",
       "s2": "The roster is built from everyone's availability. You can swap a shift with another member.",
-      "s3": "All your shifts, from every rikma, are in one list on My shifts.",
+      "s3": "All your shifts, from every rikma, are in one list in My month.",
       "go": "To my shifts"
     },
     "reportSale": {
@@ -277,7 +277,7 @@
     "opportunities": {
       "q": "How do I save an opportunity I found?",
       "a": "Your opportunity box is private: what you pasted and what your agent found.",
-      "s1": "Open My opportunities.",
+      "s1": "Open Opportunities.",
       "s2": "Paste a link or text, or ask your agent to search.",
       "s3": "Save what is worth it, and tap I'm on it when you start pursuing it. Put the rest aside.",
       "go": "To my opportunities"

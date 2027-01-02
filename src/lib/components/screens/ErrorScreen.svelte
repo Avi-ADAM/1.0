@@ -58,7 +58,7 @@
 <Header />
 
 <div
-  class="grid items-center justify-center bg-goldGrad px-4 py-16 text-center"
+  class="ground grid items-center justify-center bg-goldGrad business:bg-none px-4 py-16 text-center"
   style="min-height: 100vh;"
 >
   <div class="mx-auto max-w-xl">
@@ -141,9 +141,16 @@
     </p>
 
     <img
-      class="mx-auto mt-6 max-w-full"
+      class="mx-auto mt-6 max-w-full business:hidden"
       alt=""
       src="https://res.cloudinary.com/love1/image/upload/v1720630795/error1_t2fvd8-Photoroom_uphvtj.png"
     />
   </div>
 </div>
+
+<style>
+  /* Business has no metal: the page's own ground, and the ink of the pair on it. */
+  :global(html.business) .ground {
+    --gold-rgb: var(--goldink-rgb);
+  }
+</style>

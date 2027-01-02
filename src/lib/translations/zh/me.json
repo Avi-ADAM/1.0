@@ -15,10 +15,12 @@
     "hideKey": "隐藏",
     "algo": "算法",
     "createdAt": "创建时间",
-    "signedEvents": "您签名的事件",
     "retry": "重试",
-    "backToMe": "返回个人资料",
     "nothing": "- 无数据 -"
+  },
+  "security": {
+    "title": "安全与设备",
+    "intro": "谁可以代表您签名，以及通过哪些设备。如果设备丢失，可在这里处理。"
   },
   "income": {
     "title": "我在这里赚到了什么",
@@ -147,7 +149,8 @@
     "show": {
       "all": "全部",
       "work": "工作",
-      "resources": "资源"
+      "resources": "资源",
+      "shifts": "班次"
     },
     "whichResource": "显示哪个资源",
     "allResources": "所有资源",
@@ -192,7 +195,8 @@
       "resources": "在里克玛中的资源",
       "mine": "我的资源列表",
       "received": "收到的款项",
-      "ledger": "出借记录和已封锁的日期"
+      "ledger": "出借记录和已封锁的日期",
+      "shifts": "即将到来的班次"
     },
     "block": {
       "open": "封锁日期",

@@ -125,7 +125,7 @@ export interface IncomeSummary {
 export const AFTER_WORK_GRACE_DAYS = 30;
 
 const DAY_MS = 86_400_000;
-const UNKNOWN_RIKMA = '-';
+export const UNKNOWN_RIKMA = '-';
 
 function round2(n: number): number {
   return Math.round((n + Number.EPSILON) * 100) / 100;

@@ -161,7 +161,7 @@
   .row:last-child { border-bottom: none; }
   .l { font-size: 12px; color: var(--tm); }
   .v { font-size: 13px; font-weight: 700; color: var(--text); }
-  .v.paid     { color: #4ade80; }
+  .v.paid     { color: var(--success); }
   .v.pending  { color: var(--gold-l); }
   .v.approval { color: var(--pink-l); }
   .divider { height: 1px; background: var(--border-g); margin: 4px 0; }
@@ -221,5 +221,5 @@
     line-height: 1.55;
     color: var(--gold-l);
   }
-  .pay-note.done { color: #4ade80; }
+  .pay-note.done { color: var(--success); }
 </style>

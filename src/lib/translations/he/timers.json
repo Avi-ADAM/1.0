@@ -96,6 +96,7 @@
   "proEmpty": "עדיין אין משימה עם טיימר.",
   "proNoMatch": "אין משימה שמתאימה לסינון הזה.",
   "proHours": "{{done}} שעות",
+  "month": "החודש: {{hours}} שעות",
   "proHoursOf": "{{done}} מתוך {{target}} שעות",
   "proProgressLabel": "התקדמות מול השעות שהוקצו",
   "proStart": "הפעלה",

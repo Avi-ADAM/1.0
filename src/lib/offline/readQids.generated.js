@@ -512,6 +512,7 @@ export const READ_QIDS = [
   "mrsListRecurringSaleEngines",
   "myMissionClocks",
   "myOpportunities",
+  "myWishesInMotion",
   "nameScriptsFor",
   "offsiteDealLead",
   "offsiteDealOwnMissions",

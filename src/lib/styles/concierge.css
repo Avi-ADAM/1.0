@@ -168,18 +168,18 @@ html.personal:not(.dark) {
 }
 
 /* --- BUSINESS · LIGHT ---------------------------------------------------- */
-/* Slate and blue, the business identity's own palette (app.postcss). Gold's
+/* Cream, slate ink and blue, the business identity's own palette (app.postcss). Gold's
    role — labels, headings, the "open" accent — becomes navy; barbi's — the
    call to action — becomes the primary blue. */
 html.business {
-  --cg-bg: #eef2f7;
-  --cg-bg-rgb: 238 242 247;
+  --cg-bg: #f4f1ea;
+  --cg-bg-rgb: 244 241 234;
   --cg-s1: #ffffff;
   --cg-s1-rgb: 255 255 255;
-  --cg-s2: #f8fafc;
-  --cg-s2-rgb: 248 250 252;
-  --cg-s3: #f1f5f9;
-  --cg-s4: #e2e8f0;
+  --cg-s2: #fbf9f4;
+  --cg-s2-rgb: 251 249 244;
+  --cg-s3: #f7f4ec;
+  --cg-s4: #e9e3d6;
 
   --cg-ink: #0f172a; /* 17.4:1 */
   --cg-ink-hi: #0b1220;
@@ -230,8 +230,8 @@ html.business {
   --cg-g-mintd: #047857;
   --cg-g-sky: #0284c7;
   --cg-g-skyd: #0369a1;
-  --cg-g-s3: #f1f5f9;
-  --cg-g-s4: #e2e8f0;
+  --cg-g-s3: #f7f4ec;
+  --cg-g-s4: #e9e3d6;
 
   --cg-on-cta: #f8fafc; /* 6.4:1 on #1d4ed8 */
   --cg-on-metal: #f8fafc;

@@ -38,7 +38,8 @@
 | מסמך | מה נשאר |
 | - | - |
 | [PLAN_INNER_PAGES](./inprogress/PLAN_INNER_PAGES.md) | **המסמך המוביל לדפים הפנימיים:** ה-hub = מה היום, הלב = התור המלא, המוח = הרקמות שלי. P0–P1 ✅, P2 (תור אחד) התחיל. P3–P6 פתוחים |
-| [PLAN_ONE_HOME](./inprogress/PLAN_ONE_HOME.md) | איחוד הדפים האישיים: בית אחד (`/hub`), והלב הוא "הצג הכול" שלו. מפרט את P4 ו-P6 של PLAN_INNER_PAGES. בשלב 1 נבנו הזירוז וההפניה של `/` לבית, ומחכים לפריסה ולמדידה. השמות, "הצג הכול" ושלבים 2–5 פתוחים |
+| [PLAN_ONE_HOME](./inprogress/PLAN_ONE_HOME.md) | איחוד הדפים האישיים: בית אחד (`/hub`), והלב הוא "הצג הכול" שלו. מפרט את P4 ו-P6 של PLAN_INNER_PAGES. נבנו הזירוז, ההפניה של `/` לבית והמדורים, ומחכים לפריסה ולמדידה. את שלבים 2–5 החליף PLAN_TWO_SIDES |
+| [PLAN_TWO_SIDES](./inprogress/PLAN_TWO_SIDES.md) | **הניווט של האתר:** שני צדדים, קניות ועשייה. חמישה דברים בתפריט, שורת חדרים מעליו, וכל שם בתוך דף הוא דלת. מפה אחת בקוד (`src/lib/nav/siteMap.ts`). כאן גם הצבעים של הביזנס: קרם, בלי ורוד. נבנה, מחכה לפריסה. נשארה רשימת הדפים של הסוכנים |
 | [PLAN_INSIDE_EXPERIENCE](./inprogress/PLAN_INSIDE_EXPERIENCE.md) | הסקירה שמאחורי INNER_PAGES. I0 ו-I2 בנויים, I1, I3 ו-I8 חלקית |
 | [PLAN_DAILY_DIGEST](./inprogress/PLAN_DAILY_DIGEST.md) | החישוב והתצוגה ב-hub בנויים. **עוד לא נשלח לאף אחד** |
 | [PLAN_OWN_MAIL](./inprogress/PLAN_OWN_MAIL.md) | שרת מייל משלנו (Stalwart) במקום Zoho. מותקן, מגובה ומגיע לתיבה ב-Gmail. נשארו ניסיון ב-Outlook, החזרות שמגיעות להתראות וחיבור האתר |

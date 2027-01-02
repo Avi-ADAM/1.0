@@ -7,7 +7,7 @@ import { spaceSyncIsOff } from '$lib/space/syncFlag';
 import { contentReportsOpen } from '$lib/server/report/open';
 import { publishScanOpen, reviewOpen } from '$lib/server/report/review';
 
-export const load = async ({ url, locals }) => {
+export const load = async ({ url, locals, cookies }) => {
   const { pathname } = url;
   const { lang, uid, un, email, isDesktop, userAgent, tok, sessionExpired, currency, currencyChosen } = locals;
   // `locale` (from sveltekit-i18n) is a single module-level store shared by
@@ -51,6 +51,10 @@ export const load = async ({ url, locals }) => {
     contentReview: reviewOpen(),
     // The same for what is published (PLAN_PUBLISH_SCAN).
     publishScan: publishScanOpen(),
+    // The menu of two sides (docs/inprogress/PLAN_TWO_SIDES.md). TWO_SIDES=off brings the previous bar back.
+    twoSides: env.TWO_SIDES !== 'off',
+    // On a wide screen: the member folded the menu's column down to the bar.
+    navFolded: cookies.get('navfold') === '1',
     // Set once, on the request where the dead cookie was found and cleared, so
     // the layout can show "your session expired — sign in again" instead of
     // letting a long-absent member think they were never logged in.

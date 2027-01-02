@@ -58,11 +58,11 @@
   }
 </script>
 
-<section class="rounded-2xl bg-white/5 border border-white/10 p-4">
+<section class="rounded-2xl bg-night-card/5 border border-night-line/10 p-4">
   <h2 class="text-sm font-bold">{$t('hub.opps.prefs.title')}</h2>
-  <p class="mt-1 text-xs text-white/60">{$t('hub.opps.prefs.sub')}</p>
+  <p class="mt-1 text-xs text-night-ink/60">{$t('hub.opps.prefs.sub')}</p>
 
-  <label class="block mt-3 text-xs text-white/70" for="opp-seeking">{$t('hub.opps.prefs.seeking')}</label>
+  <label class="block mt-3 text-xs text-night-ink/70" for="opp-seeking">{$t('hub.opps.prefs.seeking')}</label>
   <textarea
     id="opp-seeking"
     bind:value={seeking}
@@ -70,10 +70,10 @@
     maxlength="1000"
     dir="auto"
     placeholder={$t('hub.opps.prefs.seekingPh')}
-    class="mt-1 w-full rounded-xl bg-black/20 border border-white/10 p-3 text-sm text-white placeholder:text-white/40"
+    class="mt-1 w-full rounded-xl bg-night-well/20 border border-night-line/10 p-3 text-sm text-night-ink placeholder:text-night-ink/40"
   ></textarea>
 
-  <label class="block mt-3 text-xs text-white/70" for="opp-offering">{$t('hub.opps.prefs.offering')}</label>
+  <label class="block mt-3 text-xs text-night-ink/70" for="opp-offering">{$t('hub.opps.prefs.offering')}</label>
   <textarea
     id="opp-offering"
     bind:value={offering}
@@ -81,49 +81,49 @@
     maxlength="1000"
     dir="auto"
     placeholder={$t('hub.opps.prefs.offeringPh')}
-    class="mt-1 w-full rounded-xl bg-black/20 border border-white/10 p-3 text-sm text-white placeholder:text-white/40"
+    class="mt-1 w-full rounded-xl bg-night-well/20 border border-night-line/10 p-3 text-sm text-night-ink placeholder:text-night-ink/40"
   ></textarea>
 
-  <p class="mt-3 text-xs text-white/70">{$t('hub.opps.prefs.accept')}</p>
+  <p class="mt-3 text-xs text-night-ink/70">{$t('hub.opps.prefs.accept')}</p>
   <div class="mt-1 flex flex-wrap gap-1.5">
     {#each COMPS as c (c)}
       <button
         type="button"
         aria-pressed={accept.includes(c)}
         class="text-xs rounded-full px-3 py-1 border {accept.includes(c)
-          ? 'bg-white text-bluesun border-white'
-          : 'border-white/20 text-white/80'}"
+          ? 'bg-night-on text-night border-night-on'
+          : 'border-night-line/20 text-night-ink/80'}"
         onclick={() => toggle(c)}
       >{$t(`hub.opps.comp.${c}`)}</button>
     {/each}
   </div>
 
-  <label class="mt-3 flex items-center gap-2 text-xs text-white/70">
+  <label class="mt-3 flex items-center gap-2 text-xs text-night-ink/70">
     {$t('hub.opps.prefs.perWeek')}
     <input
       type="number"
       min="1"
       max="50"
       bind:value={perWeek}
-      class="w-16 rounded-lg bg-black/20 border border-white/10 px-2 py-1 text-sm text-white"
+      class="w-16 rounded-lg bg-night-well/20 border border-night-line/10 px-2 py-1 text-sm text-night-ink"
     />
   </label>
 
   <fieldset class="mt-4">
-    <legend class="text-xs text-white/70">{$t('hub.opps.prefs.mode.title')}</legend>
+    <legend class="text-xs text-night-ink/70">{$t('hub.opps.prefs.mode.title')}</legend>
     <div class="mt-1 space-y-1.5">
       {#each MODES as m (m)}
-        <label class="flex items-start gap-2 text-xs text-white/85">
+        <label class="flex items-start gap-2 text-xs text-night-ink/85">
           <input type="radio" name="opp-mode" value={m} bind:group={mode} class="mt-0.5" />
           <span>
             <span class="font-semibold">{$t(`hub.opps.prefs.mode.${m}`)}</span>
-            <span class="block text-white/55">{$t(`hub.opps.prefs.mode.${m}Sub`)}</span>
+            <span class="block text-night-ink/55">{$t(`hub.opps.prefs.mode.${m}Sub`)}</span>
           </span>
         </label>
       {/each}
     </div>
     {#if mode !== 'off'}
-      <p class="mt-2 text-[11px] text-white/55">{$t('hub.opps.prefs.mode.shown')}</p>
+      <p class="mt-2 text-[11px] text-night-ink/55">{$t('hub.opps.prefs.mode.shown')}</p>
     {/if}
   </fieldset>
 
@@ -131,9 +131,9 @@
     <button
       type="button"
       disabled={busy}
-      class="text-sm font-bold rounded-full px-4 py-2 bg-white text-bluesun disabled:opacity-40"
+      class="text-sm font-bold rounded-full px-4 py-2 bg-night-on text-night disabled:opacity-40"
       onclick={save}
     >{busy ? $t('hub.opps.prefs.saving') : $t('hub.opps.prefs.save')}</button>
-    {#if note}<span class="text-xs text-white/70" role="status">{note}</span>{/if}
+    {#if note}<span class="text-xs text-night-ink/70" role="status">{note}</span>{/if}
   </div>
 </section>

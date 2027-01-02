@@ -809,7 +809,7 @@
        and the deck's top inset has to agree. */
     --lev-head-h: 0rem;
     height: 100dvh;
-    width: 100vw;
+    width: calc(100vw - var(--nav-w));
     border: none;
     position: relative;
     /* Royal Gold & Pink Mesh Gradient */

@@ -164,10 +164,6 @@
     }
   }
 
-  function viewProduct(productId) {
-    window.open(`/gift/${productId}`, '_blank');
-  }
-
   async function refreshProductData() {
     loading = true;
     try {
@@ -189,13 +185,13 @@
 </script>
 
 <svelte:head>
-  <title>{$t('pages.salesCenter.title')}</title>
+  <title>{$t('nav.page.myProducts')} · 1lev1</title>
 </svelte:head>
 
 <main class="page-wrap" dir={$isRtl ? 'rtl' : 'ltr'}>
   <div class="page-top anim">
     <div>
-      <h1 class="page-title">{$t('pages.salesCenter.title')}</h1>
+      <h1 class="page-title">{$t('nav.page.myProducts')}</h1>
       <p class="page-sub">{$t('pages.salesCenter.subtitle')}</p>
     </div>
     <div class="top-actions">
@@ -307,7 +303,9 @@
             <div class="product-head">
               <div class="product-info">
                 <h3 class="product-name">{product.attributes.name}</h3>
-                <p class="product-project">{getProjectName(product)}</p>
+                <p class="product-project">
+                  {#if product.attributes.projectcreates?.data?.[0]}<a class="name-link" href="/moach/{product.attributes.projectcreates.data[0].id}">{getProjectName(product)}</a>{:else}{getProjectName(product)}{/if}
+                </p>
               </div>
               <div class="product-actions">
                 <button
@@ -326,8 +324,7 @@
                   </svg>
                 </button>
 
-                <button
-                  onclick={() => viewProduct(product.id)}
+                <a href="/gift/{product.id}" target="_blank" rel="noopener"
                   class="icon-btn"
                   title={$t('pages.salesCenter.viewProduct')}
                   aria-label={$t('pages.salesCenter.viewProduct')}
@@ -346,7 +343,7 @@
                       d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                     ></path>
                   </svg>
-                </button>
+                </a>
               </div>
             </div>
 

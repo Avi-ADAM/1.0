@@ -3,9 +3,9 @@
   import { isRtl } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import type { EntityIconKind } from '$lib/celim/icons/entityIcons';
-  import { goto } from '$app/navigation';
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
+  import { rikmaHref } from '$lib/notices/links';
   import type { PendingRequestData } from '$lib/server/deals/dealsQueries';
 
   const KIND_ICON: Record<string, EntityIconKind> = {
@@ -46,22 +46,14 @@
     if (isNaN(d.getTime())) return '-';
     return `${d.getDate()}.${d.getMonth() + 1}.${String(d.getFullYear()).slice(2)}`;
   }
-
-  function navigate() {
-    goto(`/deals/request/${req.id}`);
-  }
 </script>
 
 <div
   class="card"
   dir={$isRtl ? 'rtl' : 'ltr'}
-  role="button"
-  tabindex="0"
-  onclick={navigate}
-  onkeydown={(e) => e.key === 'Enter' && navigate()}
 >
   <div class="toper">
-    <div class="icon" style="background:{bg}">{icon}</div>
+    <div class="icon" style="background:{bg}"><EntityIcon kind={icon} size={22} /></div>
     <span class="badge"><EntityIcon kind="waiting" size={12} /> {kind === 'buy' ? $t('deals.pendingBuy') : $t('deals.pendingSell')}</span>
   </div>
 
@@ -69,7 +61,6 @@
     <a
       href={`/concierge/${req.sourceRatsonId}`}
       class="wish-source"
-      onclick={(e) => e.stopPropagation()}
       title={$t('deals.fromWishTitle')}
     >
       <span class="ws-gem"></span>
@@ -82,12 +73,14 @@
   <div class="chips">
     <span class="chip">{category}</span>
     {#if kind === 'sell' && req.requesterName}
-      <span class="chip buyer"><EntityIcon kind="person" size={12} /> {req.requesterName}</span>
+      <span class="chip buyer"><EntityIcon kind="person" size={12} /> {#if req.requesterId}<a class="name-link" href="/user/{req.requesterId}">{req.requesterName}</a>{:else}{req.requesterName}{/if}</span>
     {/if}
   </div>
 
-  <div class="product">{req.productName || '-'}</div>
-  <div class="project">{req.projectName || '-'}</div>
+  <div class="product"><a class="open" href="/deals/request/{req.id}">{req.productName || '-'}</a></div>
+  <div class="project">
+    {#if req.projectId && req.projectName}<a class="name-link" href={rikmaHref(req.projectId, kind === 'sell')}>{req.projectName}</a>{:else}{req.projectName || '-'}{/if}
+  </div>
 
   <div class="meta">
     <div class="meta-item">
@@ -134,13 +127,13 @@
     padding: 1px;
   }
   .card:hover,
-  .card:focus-visible {
+  .card:has(.open:focus-visible) {
     transform: translateY(-4px);
     border-color: transparent;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   }
   .card:hover::after,
-  .card:focus-visible::after {
+  .card:has(.open:focus-visible)::after {
     opacity: 1;
   }
 
@@ -197,10 +190,27 @@
     color: var(--text);
     margin-bottom: 4px;
   }
+  /* The name opens the request from anywhere on the card; the other links stand above it. */
+  .open {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
   .project {
     font-size: 12px;
     color: var(--tm);
     margin-bottom: 16px;
+  }
+  .project a,
+  .chip a,
+  .wish-source {
+    position: relative;
+    z-index: 1;
   }
 
   .meta {

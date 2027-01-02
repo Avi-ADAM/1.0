@@ -96,6 +96,7 @@
   "proEmpty": "还没有任务带有计时器。",
   "proNoMatch": "没有任务符合此筛选条件。",
   "proHours": "{{done}} 小时",
+  "month": "本月：{{hours}} 小时",
   "proHoursOf": "{{done}} / {{target}} 小时",
   "proProgressLabel": "相对于分配小时数的进度",
   "proStart": "开始",

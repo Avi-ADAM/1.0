@@ -15,10 +15,12 @@
     "hideKey": "隠す",
     "algo": "アルゴリズム",
     "createdAt": "作成日時",
-    "signedEvents": "あなたが署名した記録",
     "retry": "もう一度試す",
-    "backToMe": "プロフィールに戻る",
     "nothing": "- データなし -"
+  },
+  "security": {
+    "title": "セキュリティとデバイス",
+    "intro": "誰が、どのデバイスからあなたとして署名できるか。デバイスをなくしたときも、ここで対応します。"
   },
   "income": {
     "title": "ここで得た収入",
@@ -147,7 +149,8 @@
     "show": {
       "all": "すべて",
       "work": "仕事",
-      "resources": "リソース"
+      "resources": "リソース",
+      "shifts": "シフト"
     },
     "whichResource": "表示するリソース",
     "allResources": "すべてのリソース",
@@ -192,7 +195,8 @@
       "resources": "リクマにあるリソース",
       "mine": "私のリソースの一覧",
       "received": "受け取ったお金",
-      "ledger": "貸し出しとブロックした日"
+      "ledger": "貸し出しとブロックした日",
+      "shifts": "これからのシフト"
     },
     "block": {
       "open": "日付をブロック",

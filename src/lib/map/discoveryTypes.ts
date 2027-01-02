@@ -56,11 +56,11 @@ export const LENS_LAYERS: Record<DiscoveryLens, MapLayerId[]> = {
 };
 
 export const LAYER_COLORS: Record<MapLayerId, string> = {
-  wishes: '#ec4899',
+  wishes: 'var(--map-wishes)',
   maagadim: '#8b5cf6',
   offers: '#f97316',
   missions: '#3b82f6',
   resources: '#10b981',
   products: '#eab308',
-  projects: '#ff0092'
+  projects: 'var(--map-projects)'
 };

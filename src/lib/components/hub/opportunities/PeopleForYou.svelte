@@ -49,45 +49,45 @@
 </script>
 
 {#if view !== 'hidden' && view !== 'loading'}
-  <section class="rounded-2xl bg-white/5 border border-white/10 p-4">
+  <section class="rounded-2xl bg-night-card/5 border border-night-line/10 p-4">
     <h2 class="text-sm font-bold">🤝 {$t('hub.opps.people.title')}</h2>
 
     {#if view === 'off'}
-      <p class="mt-1 text-xs text-white/65">{$t('hub.opps.people.off')}</p>
+      <p class="mt-1 text-xs text-night-ink/65">{$t('hub.opps.people.off')}</p>
     {:else if view === 'needBrief'}
-      <p class="mt-1 text-xs text-white/65">{$t('hub.opps.people.needBrief')}</p>
+      <p class="mt-1 text-xs text-night-ink/65">{$t('hub.opps.people.needBrief')}</p>
     {:else if !people.length}
-      <p class="mt-1 text-xs text-white/65">{$t('hub.opps.people.none')}</p>
+      <p class="mt-1 text-xs text-night-ink/65">{$t('hub.opps.people.none')}</p>
     {:else}
-      <p class="mt-1 text-xs text-white/55">{$t('hub.opps.people.sub')}</p>
+      <p class="mt-1 text-xs text-night-ink/55">{$t('hub.opps.people.sub')}</p>
       <div class="mt-3 space-y-3">
         {#each people as p (p.id)}
-          <article class="rounded-xl bg-white/5 border border-white/10 p-3">
+          <article class="rounded-xl bg-night-card/5 border border-night-line/10 p-3">
             <div class="flex items-center gap-2">
-              <a href="/user/{p.id}" dir="auto" class="text-sm font-bold text-white no-underline">{p.username}</a>
+              <a href="/user/{p.id}" dir="auto" class="text-sm font-bold text-night-ink no-underline">{p.username}</a>
               {#if p.skills.length}
-                <span dir="auto" class="text-[11px] text-white/55 truncate">{p.skills.filter((s) => !isHiddenVocab(s)).slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
+                <span dir="auto" class="text-[11px] text-night-ink/55 truncate">{p.skills.filter((s) => !isHiddenVocab(s)).slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
               {/if}
             </div>
 
             {#if p.fit.theyBring.length}
-              <p class="mt-1 text-[11px] text-white/80">{$t('hub.opps.people.theyBring')} <span dir="auto" class="font-semibold">{p.fit.theyBring.join(', ')}</span></p>
+              <p class="mt-1 text-[11px] text-night-ink/80">{$t('hub.opps.people.theyBring')} <span dir="auto" class="font-semibold">{p.fit.theyBring.join(', ')}</span></p>
             {/if}
             {#if p.fit.youBring.length}
-              <p class="text-[11px] text-white/80">{$t('hub.opps.people.youBring')} <span dir="auto" class="font-semibold">{p.fit.youBring.join(', ')}</span></p>
+              <p class="text-[11px] text-night-ink/80">{$t('hub.opps.people.youBring')} <span dir="auto" class="font-semibold">{p.fit.youBring.join(', ')}</span></p>
             {/if}
             {#if p.fit.sharedTerms.length}
-              <p class="text-[11px] text-white/80">
+              <p class="text-[11px] text-night-ink/80">
                 {$t('hub.opps.people.terms')}
                 {p.fit.sharedTerms.map((c) => $t(`hub.opps.comp.${c}`)).join(', ')}
               </p>
             {/if}
             {#if p.seeking}
-              <p class="mt-1 text-[11px] text-white/60">{$t('hub.opps.people.seeks')} <span dir="auto">{p.seeking}</span></p>
+              <p class="mt-1 text-[11px] text-night-ink/60">{$t('hub.opps.people.seeks')} <span dir="auto">{p.seeking}</span></p>
             {/if}
 
             {#if sentTo[p.id]}
-              <p class="mt-2 text-xs text-white/80" role="status">
+              <p class="mt-2 text-xs text-night-ink/80" role="status">
                 ✅ {sentTo[p.id] === 'queued' ? $t('hub.opps.invite.queued', { name: p.username }) : $t('hub.opps.invite.sent', { name: p.username })}
               </p>
             {:else if open === p.id}
@@ -102,13 +102,13 @@
               <div class="mt-2 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  class="text-xs font-bold rounded-full px-3 py-1.5 bg-white text-bluesun"
+                  class="text-xs font-bold rounded-full px-3 py-1.5 bg-night-on text-night"
                   onclick={() => (open = p.id)}
                 >{$t('hub.opps.people.invite')}</button>
                 <button
                   type="button"
                   disabled={busyId === p.id}
-                  class="text-xs rounded-full px-3 py-1.5 border border-white/15 text-white/80 disabled:opacity-40"
+                  class="text-xs rounded-full px-3 py-1.5 border border-night-line/15 text-night-ink/80 disabled:opacity-40"
                   onclick={() => pass(p)}
                 >{$t('hub.opps.people.pass')}</button>
               </div>

@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
    * The nudge toward T9 guardians (PLAN_T9_SOCIAL_RECOVERY §9, decision 3):
-   * not an onboarding step, a banner — shown at the end of onboarding and on
-   * the settings page — that sends whoever clicks it to /me/settings/recovery.
+   * not an onboarding step, a banner at the end of onboarding that sends whoever
+   * clicks it to the guardians' part of /me/settings/security.
    */
   import { t } from '$lib/translations';
 </script>
@@ -15,7 +15,7 @@
     <p class="text-sm text-surfaceMuted">{$t('recovery.banner.desc')}</p>
   </div>
   <a
-    href="/me/settings/recovery"
+    href="/me/settings/security#recovery"
     data-sveltekit-prefetch
     class="shrink-0 px-4 py-2 rounded-full border border-goldink text-goldink font-bold hover:bg-goldink/10"
   >

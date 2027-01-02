@@ -22,12 +22,12 @@
   >
     <span class="text-2xl shrink-0 animate-pulse">🚨</span>
     <span class="flex-1 min-w-0">
-      <span class="block text-sm font-semibold text-red-200 leading-tight">
+      <span class="block text-sm font-semibold text-red-200 business-day:text-red-800 leading-tight">
         {count} {labels.msg}
       </span>
     </span>
     <span
-      class="shrink-0 text-xs font-bold text-red-100 bg-red-500/40 border border-red-300/30
+      class="shrink-0 text-xs font-bold text-red-100 bg-red-500/40 border border-red-300/30 business-day:bg-red-700 business-day:text-white
              rounded-full px-3 py-1.5 whitespace-nowrap"
     >{labels.btn}</span>
   </a>

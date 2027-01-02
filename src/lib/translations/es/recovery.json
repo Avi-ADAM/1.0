@@ -73,7 +73,7 @@
     "refresh": "Actualizar",
     "complete": "Terminar la recuperación y registrar este dispositivo",
     "done": "Dispositivo registrado. Tus socios de rikma compartirán las claves con él la próxima vez que se abran los datos cifrados.",
-    "noGuardians": "Esta cuenta no tiene avales en vigor. Puedes usar el reinicio de cadena en la página de dispositivos.",
+    "noGuardians": "Esta cuenta no tiene avales en vigor. Puedes usar el reinicio de cadena, al final de esta página.",
     "protested": "Un dispositivo antiguo de esta cuenta objetó la recuperación. Los avales deben aprobar de nuevo."
   },
   "error": "Algo salió mal: {{reason}}",

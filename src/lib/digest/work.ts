@@ -41,6 +41,14 @@ export interface DormantSoonItem {
   periodDays: number;
 }
 
+/** A mission whose timer runs right now: the home lets her stop it there. */
+export interface RunningItem {
+  id: string;
+  title: string;
+  projectId: string;
+  projectName: string;
+}
+
 export interface TaskItem {
   id: string;
   title: string;
@@ -57,6 +65,7 @@ export interface WorkSummary {
     active: number;
     /** A timer is running on it right now. */
     running: number;
+    runningItems: RunningItem[];
     /** No hours logged and no timer — taken, not started. */
     notStarted: number;
     dormantSoon: DormantSoonItem[];
@@ -73,7 +82,7 @@ export interface WorkSummary {
 
 export function emptyWorkSummary(): WorkSummary {
   return {
-    missions: { active: 0, running: 0, notStarted: 0, dormantSoon: [] },
+    missions: { active: 0, running: 0, runningItems: [], notStarted: 0, dormantSoon: [] },
     tasks: { open: 0, overdue: 0, dueSoon: 0, items: [] }
   };
 }
@@ -119,8 +128,10 @@ export function processWork(raw: any, now: number = Date.now()): WorkSummary {
     const running = isRunning(a);
 
     out.missions.active++;
-    if (running) out.missions.running++;
-    else if (!hasHours) out.missions.notStarted++;
+    if (running) {
+      out.missions.running++;
+      out.missions.runningItems.push({ id: String(m.id), title: a.name ?? '', projectId, projectName });
+    } else if (!hasHours) out.missions.notStarted++;
 
     // The dormancy clock opens a proposal only on a mission where nothing ever
     // happened (openDormancyProposal refuses otherwise), so only those get the

@@ -66,10 +66,10 @@
 </script>
 
 {#if hasAnything || failedHere.length > 0}
-  <section class="brief rounded-3xl border border-white/10 bg-white/[0.04] p-4 space-y-3">
+  <section class="brief rounded-3xl border border-night-line/10 bg-night-card/[0.04] p-4 space-y-3">
     <header class="flex items-baseline justify-between gap-2 px-1">
-      <h2 class="text-sm font-bold text-gold">☀️ {$t('hub.brief.title')}</h2>
-      <span class="text-[11px] text-white/45">{$t('hub.brief.sub')}</span>
+      <h2 class="text-sm font-bold text-night-gold">☀️ {$t('hub.brief.title')}</h2>
+      <span class="text-[11px] text-night-ink/45">{$t('hub.brief.sub')}</span>
     </header>
 
     <!-- Dormancy first: it is the only line here with a deadline attached -->
@@ -80,9 +80,9 @@
                bg-amber-400/10 border border-amber-300/30 active:scale-[0.99] transition-transform"
       >
         <span class="text-lg shrink-0">⏳</span>
-        <span class="flex-1 min-w-0 text-xs leading-snug text-amber-100">
+        <span class="flex-1 min-w-0 text-xs leading-snug text-amber-100 business-day:text-amber-900">
           <span class="block font-semibold truncate">{m.title || m.projectName}</span>
-          <span class="block text-amber-100/80">
+          <span class="block text-amber-100/80 business-day:text-amber-800">
             {m.daysLeft <= 1
               ? $t('hub.brief.dormantTomorrow')
               : $t('hub.brief.dormantSoon', { count: m.daysLeft })}
@@ -91,13 +91,13 @@
       </a>
     {/each}
 
-    <div class="divide-y divide-white/[0.06]">
+    <div class="divide-y divide-night-line/[0.06]">
       {#each leadProjects as lp (lp.projectId)}
         <a href={lp.url} class="br-row">
           <span class="br-icon">📨</span>
           <span class="br-num font-litt">{lp.attention}</span>
           <span class="flex-1 min-w-0">
-            <span class="br-label">{$t('hub.brief.leads')}{#if lp.projectName}<span class="text-white/40"> · {lp.projectName}</span>{/if}</span>
+            <span class="br-label">{$t('hub.brief.leads')}{#if lp.projectName}<span class="text-night-ink/40"> · {lp.projectName}</span>{/if}</span>
             <span class="br-chips">
               {#if lp.unanswered > 0}
                 <span class="br-chip br-chip-alert">{lp.unanswered} {$t('hub.brief.leadsUnanswered')}</span>
@@ -151,9 +151,9 @@
           <a href={task.url} class="br-sub">
             <span class="truncate flex-1 min-w-0">
               {task.title}
-              {#if task.missionName}<span class="text-white/40"> · {task.missionName}</span>{/if}
+              {#if task.missionName}<span class="text-night-ink/40"> · {task.missionName}</span>{/if}
             </span>
-            <span class="shrink-0 {task.overdue ? 'text-red-300' : 'text-white/50'}">
+            <span class="shrink-0 {task.overdue ? 'text-red-300 business-day:text-red-700' : 'text-night-ink/50'}">
               {task.overdue ? $t('hub.brief.overdue') : shortDate(task.due)}
             </span>
           </a>
@@ -198,7 +198,7 @@
             <span class="truncate flex-1 min-w-0">
               {sug.kind === 'mission' ? '🛠️' : '📦'}
               {sug.title}
-              {#if sug.projectName}<span class="text-white/40"> · {sug.projectName}</span>{/if}
+              {#if sug.projectName}<span class="text-night-ink/40"> · {sug.projectName}</span>{/if}
             </span>
           </a>
         {/each}
@@ -206,7 +206,7 @@
     </div>
 
     {#if failedHere.length > 0}
-      <p class="px-1 text-[11px] text-white/45">⚠️ {$t('hub.brief.partial')}</p>
+      <p class="px-1 text-[11px] text-night-ink/45">⚠️ {$t('hub.brief.partial')}</p>
     {/if}
   </section>
 {/if}
@@ -222,7 +222,7 @@
     border-radius: 0.75rem;
   }
   .br-row:active {
-    background: rgb(255 255 255 / 0.05);
+    background: rgb(var(--night-wash-rgb) / 0.05);
   }
   .br-icon {
     font-size: 1.15rem;
@@ -235,14 +235,14 @@
     line-height: 1;
     min-width: 1.75rem;
     text-align: center;
-    color: #fff;
+    color: rgb(var(--night-ink-rgb));
     font-variant-numeric: tabular-nums;
   }
   .br-label {
     display: block;
     font-size: 0.85rem;
     font-weight: 500;
-    color: rgb(255 255 255 / 0.85);
+    color: rgb(var(--night-ink-rgb) / max(0.85, var(--night-ink-min)));
   }
   .br-chips {
     display: flex;
@@ -258,17 +258,20 @@
     line-height: 1.4;
     padding: 0 0.45rem;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.08);
-    color: rgb(255 255 255 / 0.7);
+    background: rgb(var(--night-wash-rgb) / 0.08);
+    color: rgb(var(--night-ink-rgb) / max(0.7, var(--night-ink-min)));
     white-space: nowrap;
   }
   .br-chip-alert {
     background: rgb(248 113 113 / 0.18);
     color: rgb(254 202 202);
   }
+  :global(html.business:not(.dark)) .br-chip-alert {
+    color: rgb(153 27 27);
+  }
   .br-chip-gold {
-    background: rgb(var(--gold-rgb) / 0.18);
-    color: rgb(var(--gold-rgb));
+    background: rgb(var(--night-gold-rgb) / 0.18);
+    color: rgb(var(--night-gold-rgb));
   }
   .br-sub {
     display: flex;
@@ -277,12 +280,12 @@
     padding: 0.35rem 0.25rem 0.35rem 0.25rem;
     padding-inline-start: 2.5rem;
     font-size: 0.75rem;
-    color: rgb(255 255 255 / 0.75);
+    color: rgb(var(--night-ink-rgb) / max(0.75, var(--night-ink-min)));
     text-decoration: none;
     border-top: none !important;
   }
   .br-chev {
-    color: rgb(255 255 255 / 0.3);
+    color: rgb(var(--night-ink-rgb) / max(0.3, var(--night-ink-min)));
     font-size: 1.1rem;
     flex-shrink: 0;
   }

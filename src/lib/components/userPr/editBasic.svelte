@@ -692,10 +692,10 @@
 
   <!-- Security — identity, recovery, password -->
   <SettingsSection {...section('security')}>
-    <SettingsRow title={$t('pages.editBasic.identityTitle')} desc={$t('pages.editBasic.identityDesc')}>
+    <SettingsRow title={$t('me.security.title')} desc={$t('me.security.intro')}>
       <div class="flex items-center justify-between gap-3 flex-wrap">
         <ConsentStatusBadge expanded lang={$lang === 'en' ? 'en' : 'he'} />
-        <a href="/me/identity" data-sveltekit-prefetch class={btnSecondary}>
+        <a href="/me/settings/security" data-sveltekit-prefetch class={btnSecondary}>
           {$t('pages.editBasic.identityManage')}
         </a>
       </div>
@@ -704,7 +704,7 @@
     <!-- Same words as <RecoveryBanner>, laid out as a row of this card. -->
     <SettingsRow title="🛡️ {$t('recovery.banner.title')}" desc={$t('recovery.banner.desc')}>
       {#snippet action()}
-        <a href="/me/settings/recovery" data-sveltekit-prefetch class={btnSecondary}>
+        <a href="/me/settings/security#recovery" data-sveltekit-prefetch class={btnSecondary}>
           {$t('recovery.banner.cta')}
         </a>
       {/snippet}
@@ -807,7 +807,7 @@
 
 {#if chan}
   <div
-    class="fixed inset-x-0 bottom-0 z-50 border-t border-surfaceLine bg-surface/95 text-surfaceInk backdrop-blur-sm shadow-[0_-4px_16px_rgba(0,0,0,0.12)]"
+    class="fixed start-[var(--nav-w)] end-0 bottom-[var(--foot-now,0px)] transition-[bottom] duration-300 motion-reduce:transition-none z-50 border-t border-surfaceLine bg-surface/95 text-surfaceInk backdrop-blur-sm shadow-[0_-4px_16px_rgba(0,0,0,0.12)]"
   >
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-4 px-4 py-3 flex-wrap">
       <p class="text-sm font-medium text-goldink">{$t('pages.editBasic.unsavedChanges')}</p>

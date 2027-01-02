@@ -15,6 +15,11 @@
 
 /** @type {Readonly<Record<string, readonly string[]>>} event → allowed property keys */
 export const EVENTS = Object.freeze({
+  /**
+   * Moved between two rooms of the menu ($lib/nav/siteMap ids). `how` = menu | row | plus | all |
+   * name, the last being a link inside a page. Never which deal, rikma or person.
+   */
+  nav_move: ['from', 'to', 'how'],
   /** A click on the home page — the step after "arrived and left without one". */
   home_cta: ['cta'],
   /** /ask-your-agent: copied the text for their own agent; with a need written or not. */

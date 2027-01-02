@@ -61,6 +61,8 @@ export async function load({ locals, fetch, depends }) {
     return {
       tok: true,
       summary: buildIncomeSeries(payouts, work),
+      /** Rikmas the member is in today: the others open on their public page. */
+      mine: (attrs.projects_1s?.data ?? []).map((p) => String(p.id)),
       /** Total hours the member logged, across every rikma — context for the money. */
       hoursLogged: work.reduce((sum, w) => sum + (Number(w.hours) || 0), 0),
       failed: false
@@ -74,6 +76,7 @@ export async function load({ locals, fetch, depends }) {
     return {
       tok: true,
       summary: { series: [], primary: null, empty: true },
+      mine: [],
       hoursLogged: 0,
       failed: true
     };

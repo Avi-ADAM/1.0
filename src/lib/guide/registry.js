@@ -58,7 +58,7 @@ export const HOWTO_TOPICS = [
   { key: 'timer', cat: 'work', icon: 'timer', steps: 3, href: '/timers' },
   { key: 'chromeTimer', cat: 'work', icon: 'timer', steps: 3, chrome: true },
   { key: 'finish', cat: 'work', icon: 'done', steps: 3, tab: 'progress' },
-  { key: 'shifts', cat: 'work', icon: 'calendar', steps: 3, href: '/me/shifts' },
+  { key: 'shifts', cat: 'work', icon: 'calendar', steps: 3, href: '/me/calendar?show=shifts' },
   { key: 'reportSale', cat: 'money', icon: 'money', steps: 3, tab: 'sales/new' },
   { key: 'createProduct', cat: 'money', icon: 'product', steps: 3, tab: 'sales/manage/products' },
   { key: 'split', cat: 'money', icon: 'split', steps: 3, tab: 'split' },

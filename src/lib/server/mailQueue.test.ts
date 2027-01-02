@@ -22,7 +22,7 @@ function sqlite(): { db: QueueDb; rows: (sql: string) => Row[] } {
 
 let at = 0;
 let store: ReturnType<typeof sqlite>;
-let send: ReturnType<typeof vi.fn<(letter: Letter) => Promise<Sent>>>;
+let send: ReturnType<typeof vi.fn<(letter: Letter, urgent: boolean) => Promise<Sent>>>;
 let failed: ReturnType<typeof vi.fn<(error: unknown) => void>>;
 let ids = 0;
 /** One process of the site; a second one shares nothing with it but the store. */
@@ -122,7 +122,7 @@ describe('the mail line of the site', () => {
     expect(gone()).toEqual([]);
     await q.put({ to: 'dana', subject: 's', attachments: [{ filename: 'event.ics', content: 'BEGIN' }] });
     await q.step();
-    expect(send).toHaveBeenLastCalledWith({ to: 'dana', subject: 's', attachments: [{ filename: 'event.ics', content: 'BEGIN' }] });
+    expect(send).toHaveBeenLastCalledWith({ to: 'dana', subject: 's', attachments: [{ filename: 'event.ics', content: 'BEGIN' }] }, false);
     expect(waiting()).toBe(0);
   });
 

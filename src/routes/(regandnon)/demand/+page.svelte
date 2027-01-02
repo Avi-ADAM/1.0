@@ -409,7 +409,7 @@
   }
   .add-supply {
     position: fixed;
-    bottom: 4.5rem;
+    bottom: calc(var(--foot-now) + 0.5rem);
     inset-inline-end: 1rem;
     z-index: 40;
     border: none;

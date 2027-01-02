@@ -29,8 +29,8 @@
 <article class="flex items-end gap-2 {mine ? 'flex-row-reverse' : ''}">
   <img src={pic || '/favicon.ico'} alt="" class="h-7 w-7 shrink-0 rounded-full object-cover" />
   <div class="flex min-w-0 max-w-[80%] flex-col md:max-w-[70%] {mine ? 'items-end' : 'items-start'}">
-    <p class="px-1 text-xs text-pink-100/65">
-      <bdi class="font-semibold text-pink-100/90">{name}</bdi>{#if place}<span>{' · '}<bdi>{place}</bdi></span>{/if}
+    <p class="px-1 text-xs text-pink-100/65 business-day:text-slate-600">
+      <bdi class="font-semibold text-pink-100/90 business-day:text-slate-800">{name}</bdi>{#if place}<span>{' · '}<bdi>{place}</bdi></span>{/if}
     </p>
     <div
       dir="auto"
@@ -40,14 +40,14 @@
     >
       <MessageBody message={item.data.text} />
     </div>
-    <p class="flex items-center gap-2 px-1 pt-0.5 text-xs text-pink-100/60">
+    <p class="flex items-center gap-2 px-1 pt-0.5 text-xs text-pink-100/60 business-day:text-slate-600">
       {#if item.data.pending}
         <Spinner size={12} />
       {:else}
         <time datetime={item.at}>{view.time(item.at)}</time>
       {/if}
       {#if onReply}
-        <button type="button" onclick={onReply} class="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-gold">
+        <button type="button" onclick={onReply} class="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-night-gold">
           <Reply size={13} class="rtl:-scale-x-100" aria-hidden="true" />
           {$t('timeline.reply')}
         </button>

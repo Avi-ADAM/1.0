@@ -124,6 +124,17 @@ const TIMELINE_FRAGMENTS = `
 const NOT_ARCHIVED = `{ or: [{ lifecycle: { null: true } }, { lifecycle: { ne: "archived" } }] }`;
 
 /**
+ * A running deal on the home ($lib/digest/hubSummary, `trade`): what it is called, and what
+ * `dealStatus` needs to say where it stands.
+ */
+const HOME_DEAL = `
+  name createdAt moneyTransfered productExepted iGotIt iTransferMoney
+  matanot { data { attributes { name } } }
+  weFinnish { data { attributes { users_permissions_user { data { id } } } } }
+  users_permissions_users { data { id } }
+  halukas(filters: { ushar: { eq: true } }) { data { attributes { usersend { data { id } } } } }`;
+
+/**
  * A sale (Sheirut) still in motion: published, not archived, and not both paid
  * and delivered — the rows `extractSales` / `extractPurchases`
  * (levDataExtractors.ts) keep. Asked for here rather than dropped there: every
@@ -8579,6 +8590,20 @@ ${PROMO_DECISION_FIELDS}
     }
   }`,
 
+  // The member's wishes on their way, newest first, for the home ($lib/digest/hubSummary).
+  'myWishesInMotion': `query MyWishesInMotion($idL: ID!) {
+    ratsons(
+      filters: { and: [
+        { users_permissions_users: { id: { eq: $idL } } }
+        { status_ratson: { in: ["open", "matching", "negotiating"] } }
+      ] }
+      sort: ["createdAt:desc"]
+      pagination: { page: 1, pageSize: 3 }
+    ) {
+      data { id attributes { name status_ratson createdAt } }
+    }
+  }`,
+
   '100updateRatson': `mutation UpdateRatson(
     $id: ID!,
     $name: String,
@@ -11759,6 +11784,8 @@ export const moachQids = {
           monter { monthStart hours isDone hoursDone }
           users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } }
           project { data { id attributes { projectName profilePic { data { attributes { url } } } } } }
+          # What it is sold in: a BOM line of a product has this mission as its work.
+          matanot_recipe_missions(pagination: { limit: 5 }) { data { id attributes { matanot { data { id attributes { name } } } } } }
           tafkidims { data { id attributes { roleDescription localizations { data { attributes { roleDescription } } } } } }
           forums { data { id } }
           acts { data { id attributes { shem des naasa status myIshur valiIshur dateS dateF
@@ -13004,12 +13031,12 @@ export const qids = {
           }
         }
         # Purchases (user as buyer)
-        sheiruts(filters: { archived: { eq: false }, isApruved: { eq: true } }) {
+        sheiruts(filters: ${SALE_IN_MOTION}) {
           data {
             id
             attributes {
-              moneyTransfered
-              productExepted
+              ${HOME_DEAL}
+              project { data { attributes { projectName } } }
             }
           }
         }
@@ -13026,6 +13053,7 @@ export const qids = {
             id
             attributes {
               projectName
+              profilePic { data { attributes { url formats } } }
               # Mission applications - members vote via pendms.users (ordered)
               pendms(filters: { archived: { eq: false } }) {
                 data {
@@ -13256,14 +13284,11 @@ export const qids = {
                 }
               }
               # Sales (user as seller)
-              sheiruts(
-                filters: { archived: { eq: false }, isApruved: { eq: true } }
-              ) {
+              sheiruts(filters: ${SALE_IN_MOTION}) {
                 data {
                   id
                   attributes {
-                    moneyTransfered
-                    productExepted
+                    ${HOME_DEAL}
                   }
                 }
               }
@@ -18715,6 +18740,7 @@ ${PROMO_DECISION_FIELDS}
       data {
         id
         attributes {
+          projects_1s(pagination: { limit: 200 }) { data { id } }
           halukasres(pagination: { limit: 500 }, sort: ["createdAt:asc"]) {
             data {
               id

@@ -9,7 +9,7 @@
 | קיצור: עמוד, סדר, אייקון | `SHORTCUTS` ב-[`src/lib/pwa/registry.js`](../src/lib/pwa/registry.js) |
 | אילו מסכים מצולמים, ומי מחובר בהם | `SCREENS` באותו קובץ |
 | תיאור של קיצור, כיתוב של צילום | `src/lib/translations/<שפה>/pwa.json` |
-| שם של קיצור | `common.json`, אותה מילה שבתפריט האתר |
+| שם של קיצור | `nav.json`, אותה מילה שבתפריט האתר |
 | תיאור האפליקציה | `home.json` ← `meta.description`, אותו טקסט של דף הבית |
 | צבעים, אייקון האפליקציה, קטגוריות | [`src/lib/server/pwa/manifest.ts`](../src/lib/server/pwa/manifest.ts) |
 

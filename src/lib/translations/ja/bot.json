@@ -1,6 +1,9 @@
 {
   "title": "ボット",
   "timerTitle": "ヘルプと操作のボット",
+  "talkWith": "だれと話しますか？",
+  "withAgent": "エージェントと",
+  "withPeople": "人と",
   "welcomeTitle": "1💗1へようこそ",
   "initialMessage": "サイトについて何でも聞いてください！不具合の報告、機能の提案、提携の問い合わせ、チームへの連絡もお手伝いします。",
   "errorMessage": "申し訳ありません。問題が発生しました。",

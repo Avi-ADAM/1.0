@@ -15,10 +15,9 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
 
   // PLAN_RECURRING_SALES: my open monthly cycles as the paying customer of a
   // standing order — each asks "how much did you transfer this month?".
-  let customerCycles: any[] = [];
-  try {
+  const readCycles = async (): Promise<any[]> => {
     const data = await sendViaProxy(fetch, 'dealsCustomerPendingCycles', { uid: String(uid) });
-    customerCycles = (data?.sales?.data ?? []).map((s: any) => {
+    return (data?.sales?.data ?? []).map((s: any) => {
       const at = s.attributes ?? {};
       return {
         id: s.id,
@@ -34,12 +33,16 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
         expectedAmount: at.recurringSource?.data?.attributes?.in ?? null
       };
     });
-  } catch (e) {
-    console.error('[deals/+page.server] Failed to load customer cycles:', e);
-  }
+  };
 
   try {
-    const result = await fetchDealsForUser(fetch, String(uid));
+    const [customerCycles, result] = await Promise.all([
+      readCycles().catch((e) => {
+        console.error('[deals/+page.server] Failed to load customer cycles:', e);
+        return [];
+      }),
+      fetchDealsForUser(fetch, String(uid))
+    ]);
     return {
       purchases: result.purchases,
       sales: result.sales,

@@ -28,6 +28,6 @@
     "customerLabel": "Exact 1lev1 username or email",
     "customerPh": "username or email",
     "customerHintRecurring": "A standing order opens a monthly report card; a named customer also confirms their transfer each month.",
-    "customerHintPaid": "The sale is recorded as already paid - the purchase appears on the customer's deals page, no confirmation needed."
+    "customerHintPaid": "The sale is recorded as already paid - the purchase appears in the customer's My purchases, no confirmation needed."
   }
 }

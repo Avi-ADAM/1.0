@@ -9,7 +9,8 @@
 
   let { hue = 'knowledge', glyph, size = 64 }: { hue?: GemHue; glyph?: StoreListing['glyph']; size?: number } = $props();
 
-  let shades = $derived(GEM_HUES[hue]);
+  /** The pink stone is cut by name, so that Business can have it in slate. */
+  let shades = $derived(GEM_HUES[hue].map((colour, i) => (hue === 'reach' ? `var(--reach-${i}, ${colour})` : colour)));
   let drawing = $derived(glyph ? GLYPHS[glyph] : null);
 </script>
 
@@ -26,3 +27,13 @@
     </g>
   {/if}
 </svg>
+
+<style>
+  :global(html.business) svg {
+    --reach-0: #cbd5e1;
+    --reach-1: #94a3b8;
+    --reach-2: #475569;
+    --reach-3: #334155;
+    --reach-4: #1e293b;
+  }
+</style>

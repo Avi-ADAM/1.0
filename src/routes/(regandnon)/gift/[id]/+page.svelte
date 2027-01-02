@@ -26,6 +26,7 @@
   import MatanotPublicView from '$lib/components/products/MatanotPublicView.svelte';
   import DiscoveryNav from '$lib/components/discovery/DiscoveryNav.svelte';
   import AskAboutProduct from '$lib/components/leads/AskAboutProduct.svelte';
+  import Related from '$lib/components/nav/Related.svelte';
 
   // Icon imports (using SVG strings inline for performance if icons aren't provided via library)
   // Assuming standard icons or library usage in your project context.
@@ -58,15 +59,23 @@
 
   // Derived: does the user already have a pending request for this product?
   const hasPendingRequest = $derived((data.existingRequests ?? []).length > 0);
+
+  // Where this product leads: its seller, a wish for something like it, and what was sold of it.
+  const rikma = $derived(data.alld?.projectcreates?.data?.[0]);
+  const related = $derived(/** @type {(import('$lib/components/nav/Related.svelte').RelatedRow | null)[]} */ ([
+    data.personalSeller
+      ? { key: 'seller', href: `/user/${data.personalSeller.id}`, name: $nameOf(data.personalSeller) }
+      : rikma
+        ? { key: 'seller', href: `/project/${rikma.id}`, name: rikma.attributes?.projectName ?? '' }
+        : null,
+    data.isMember && rikma
+      ? { key: 'sold', href: `/moach/${rikma.id}/sales`, name: $t('nav.room.sold') }
+      : { key: 'similar', href: data.tok ? '/concierge/new' : '/wish/new', name: $t('nav.page.newWish') }
+  ]));
   const firstPendingId = $derived((data.existingRequests ?? [])[0]?.id ?? null);
 
   // Translations
   // --- Logic Functions ---
-
-  function project(x, e) {
-    e?.preventDefault?.();
-    goto('/project/' + x);
-  }
 
   function openPurchaseForm(e) {
     e?.preventDefault?.();
@@ -335,12 +344,12 @@
               {$t('offerings.products.seller_profile')}
             </a>
           {:else if data.alld.projectcreates?.data?.[0]?.id}
-            <button
-              onclick={(e) => project(data.alld.projectcreates.data[0].id, e)}
-              class="w-full sm:w-auto px-6 py-2 bg-gradient-to-r from-barbi to-mpink hover:brightness-110 text-gold border-2 border-gold rounded-full font-bold transition-all transform hover:scale-105 shadow-sm whitespace-nowrap"
+            <a
+              href="/project/{data.alld.projectcreates.data[0].id}"
+              class="w-full sm:w-auto px-6 py-2 bg-gradient-to-r from-barbi to-mpink hover:brightness-110 text-gold border-2 border-gold rounded-full font-bold transition-all transform hover:scale-105 shadow-sm whitespace-nowrap text-center"
             >
               {$t('pages.gift.seeProject')}
-            </button>
+            </a>
           {/if}
         </div>
       </div>
@@ -631,6 +640,7 @@
         </div>
       </div>
     </div>
+    <Related rows={related} />
   </div>
 {:else if data.archived}
   <div class="flex justify-center items-center h-[50vh]">

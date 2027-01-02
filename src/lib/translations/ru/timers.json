@@ -96,6 +96,7 @@
   "proEmpty": "Пока нет задач с таймером.",
   "proNoMatch": "Нет задач, подходящих под этот фильтр.",
   "proHours": "{{done}} ч",
+  "month": "В этом месяце: {{hours}} ч",
   "proHoursOf": "{{done}} из {{target}} ч",
   "proProgressLabel": "Прогресс относительно назначенных часов",
   "proStart": "Запустить",

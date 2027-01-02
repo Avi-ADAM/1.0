@@ -867,7 +867,7 @@
       {/if}
     </div>
   {:else}
-    <footer class="sticky bottom-0 flex flex-col gap-2 rounded-2xl border border-barbi/40 bg-surface p-3">
+    <footer class="sticky bottom-[var(--foot-now,0px)] flex flex-col gap-2 rounded-2xl border border-barbi/40 bg-surface p-3">
       {#if pending.length || saveNote}
         <div class="flex flex-wrap items-center justify-between gap-2 text-sm" role="status">
           {#if pending.length}

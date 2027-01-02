@@ -5,6 +5,7 @@
   import { initiatePgishot } from '$lib/stores/pgishot';
   import { goldenMeetingHref } from '$lib/meetings/goldenMeeting.js';
   import MobileFooter from './mobileFooter.svelte';
+  import { page } from '$app/state';
 
   let username = '';
   let iwant = false,
@@ -93,7 +94,9 @@
      visitor browsing /project or /demand gets the bar too — in its guest form,
      which carries login/signup instead of the member tabs. Only the chat panel
      and the drawers above are members-only. -->
+{#if !page.data.twoSides}
 <MobileFooter {isAuthed} onChat={() => addi('chat')} onNew={() => addi()} />
+{/if}
 
 <!-- The appearance handle rides the footer bar itself (see mobileFooter) —
      floating it over the page put it on top of the bot bubble and the lev

@@ -14,9 +14,14 @@
   import { isRtl, t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   import { providerCanApprove } from '$lib/sheirut/quoteState';
+  import { rikmaHref } from '$lib/notices/links';
 
   let { data } = $props();
   provideRikmaCurrency(() => data.currency);
+
+  /** The list this request belongs to: what I buy, or what my rikma sells. */
+  const room = $derived(data.kind === 'buy' ? 'bought' : 'sold');
+  const back = $derived(`/deals?view=${room}`);
 
   const KIND_ICON: Record<string, EntityIconKind> = {
     monthly: 'calendar', yearly: 'date', total: 'star', unlimited: 'endless', daily: 'sunrise'
@@ -85,7 +90,7 @@
 
       if (data.memberCount === 1 || result.data?._deleted) {
         toast.success($t('deals.request.createdToast'));
-        await goto('/deals');
+        await goto(back);
       } else {
         toast.success($t('deals.request.voteToast', { done: localVoteCount, total: data.memberCount }));
       }
@@ -107,7 +112,7 @@
       });
       if (!result.success) throw new Error(result.error?.message || 'Failed');
       toast.success($t('deals.request.rejectedToast'));
-      await goto('/deals');
+      await goto(back);
     } catch (err: any) {
       console.error(err);
       toast.error($t('deals.request.rejectError'));
@@ -174,7 +179,10 @@
 </svelte:head>
 
 <main class="page-wrap" dir={$isRtl ? 'rtl' : 'ltr'}>
-  <button class="back-btn" onclick={() => goto('/deals')}>← {$t('deals.request.back')}</button>
+  <a class="back-btn" href={back}>
+    <span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span>
+    {$t(`nav.room.${room}`)}
+  </a>
 
   <DealStages stages={data.stages ?? []} />
 
@@ -197,7 +205,9 @@
         {/if}
       </div>
       <h1 class="product-name">{data.productName}</h1>
-      <div class="project-name">{data.projectName}</div>
+      <div class="project-name">
+        {#if data.projectId}<a class="name-link" href={rikmaHref(data.projectId, data.isSeller)}>{data.projectName}</a>{:else}{data.projectName}{/if}
+      </div>
     </div>
   </div>
 
@@ -355,7 +365,7 @@
       </svg>
       {isCreatingChat ? $t('deals.request.openingChat') : $t('deals.request.chat')}
     </button>
-    <button class="btn-primary" onclick={() => goto('/deals')}>{$t('deals.request.allDeals')}</button>
+    <a class="btn-primary" href={back}>{$t(`nav.room.${room}`)}</a>
     <a href="/gift/{data.productId ?? ''}" class="btn-secondary">{$t('deals.request.toProduct')}</a>
   </div>
 </main>
@@ -384,6 +394,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    text-decoration: none;
   }
   .back-btn:hover { color: var(--text); }
 
@@ -558,6 +569,7 @@
     align-items: center;
   }
   .btn-primary:hover { opacity: 0.85; }
+  :global(html.business) .btn-primary { background: var(--pink); }
   .btn-secondary {
     padding: 10px 24px;
     background: var(--s2);
@@ -576,8 +588,9 @@
 
   .chat-overlay {
     position: fixed;
-    bottom: 24px;
-    inset-inline-start: 24px;
+    bottom: calc(var(--foot-now, 0px) + 12px);
+    max-height: calc(100dvh - var(--foot-h, 0px) - 24px);
+    inset-inline-start: calc(24px + var(--nav-w));
     width: 340px;
     height: 500px;
     background: var(--s1, #fff);
@@ -668,5 +681,6 @@
     transition: opacity 0.15s;
   }
   .btn-approve:hover:not(:disabled) { opacity: 0.85; }
+  :global(html.business) .btn-approve { background: var(--pink); }
   .btn-approve:disabled { opacity: 0.6; cursor: not-allowed; }
 </style>

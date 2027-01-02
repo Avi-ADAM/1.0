@@ -43,6 +43,7 @@ describe('processWork — missions', () => {
       NOW
     );
     expect(w.missions).toMatchObject({ active: 3, running: 1, notStarted: 1 });
+    expect(w.missions.runningItems).toEqual([{ id: '1', title: 'M1', projectId: '3', projectName: 'Garden' }]);
   });
 
   it('warns about a dormancy clock running out within the warning window', () => {

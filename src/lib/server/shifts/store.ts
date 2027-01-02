@@ -766,7 +766,7 @@ export async function loadAssignment(exec: ShiftExec, id: string): Promise<(Assi
   };
 }
 
-/** A member's own assignments from `from` on, across every rikma (§9.3 `/me/shifts`). */
+/** A member's own assignments from `from` on, across every rikma (§9.3, shown in `/me/calendar`). */
 export async function loadMyAssignments(exec: ShiftExec, userId: string, from: string): Promise<Array<AssignmentView & { shift: ShiftView | null; projectId: string | null }>> {
   const d = await run(
     exec,
@@ -961,7 +961,7 @@ export async function loadUserNames(exec: ShiftExec, ids: string[]): Promise<Rec
   return Object.fromEntries(nodes(d?.usersPermissionsUsers).map((n: any) => [String(n.id), n.attributes?.username ?? '']));
 }
 
-/** Plan names, time zones and rikma names for a set of plans — the `/me/shifts` labels. */
+/** Plan names, time zones and rikma names for a set of plans — the labels of a member's own shifts. */
 export async function loadPlanLabels(
   exec: ShiftExec,
   planIds: string[]

@@ -25,27 +25,27 @@
   {#if items.length === 0}
     <div
       class="flex flex-col items-center justify-center gap-1 py-8 rounded-2xl
-             bg-white/[0.03] border border-dashed border-white/10"
+             bg-night-card/[0.03] border border-dashed border-night-line/10"
     >
       <span class="text-2xl opacity-40">🌙</span>
-      <p class="text-center text-white/40 text-sm">{emptyLabel}</p>
+      <p class="text-center text-night-ink/40 text-sm">{emptyLabel}</p>
     </div>
   {:else}
     {#each items.slice(0, 5) as item (item.id)}
       <a
         href={item.href}
         class="feed-row w-full flex items-center gap-3 px-4 py-3 rounded-2xl no-underline
-               bg-white/5 border border-white/10 transition-all active:bg-white/10 active:scale-[0.99]
+               bg-night-card/5 border border-night-line/10 transition-all active:bg-night-wash/10 active:scale-[0.99]
                {item.urgent ? 'border-red-400/30 bg-red-500/5' : ''}"
       >
         <span class="text-xl shrink-0">{item.icon}</span>
         <span class="flex-1 min-w-0">
-          <span class="block text-sm font-medium text-white truncate">{item.title}</span>
+          <span class="block text-sm font-medium text-night-ink truncate">{item.title}</span>
           {#if item.subtitle}
-            <span class="block text-xs text-white/50 truncate">{item.subtitle}</span>
+            <span class="block text-xs text-night-ink/50 truncate">{item.subtitle}</span>
           {/if}
         </span>
-        <span class="text-white/30 text-lg shrink-0 chev">‹</span>
+        <span class="text-night-ink/30 text-lg shrink-0 chev">‹</span>
       </a>
     {/each}
   {/if}

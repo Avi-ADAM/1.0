@@ -607,7 +607,7 @@
 
     <!-- Only the name is required, so on a phone saving is always within reach. -->
     <div
-      class="sticky bottom-2 z-10 mt-4 flex flex-col gap-2 rounded-2xl border border-[#eee2a6] bg-[#fffdf7] p-3 shadow-[0_-6px_30px_rgba(0,0,0,.18)] lg:hidden"
+      class="sticky bottom-[calc(var(--foot-now,0px)+.5rem)] z-10 mt-4 flex flex-col gap-2 rounded-2xl border border-[#eee2a6] bg-[#fffdf7] p-3 shadow-[0_-6px_30px_rgba(0,0,0,.18)] lg:hidden"
     >
       {@render saveButtons()}
     </div>

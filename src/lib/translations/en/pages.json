@@ -238,7 +238,7 @@
   },
   "gift": {
     "gift": "Product",
-    "seeProject": "See project",
+    "seeProject": "See the rikma",
     "buyNow": "Buy now",
     "notAvailable": "Not available",
     "unlimited": "Unlimited",
@@ -361,8 +361,6 @@
     "saveKeyWarning": "Save it now - it will not be shown again.",
     "cancel": "Cancel",
     "create": "Create",
-    "identityTitle": "Your cryptographic identity",
-    "identityDesc": "A personal signing key that lives only in your browser. The server never holds a copy - even we cannot forge actions on your behalf.",
     "identityManage": "Details",
     "noEmails": "Don't send me emails",
     "days": [
@@ -443,7 +441,7 @@
     "message9": "Your rikmas list - a rikma is a collaborating group. Click a name to go to its brain; the plus creates a new one",
     "myfr": "My rikmas",
     "crnfr": "Create a new rikma",
-    "message12": "Bottom navigation bar - rikma brain, chat, create a new project, the heart, and the profile menu"
+    "message12": "The menu: Home, Buying, Doing and Me. The plus starts something new, and the dots button opens all pages"
   },
   "meSettings": {
     "title": "Settings",
@@ -484,8 +482,8 @@
     "subtitle": "All your products from every rikma - and sales management in one place",
     "newProduct": "New product",
     "search": "Search products...",
-    "filterByProject": "Filter by project",
-    "allProjects": "All Projects",
+    "filterByProject": "Filter by rikma",
+    "allProjects": "All rikmas",
     "noProducts": "No products found",
     "noProductsDesc": "You have no products available for sale at the moment",
     "loading": "Loading products...",
@@ -493,7 +491,7 @@
     "productName": "Product Name",
     "price": "Price",
     "quantity": "Available Quantity",
-    "project": "Project",
+    "project": "Rikma",
     "actions": "Actions",
     "sellButton": "Sell",
     "refresh": "Refresh data",
@@ -513,7 +511,7 @@
     "linkCopied": "Link copied to clipboard",
     "linkCopyFailed": "Failed to copy the link",
     "refreshed": "Product data refreshed",
-    "unknownProject": "Unknown project",
+    "unknownProject": "Unknown rikma",
     "claimsMineOne": "You have 1 sale report awaiting your response on the heart page",
     "claimsMineMany": "You have {{count}} sale reports awaiting your response on the heart page",
     "claimsWaitingOne": "1 sale report awaiting the holder’s consent",

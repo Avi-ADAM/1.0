@@ -21,7 +21,9 @@ services:
     ports:
       - "0.0.0.0:25:25" # what bounced comes back here; nothing else is open to the world
       - "127.0.0.1:8090:8080"
-    networks: [mail]
+    networks:
+      mail: { gw_priority: 1 } # what goes out, goes out from here
+      site: {}
     logging:
       driver: json-file
       options: { max-size: 10m, max-file: "5" }
@@ -29,3 +31,7 @@ networks:
   # Its own network, IPv4 only: port 25 over IPv6 does not get out of this host.
   mail:
     enable_ipv6: false
+  # The site's: it sends to stalwart:465, and hears of what bounced at sveltekit-web:3000.
+  site:
+    external: true
+    name: app_app-network

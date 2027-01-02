@@ -32,6 +32,7 @@ onMessage(messaging, (payload) => {
   import SessionExpiredBanner from '$lib/components/screens/SessionExpiredBanner.svelte';
   import OfflineBanner from '$lib/components/screens/OfflineBanner.svelte';
   import MobileFooter from '$lib/components/footer/mobileFooter.svelte';
+  import SiteNav from '$lib/components/nav/SiteNav.svelte';
   import AccessibilityPanel from '$lib/components/a11y/AccessibilityPanel.svelte';
   // Importing the store wires the <html> classes for the saved display
   // preferences, the same way the theme store does above.
@@ -157,12 +158,11 @@ onMessage(messaging, (payload) => {
   // game either, but a member of the public keeps the accessibility button.
   const PLAY = /^\/play(?:\/|$)/;
   let story = $derived(kiosk || PLAY.test(page.route.id ?? ''));
-  let showBar = $derived(
-    $showFoot &&
-      !story &&
-      !GROUPED.test(page.route.id ?? '') &&
-      !AUTH_ROUTES.test(page.url.pathname)
-  );
+  let wantsMenu = $derived($showFoot && !story && !AUTH_ROUTES.test(page.url.pathname));
+  // The menu of two sides is one for the whole site, so it stays put between pages; the
+  // previous bar is mounted here only where no group layout has put one up already.
+  let showMenu = $derived(wantsMenu && !!data?.twoSides);
+  let showBar = $derived(wantsMenu && !data?.twoSides && !GROUPED.test(page.route.id ?? ''));
 
   // A `?theme=` link on a client-side navigation never reaches hooks.server.js,
   // so honour it here too. Only a recognised value acts: navigating away to a
@@ -384,6 +384,11 @@ onMessage(messaging, (payload) => {
     <OpeningMessageHost />
   {/if}
 </main>
+
+<!-- Beside <main>, not in it: an open sheet of the menu puts the page behind it to rest. -->
+{#if showMenu}
+  <SiteNav member={!!data?.loggedIn} uid={data?.uid} folded={!!data?.navFolded} />
+{/if}
 
 {#if !kiosk}
   <AccessibilityPanel />

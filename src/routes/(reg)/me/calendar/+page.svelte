@@ -1,8 +1,8 @@
 <script>
   /**
    * /me/calendar — "my month" (docs/inprogress/PLAN_MY_MONTH.md): what the member
-   * accrued this month, and the calendar it came from. The timers' calendar and
-   * the resources' calendar are one here.
+   * accrued this month, and the calendar it came from. The timers' calendar, the
+   * resources' and the coming shifts are one here.
    *
    * Which day an hour belongs to depends on the timezone, so nothing is counted
    * before the page is up: until then `now` is 0 and the layout stands empty.
@@ -37,8 +37,10 @@
   import { monthFormat } from '$lib/components/me/month/format.js';
   import { isBlocked } from '$lib/resources/ledgerView.js';
   import BlockDates from '$lib/components/me/month/BlockDates.svelte';
+  import ComingShifts from '$lib/components/me/month/ComingShifts.svelte';
   import MonthTrend from '$lib/components/me/month/MonthTrend.svelte';
   import MonthWeave from '$lib/components/me/month/MonthWeave.svelte';
+  import ShiftRow from '$lib/components/me/month/ShiftRow.svelte';
   import ThreadRow from '$lib/components/me/month/ThreadRow.svelte';
   import WorkRow from '$lib/components/me/month/WorkRow.svelte';
 
@@ -47,7 +49,7 @@
   /** How many rikmas get a colour of their own; the rest share a quiet one. */
   const COLORS = 5;
   const VIEWS = /** @type {const} */ (['month', 'week', 'list']);
-  const SHOWS = /** @type {const} */ (['all', 'work', 'resources']);
+  const SHOWS = /** @type {const} */ (['all', 'work', 'resources', 'shifts']);
 
   let now = $state(0);
   onMount(() => {
@@ -68,6 +70,8 @@
   let month = $derived(picked || thisMonth);
   let show = $derived(SHOWS.find((s) => s === asked.get('show')) ?? (asked.get('sp') ? 'resources' : 'all'));
   let sp = $derived(asked.get('sp') ?? '');
+  /** Where nobody works in shifts yet, only someone who asked for them by address is told so. */
+  let shows = $derived(data.shifts.mode === 'off' && show !== 'shifts' ? SHOWS.slice(0, 3) : SHOWS);
   let view = $state(/** @type {(typeof VIEWS)[number]} */ ('month'));
   let today = $derived(dayKey(now));
   /** The day that was pressed; before that, today when it is on screen. */
@@ -136,6 +140,21 @@
   let gridThreads = $derived(withThreads ? monthThreads : []);
   let weeks = $derived(weeksOf(month, opensOn));
 
+  /** The shifts ahead, each on the day it opens for the member. */
+  let ahead = $derived(
+    show === 'all' ? data.shifts.rows.map((shift) => ({ shift, day: dayKey(new Date(shift.start)) })) : []
+  );
+  let monthAhead = $derived(ahead.filter((a) => a.day.startsWith(month)));
+  let planned = $derived.by(() => {
+    /** @type {Map<string, number>} */
+    const hours = new Map();
+    for (const { shift, day } of monthAhead) {
+      const long = (new Date(shift.end).getTime() - new Date(shift.start).getTime()) / 3_600_000;
+      hours.set(day, (hours.get(day) ?? 0) + long);
+    }
+    return hours;
+  });
+
   let main = $derived(full.accrued[0] ?? null);
   /** Against the same currency of the month before, and never against nothing. */
   let change = $derived.by(() => {
@@ -203,6 +222,7 @@
   let dayEntries = $derived(
     day && withThreads && !sp ? full.entries.filter((e) => dayKey(e.atMs) === day && e.value > 0) : []
   );
+  let dayAhead = $derived(ahead.filter((a) => a.day === day));
 
   /** @param {string} d */
   function onDay(d) {
@@ -218,6 +238,7 @@
       lines.push($t('me.month.hoursLong', { hours: fmt.hours(work.hours) }));
       for (const part of work.byRikma) lines.push(`${nameOf(part.rikmaId)}: ${fmt.hours(part.hours)}`);
     }
+    if (planned.has(d)) lines.push(`${$t('me.month.show.shifts')}: ${$t('me.month.hoursLong', { hours: fmt.hours(planned.get(d) ?? 0) })}`);
     const held = withThreads ? onDay(d) : [];
     if (held.length) lines.push(`${$t('me.month.show.resources')}: ${held.map((b) => (isBlocked(b) ? `${b.spName} (${$t('resources.source.blackout')})` : b.spName)).join(', ')}`);
     return lines.join('\n');
@@ -231,6 +252,8 @@
       !data.work.sessions.length &&
       !data.bookings.length &&
       !data.entries.length &&
+      !data.shifts.rows.length &&
+      show !== 'shifts' &&
       !(data.canBlock && data.resources.length)
   );
 
@@ -357,13 +380,15 @@
 
     <section class="card p-3 sm:p-4" aria-label={$t('me.month.calendar')}>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="segments" role="group" aria-label={$t('me.month.viewLabel')}>
-          {#each VIEWS as v (v)}
-            <button type="button" aria-pressed={view === v} onclick={() => (view = v)}>{$t(`me.month.view.${v}`)}</button>
-          {/each}
-        </div>
+        {#if show !== 'shifts'}
+          <div class="segments" role="group" aria-label={$t('me.month.viewLabel')}>
+            {#each VIEWS as v (v)}
+              <button type="button" aria-pressed={view === v} onclick={() => (view = v)}>{$t(`me.month.view.${v}`)}</button>
+            {/each}
+          </div>
+        {/if}
         <div class="segments" role="group" aria-label={$t('me.month.showLabel')}>
-          {#each SHOWS as s (s)}
+          {#each shows as s (s)}
             <button type="button" aria-pressed={show === s} onclick={() => showOnly(s)}>{$t(`me.month.show.${s}`)}</button>
           {/each}
         </div>
@@ -396,13 +421,16 @@
         <p class="mb-3 text-surfaceInk">{$t('me.month.free', { name: focused || $t('me.month.thisResource') })}</p>
       {/if}
 
-      {#if view === 'month'}
+      {#if show === 'shifts'}
+        <ComingShifts shifts={data.shifts} failed={missing('shifts')} />
+      {:else if view === 'month'}
         <div class="grid gap-4 lg:grid-cols-[1.9fr_1fr]">
           <div>
             <MonthWeave
               {weeks}
               {month}
               days={gridDays}
+              {planned}
               bookings={gridThreads}
               {today}
               selected={day || null}
@@ -420,6 +448,9 @@
                   <li><span class="key" style:background={colorOf(r.id)} aria-hidden="true"></span><bdi>{r.name}</bdi></li>
                 {/each}
               {/if}
+              {#if planned.size}
+                <li><span class="key planned" aria-hidden="true"></span>{$t('shifts.me.title')}</li>
+              {/if}
               {#if gridThreads.some((b) => !isBlocked(b))}
                 <li><span class="key stitch" aria-hidden="true"></span>{$t('me.month.threadKey')}</li>
               {/if}
@@ -434,10 +465,11 @@
               <p class="text-surfaceMuted">{$t('me.month.pickDay')}</p>
             {:else}
               <h3 class="font-bold text-surfaceInk">{fmt.day(day)}</h3>
-              {#if !dayPieces.length && !dayThreads.length && !dayEntries.length}
+              {#if !dayPieces.length && !dayThreads.length && !dayEntries.length && !dayAhead.length}
                 <p class="mt-2 text-surfaceMuted">{$t('me.month.emptyDay')}</p>
               {/if}
               <ul class="rows">
+                {#each dayAhead as { shift } (shift.id)}<ShiftRow {shift} />{/each}
                 {#each dayPieces as piece (piece.session.key)}
                   <WorkRow {piece} work={data.work} color={colorOf(piece.session.rikmaId)} {fmt} />
                 {/each}
@@ -462,6 +494,7 @@
             day={day || `${month}-01`}
             pieces={withWork ? pieces : []}
             bookings={withThreads ? threads : []}
+            {ahead}
             work={data.work}
             {colorOf}
             locale={intlOf($locale)}
@@ -478,6 +511,14 @@
           <p class="py-10 text-center text-surfaceInk">{$t('me.month.weekFailed')}</p>
         {/await}
       {:else}
+        {#if monthAhead.length}
+          <h3 class="font-bold text-surfaceInk">{$t('shifts.me.title')}</h3>
+          <ul class="rows mb-4">
+            {#each monthAhead as { shift, day: on } (shift.id)}
+              <ShiftRow {shift} day={fmt.day(on)} />
+            {/each}
+          </ul>
+        {/if}
         {#if gridThreads.length}
           <h3 class="font-bold text-surfaceInk">{$t('me.month.show.resources')}</h3>
           <ul class="rows mb-4">
@@ -499,7 +540,7 @@
             </ul>
           </section>
         {/each}
-        {#if !listDays.length && !gridThreads.length}
+        {#if !listDays.length && !gridThreads.length && !monthAhead.length}
           <p class="py-10 text-center text-surfaceMuted">{$t('me.month.emptyMonth')}</p>
         {/if}
       {/if}
@@ -689,6 +730,9 @@
   }
   .stitch.dotted {
     background: repeating-linear-gradient(90deg, var(--surface-muted) 0 3px, transparent 3px 7px);
+  }
+  .key.planned {
+    border: 1.5px dashed var(--surface-muted);
   }
 
   .tiles {

@@ -96,6 +96,7 @@
   "proEmpty": "No mission carries a timer yet.",
   "proNoMatch": "No mission matches this filter.",
   "proHours": "{{done}} h",
+  "month": "This month: {{hours}} h",
   "proHoursOf": "{{done}} of {{target}} h",
   "proProgressLabel": "Progress against the assigned hours",
   "proStart": "Start",

@@ -113,7 +113,7 @@ const SUGGESTIONS = (v) => {
     sort: "score:desc"
   ) {
     meta { pagination { total } }
-    data { id attributes { score ${rel} { data { id attributes {
+    data { id attributes { score matchedOn ${rel} { data { id attributes {
       name project { data { id attributes { projectName } } }
     } } } } }
   }`;

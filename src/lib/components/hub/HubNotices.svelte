@@ -37,11 +37,15 @@
     fallback?: Snippet;
     /** The section's heading — rendered only when there is something under it. */
     header?: Snippet;
+    /** What holds the rows, when the page has its own sections. Like the heading, only when there are rows. */
+    frame?: Snippet<[Snippet]>;
     /** How many rows before "N more". */
     limit?: number;
+    /** Kinds of the heart (`ani`) this page lists in a place of their own. */
+    leaveOut?: string[];
   }
 
-  let { pending, deals, fallback, header, limit = 6 }: Props = $props();
+  let { pending, deals, fallback, header, frame, limit = 6, leaveOut = [] }: Props = $props();
 
   let server: HubNotices | null | undefined = $state(undefined);
   $effect(() => {
@@ -77,7 +81,9 @@
     // the heart is not news on the hub either.
     const milon = prefs?.milon ?? {};
     const lev = applyDismissals(
-      levQueue($finalSwiperArray.filter((item: any) => isCardVisible(item, milon))).notices,
+      levQueue(
+        $finalSwiperArray.filter((item: any) => !leaveOut.includes(item.ani) && isCardVisible(item, milon))
+      ).notices,
       prefs?.dismissals ?? []
     );
     // "Only you can" before "closes without you" — the heart's list reads in the
@@ -113,7 +119,7 @@
   }
 </script>
 
-{#if visible.length > 0 || hiddenOnes.length > 0 || (!levReady && fallback)}
+{#snippet rows()}
   <div class="hn">
     {@render header?.()}
     {#if visible.length > 0}
@@ -152,6 +158,14 @@
       {/if}
     {/if}
   </div>
+{/snippet}
+
+{#if visible.length > 0 || hiddenOnes.length > 0 || (!levReady && fallback)}
+  {#if frame}
+    {@render frame(rows)}
+  {:else}
+    {@render rows()}
+  {/if}
 {/if}
 
 <style>
@@ -176,7 +190,7 @@
     background: none;
     font: inherit;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgb(var(--night-ink-rgb) / max(0.72, var(--night-ink-min)));
     text-decoration: underline;
     cursor: pointer;
   }

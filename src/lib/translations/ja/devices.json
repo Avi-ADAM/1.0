@@ -1,8 +1,8 @@
 {
   "title": "自分のデバイス",
   "thisDevice": "このデバイス",
-  "certified": "ペアリング済み（証明書）",
-  "tofu": "TOFUのみ",
+  "certified": "別のデバイスで承認済み",
+  "tofu": "最初のログイン時に登録",
   "recovered": "守り手により復旧",
   "revoked": "無効",
   "revokedReset": "無効（リセット）",

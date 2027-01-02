@@ -363,8 +363,9 @@
   .cti-floating {
     position: fixed;
     z-index: 40;
-    inset-block-end: 5.5rem;
-    inset-inline-start: 1rem;
+    /* above the accessibility button, which keeps that corner */
+    inset-block-end: calc(var(--rail-bottom) + var(--rail-step));
+    inset-inline-start: calc(1rem + var(--nav-w));
     max-width: min(24rem, calc(100vw - 2rem));
     margin: 0;
     background: #fffdf6;

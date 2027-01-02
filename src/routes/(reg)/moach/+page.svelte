@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { idPr } from '$lib/stores/idPr.js';
-  import CrNewProject from '$lib/celim/icons/crNewProject.svelte';
+  import EmptyDoors from '$lib/components/nav/EmptyDoors.svelte';
   interface Project {
     id: string;
     projectName: string;
@@ -106,11 +106,6 @@
     }
   });
 
-  function selectProject(id: string) {
-    goto(`/moach/${id}`);
-    idPr.set(id);
-  }
-
   function getImageUrl(url: string | null) {
     if (!url) return '';
     if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
@@ -124,19 +119,30 @@
 </script>
 
 <svelte:head>
-  <title>{$t('moach.list.myProjects')} · 1lev1</title>
+  <title>{$t('nav.room.rikmas')} · 1lev1</title>
 </svelte:head>
 
 <div
-  class="alli bg-[radial-gradient(circle_at_50%,theme(colors.slate.400),theme(colors.slate.500)_10%,theme(colors.slate.600)_20%,theme(colors.slate.800),theme(colors.slate.900),#19031d)]"
+  class="alli bg-[radial-gradient(circle_at_50%,theme(colors.slate.400),theme(colors.slate.500)_10%,theme(colors.slate.600)_20%,theme(colors.slate.800),theme(colors.slate.900),#19031d)] business:bg-none"
 ></div>
 
 <div class="frame">
   <h1
-    class="text-barbi underline text-2xl decoration-lturk font-bold py-2 px-4 mb-4 text-center rounded-full"
+    class="text-barbi underline text-2xl decoration-lturk font-bold py-2 px-4 mb-4 text-center rounded-full business:no-underline business:text-surfaceInk business:text-start business:px-0"
   >
-    {$t('moach.list.choose')}
+    {$t(all.length ? 'moach.list.choose' : 'nav.room.rikmas')}
   </h1>
+  {#if !all.length}
+    <div class="text-gold business:text-surfaceInk">
+      <EmptyDoors
+        text={$t('nav.related.noRikmasYet')}
+        doors={[
+          { href: '/hub/opportunities', name: $t('nav.room.chances') },
+          { href: '/me?action=createproject', name: $t('nav.start.rikma') }
+        ]}
+      />
+    </div>
+  {/if}
   {#if showSearch}
     <div class="mb-4 flex flex-col items-center gap-1">
       <div class="relative w-full max-w-sm">
@@ -146,7 +152,7 @@
           placeholder={$t('moach.list.search')}
           aria-label={$t('moach.list.search')}
           onkeydown={(e) => e.key === 'Escape' && (query = '')}
-          class="search w-full rounded-full border-2 border-barbi/70 focus:border-gold bg-slate-900/60 text-gold placeholder:text-barbi/70 py-2 ps-4 pe-10 outline-none transition-colors"
+          class="search w-full rounded-full border-2 border-barbi/70 focus:border-gold bg-slate-900/60 text-gold placeholder:text-barbi/70 business:border-surfaceLine business:focus:border-barbi business:bg-surface business:text-surfaceInk business:placeholder:text-surfaceMuted py-2 ps-4 pe-10 outline-none transition-colors"
         />
         {#if query}
           <button
@@ -197,97 +203,72 @@
         <span class="hub-count">{$t('moach.list.count', { count: all.length })}</span>
       </div>
       {#each orbit.placed as p (p.project.id)}
-        <button
-          type="button"
+        <a
+          href="/moach/{p.project.id}"
           class="orb"
           style="left:{p.x}%;top:{p.y}%;--i:{p.i}"
           title={p.project.projectName}
-          onclick={() => selectProject(p.project.id)}
+          onclick={() => idPr.set(p.project.id)}
         >
           {@render face(p.project)}
-        </button>
+        </a>
       {/each}
-      <button
-        type="button"
+      <a
+        href="/me?action=createproject"
         class="orb new"
         style="left:{orbit.plus.x}%;top:{orbit.plus.y}%;--i:0"
         title={$t('moach.list.createNew')}
         aria-label={$t('moach.list.createNew')}
-        onclick={() => goto('/me?action=createproject')}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
-      </button>
-      {#if shown.length === 0}
+      </a>
+      {#if all.length && shown.length === 0}
         <p class="empty text-barbi">{$t('moach.list.noMatch')}</p>
       {/if}
     </div>
     {#if orbit.rest.length}
       <div class="flow">
         {#each orbit.rest as project, j (project.id)}
-          <button
-            type="button"
+          <a
+            href="/moach/{project.id}"
             class="orb"
             style="--i:{Math.min(j, 20)}"
             title={project.projectName}
-            onclick={() => selectProject(project.id)}
+            onclick={() => idPr.set(project.id)}
           >
             {@render face(project)}
-          </button>
+          </a>
         {/each}
       </div>
     {/if}
   </div>
 
-  <!-- Business: the list as it was. -->
-  <div class="theme-business-only flex flex-wrap justify-center items-center gap-4">
+  <!-- Business: the same rikmas, as plain cards. -->
+  <ul class="theme-business-only cards">
     {#each shown as project (project.id)}
-      {#if project}
-        <button
-          class="group relative overflow-hidden border-2 border-barbi hover:border-gold bg-gradient-to-br from-gra via-grb via-gr-c via-grd to-gre hover:from-barbi hover:to-mpink text-gray-700 hover:text-gold p-2 m-1 rounded-xl shadow-lg shadow-fuchsia-400 hover:shadow-2xl hover:shadow-fuchsia-400 transition-all duration-300 transform hover:scale-105 flex items-center gap-3"
-          onclick={() => selectProject(project.id)}
-        >
-          <span class="text-base font-semibold text-center leading-tight"
-            >{project.projectName}</span
-          >
+      <li>
+        <a href="/moach/{project.id}" class="card" onclick={() => idPr.set(project.id)}>
           {#if project.profilePic}
-            <div
-              class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-gold/30 group-hover:ring-gold transition-all duration-300 flex-shrink-0"
-            >
-              <img
-                src={getImageUrl(project.profilePic)}
-                alt={`${project.projectName} logo`}
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
+            <img src={getImageUrl(project.profilePic)} alt="" />
           {:else}
-            <div
-              class="w-6 h-6 rounded-full bg-gradient-to-br from-gold to-barbi flex items-center justify-center ring-2 ring-gold/30 group-hover:ring-gold transition-all duration-300 flex-shrink-0"
-            >
-              <span class="text-xs font-bold leading-none text-white"
-                >{project.projectName.charAt(0).toUpperCase()}</span
-              >
-            </div>
+            <span class="letter" aria-hidden="true">{project.projectName.charAt(0).toUpperCase()}</span>
           {/if}
-        </button>
-      {/if}
+          <span class="called" dir="auto">{project.projectName}</span>
+        </a>
+      </li>
     {/each}
-    {#if shown.length === 0}
-      <p class="text-barbi py-4">{$t('moach.list.noMatch')}</p>
+    {#if all.length && shown.length === 0}
+      <li class="text-surfaceMuted py-4">{$t('moach.list.noMatch')}</li>
     {/if}
-  </div>
-</div>
-
-<div class="theme-business-only flex justify-center items-center pb-64">
-  <button
-    class="inline-flex items-center gap-2 border-2 border-barbi hover:border-gold bg-gradient-to-br from-gra via-grb via-gr-c via-grd to-gre hover:from-barbi hover:to-mpink text-barbi hover:text-gold font-bold py-3 px-6 m-4 rounded-full shadow-md shadow-fuchsia-400 hover:shadow-2xl hover:shadow-fuchsia-400 transition-all"
-    onclick={() => goto('/me?action=createproject')}
-    title={$t('moach.list.createNew')}
-  >
-    <CrNewProject />
-    <span class="text-lg md:text-xl">{$t('moach.list.createNew')}</span>
-  </button>
+    <li>
+      <a href="/me?action=createproject" class="card start">
+        <span class="letter" aria-hidden="true">+</span>
+        <span class="called">{$t('moach.list.createNew')}</span>
+      </a>
+    </li>
+  </ul>
 </div>
 
 <style>
@@ -317,17 +298,71 @@
     display: none;
   }
   :global(html.business) .theme-business-only {
-    display: flex;
+    display: grid;
   }
-  /* The bordered box belongs to the business list; the orbit needs no frame. */
   .frame {
     margin: 1rem 0.5rem;
   }
   :global(html.business) .frame {
-    margin: 1rem;
-    padding: 1rem;
-    border: 2px solid var(--barbi, #ff0092);
-    border-radius: 0.25rem;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+  }
+
+  /* ---- Business: cards ---- */
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--surface-line);
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--surface-ink);
+    text-decoration: none;
+  }
+  .card:hover {
+    border-color: var(--surface-accent);
+  }
+  .card:focus-visible {
+    outline: 3px solid var(--surface-accent);
+    outline-offset: 2px;
+  }
+  .card img,
+  .letter {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+  }
+  .card img {
+    object-fit: cover;
+  }
+  .letter {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--surface-accent) 12%, transparent);
+    color: var(--surface-accent);
+    font-weight: 700;
+  }
+  .called {
+    min-width: 0;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .start {
+    border-style: dashed;
+    background: none;
+    color: var(--surface-accent);
   }
 
   /* ---- Personal: the orbit ---- */
@@ -405,7 +440,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.2rem;
-    cursor: pointer;
+    text-decoration: none;
     overflow: hidden;
     animation: orb-in 0.45s cubic-bezier(0.4, 0, 0.2, 1) backwards;
     animation-delay: calc(var(--i) * 40ms);

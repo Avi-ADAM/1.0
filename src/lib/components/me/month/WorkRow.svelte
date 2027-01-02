@@ -4,6 +4,7 @@
    * where it stands. The day under the calendar and the list both read as rows of it.
    */
   import { t } from '$lib/translations';
+  import { missionHref } from '$lib/notices/links';
 
   /**
    * @typedef {Object} Props
@@ -26,7 +27,11 @@
   <div class="min-w-0 flex-1">
     <div class="flex items-baseline justify-between gap-3">
       <p class="min-w-0 font-semibold text-surfaceInk" dir="auto">
-        {mission?.name || $t('me.month.noMission')}
+        {#if mission?.name && rikma?.id}
+          <a class="name-link" href={missionHref(rikma.id, mission.id)}>{mission.name}</a>
+        {:else}
+          {mission?.name || $t('me.month.noMission')}
+        {/if}
       </p>
       <p class="shrink-0 font-semibold tabular-nums text-surfaceInk">
         {$t('me.month.hoursShort', { hours: fmt.hours(piece.hours) })}
@@ -36,7 +41,7 @@
       <p class="min-w-0">
         <bdi>{fmt.time(piece.startMs)}–{fmt.time(piece.stopMs)}</bdi>
         {#if rikma?.name}
-          · <a class="hover:underline" href="/moach/{rikma.id}" dir="auto">{rikma.name}</a>
+          · <a class="name-link" href="/moach/{rikma.id}" dir="auto">{rikma.name}</a>
         {/if}
       </p>
       <p class="shrink-0 tabular-nums">

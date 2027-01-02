@@ -431,7 +431,7 @@
     <p class="rounded-lg p-3 text-sm {messageKind === 'error' ? 'bg-red-900/50' : messageKind === 'ok' ? 'bg-emerald-900/50' : 'bg-slate-800'}" role="status">{message}</p>
   {/if}
 
-  <div class="flex flex-wrap gap-3 sticky bottom-4">
+  <div class="flex flex-wrap gap-3 sticky bottom-[calc(var(--foot-now)+1rem)]">
     <button type="button" class="btn" disabled={busy || locked} onclick={save}>{$t('events.editor.save')}</button>
     {#if on && (status === 'draft' || status === 'closed' || data.isNew)}
       <button type="button" class="btn btn-gold" disabled={busy || locked} onclick={publish}>{$t('events.editor.publish')}</button>

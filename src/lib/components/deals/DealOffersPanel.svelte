@@ -133,13 +133,14 @@
     background: linear-gradient(135deg, var(--gold), var(--gold-l)); color: #1a1408;
     font-weight: 800; font-size: 12px; font-family: inherit;
   }
+  :global(html.business) .do-sign { background: var(--pink); color: #fff; }
   .do-sign:disabled { opacity: 0.6; cursor: wait; }
   .do-talk {
     padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-family: inherit;
     background: transparent; color: var(--gold-l); border: 1px solid var(--border-g);
   }
   .do-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--gold-d); color: var(--gold-l); }
-  .do-chip.ok { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+  .do-chip.ok { background: rgba(74, 222, 128, 0.15); color: var(--success); }
   .do-chip.home { margin-inline-start: 6px; }
   .do-mark { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--gold-l); cursor: pointer; }
 </style>

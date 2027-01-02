@@ -34,25 +34,25 @@
 </script>
 
 {#if view !== 'loading'}
-  <section class="rounded-2xl bg-white/5 border border-white/15 p-4">
+  <section class="rounded-2xl bg-night-card/5 border border-night-line/15 p-4">
     <h2 class="text-sm font-bold">✉️ {$t('hub.opps.prepared.title')}</h2>
     {#if view === 'nobody'}
-      <p class="mt-1 text-xs text-white/70">{$t('hub.opps.prepared.nobody')}</p>
-      <button type="button" class="mt-2 text-xs underline text-white/70" onclick={onclose}>{$t('hub.opps.invite.cancel')}</button>
+      <p class="mt-1 text-xs text-night-ink/70">{$t('hub.opps.prepared.nobody')}</p>
+      <button type="button" class="mt-2 text-xs underline text-night-ink/70" onclick={onclose}>{$t('hub.opps.invite.cancel')}</button>
     {:else if view === 'done' && person}
-      <p class="mt-1 text-xs text-white/80" role="status">
+      <p class="mt-1 text-xs text-night-ink/80" role="status">
         ✅ {result === 'queued' ? $t('hub.opps.invite.queued', { name: person.username }) : $t('hub.opps.invite.sent', { name: person.username })}
       </p>
     {:else if person}
-      <p class="mt-1 text-xs text-white/60">{$t('hub.opps.prepared.sub')}</p>
+      <p class="mt-1 text-xs text-night-ink/60">{$t('hub.opps.prepared.sub')}</p>
       <div class="mt-2 flex items-center gap-2">
-        <a href="/user/{person.id}" dir="auto" class="text-sm font-bold text-white no-underline">{person.username}</a>
+        <a href="/user/{person.id}" dir="auto" class="text-sm font-bold text-night-ink no-underline">{person.username}</a>
         {#if person.skills.length}
-          <span dir="auto" class="text-[11px] text-white/55 truncate">{person.skills.filter((s) => !isHiddenVocab(s)).slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
+          <span dir="auto" class="text-[11px] text-night-ink/55 truncate">{person.skills.filter((s) => !isHiddenVocab(s)).slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
         {/if}
       </div>
       {#if person.seeking}
-        <p class="mt-1 text-[11px] text-white/60">{$t('hub.opps.people.seeks')} <span dir="auto">{person.seeking}</span></p>
+        <p class="mt-1 text-[11px] text-night-ink/60">{$t('hub.opps.people.seeks')} <span dir="auto">{person.seeking}</span></p>
       {/if}
       <InviteComposer
         personId={person.id}

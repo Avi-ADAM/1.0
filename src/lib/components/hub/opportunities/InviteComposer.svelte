@@ -133,21 +133,21 @@
   }
 </script>
 
-<div class="mt-3 rounded-xl bg-black/20 border border-white/10 p-3 space-y-3">
+<div class="mt-3 rounded-xl bg-night-well/20 border border-night-line/10 p-3 space-y-3">
   <p class="text-xs font-bold">{$t('hub.opps.invite.title', { name: username })}</p>
 
   {#if rikmas === null}
-    <p class="text-xs text-white/60" role="status">{$t('hub.opps.loading')}</p>
+    <p class="text-xs text-night-ink/60" role="status">{$t('hub.opps.loading')}</p>
   {:else}
     {#if rikmas.length === 0}
-      <p class="text-xs text-white/70">{$t('hub.opps.invite.noRikma')}</p>
+      <p class="text-xs text-night-ink/70">{$t('hub.opps.invite.noRikma')}</p>
     {:else}
-      <label class="block text-xs text-white/70">
+      <label class="block text-xs text-night-ink/70">
         {$t('hub.opps.invite.rikma')}
         <select
           bind:value={projectId}
           onchange={() => { missionIds = []; resourceIds = []; }}
-          class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
+          class="mt-1 w-full rounded-lg bg-night-well/30 border border-night-line/10 px-2 py-1.5 text-sm text-night-ink"
         >
           <option value="" disabled>{$t('hub.opps.invite.pick')}</option>
           {#each rikmas as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
@@ -158,44 +158,44 @@
 
     {#if founding}
       <div class="space-y-2">
-        <p class="text-[11px] text-white/60">{$t('hub.opps.invite.found.explain', { name: username })}</p>
-        <label class="block text-xs text-white/70">
+        <p class="text-[11px] text-night-ink/60">{$t('hub.opps.invite.found.explain', { name: username })}</p>
+        <label class="block text-xs text-night-ink/70">
           {$t('hub.opps.invite.found.name')}
           <input
             bind:value={newName}
             maxlength="120"
             dir="auto"
             placeholder={$t('hub.opps.invite.found.namePh')}
-            class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white placeholder:text-white/40"
+            class="mt-1 w-full rounded-lg bg-night-well/30 border border-night-line/10 px-2 py-1.5 text-sm text-night-ink placeholder:text-night-ink/40"
           />
         </label>
-        <label class="block text-xs text-white/70">
+        <label class="block text-xs text-night-ink/70">
           {$t('hub.opps.invite.found.mission')}
           <input
             bind:value={newMission}
             maxlength="120"
             dir="auto"
             placeholder={$t('hub.opps.invite.found.missionPh')}
-            class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white placeholder:text-white/40"
+            class="mt-1 w-full rounded-lg bg-night-well/30 border border-night-line/10 px-2 py-1.5 text-sm text-night-ink placeholder:text-night-ink/40"
           />
         </label>
         <div class="flex gap-2">
-          <label class="block flex-1 text-xs text-white/70">
+          <label class="block flex-1 text-xs text-night-ink/70">
             {$t('hub.opps.invite.found.hours')}
             <input
               type="number"
               min="0"
               bind:value={newHours}
-              class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
+              class="mt-1 w-full rounded-lg bg-night-well/30 border border-night-line/10 px-2 py-1.5 text-sm text-night-ink"
             />
           </label>
-          <label class="block flex-1 text-xs text-white/70">
+          <label class="block flex-1 text-xs text-night-ink/70">
             {$t('hub.opps.invite.found.rate')}
             <input
               type="number"
               min="0"
               bind:value={newRate}
-              class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
+              class="mt-1 w-full rounded-lg bg-night-well/30 border border-night-line/10 px-2 py-1.5 text-sm text-night-ink"
             />
           </label>
         </div>
@@ -203,7 +203,7 @@
     {:else if rikma}
       {#if rikma.missions.length || rikma.resources.length}
         <fieldset>
-          <legend class="text-xs text-white/70">{$t('hub.opps.invite.items')}</legend>
+          <legend class="text-xs text-night-ink/70">{$t('hub.opps.invite.items')}</legend>
           <div class="mt-1 space-y-1">
             {#each rikma.missions as m (m.id)}
               <label class="flex items-center gap-2 text-xs">
@@ -220,16 +220,16 @@
           </div>
         </fieldset>
       {:else}
-        <p class="text-xs text-white/60">{$t('hub.opps.invite.nothingOpen')}</p>
+        <p class="text-xs text-night-ink/60">{$t('hub.opps.invite.nothingOpen')}</p>
       {/if}
     {/if}
 
     {#if founding || rikma}
       <div>
         <div class="flex items-center justify-between gap-2">
-          <label for="inv-note-{personId}" class="text-xs text-white/70">{$t('hub.opps.invite.note')}</label>
+          <label for="inv-note-{personId}" class="text-xs text-night-ink/70">{$t('hub.opps.invite.note')}</label>
           {#if drafts && !founding}
-            <button type="button" disabled={drafting} class="text-xs underline text-white/80 disabled:opacity-40" onclick={draft}>
+            <button type="button" disabled={drafting} class="text-xs underline text-night-ink/80 disabled:opacity-40" onclick={draft}>
               ✨ {drafting ? $t('hub.opps.invite.drafting') : $t('hub.opps.invite.draft')}
             </button>
           {/if}
@@ -241,13 +241,13 @@
           maxlength="1000"
           dir="auto"
           placeholder={$t('hub.opps.invite.notePh')}
-          class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 p-2 text-sm text-white placeholder:text-white/40"
+          class="mt-1 w-full rounded-lg bg-night-well/30 border border-night-line/10 p-2 text-sm text-night-ink placeholder:text-night-ink/40"
         ></textarea>
-        {#if byAi}<p class="text-[11px] text-white/50">{$t('hub.opps.invite.aiNote')}</p>{/if}
-        {#if preset}<p class="text-[11px] text-white/50">{$t('hub.opps.invite.prepared')}</p>{/if}
+        {#if byAi}<p class="text-[11px] text-night-ink/50">{$t('hub.opps.invite.aiNote')}</p>{/if}
+        {#if preset}<p class="text-[11px] text-night-ink/50">{$t('hub.opps.invite.prepared')}</p>{/if}
       </div>
 
-      <p class="text-[11px] text-white/55">{founding ? $t('hub.opps.invite.found.binds') : $t('hub.opps.invite.binds')}</p>
+      <p class="text-[11px] text-night-ink/55">{founding ? $t('hub.opps.invite.found.binds') : $t('hub.opps.invite.binds')}</p>
     {/if}
   {/if}
 
@@ -256,11 +256,11 @@
       <button
         type="button"
         disabled={busy || (founding && !canFound)}
-        class="text-sm font-bold rounded-full px-4 py-1.5 bg-white text-bluesun disabled:opacity-40"
+        class="text-sm font-bold rounded-full px-4 py-1.5 bg-night-on text-night disabled:opacity-40"
         onclick={send}
       >{busy ? $t('hub.opps.invite.sending') : founding ? $t('hub.opps.invite.found.send') : $t('hub.opps.invite.send')}</button>
     {/if}
-    <button type="button" class="text-xs text-white/70 underline" onclick={oncancel}>{$t('hub.opps.invite.cancel')}</button>
+    <button type="button" class="text-xs text-night-ink/70 underline" onclick={oncancel}>{$t('hub.opps.invite.cancel')}</button>
   </div>
-  {#if msg}<p class="text-xs text-white/80" role="status">{msg}</p>{/if}
+  {#if msg}<p class="text-xs text-night-ink/80" role="status">{msg}</p>{/if}
 </div>

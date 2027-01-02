@@ -27,6 +27,7 @@
   import WishTermsEditor from '$lib/components/concierge/WishTermsEditor.svelte';
   import WishPoolCard from '$lib/components/concierge/WishPoolCard.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
+  import Related from '$lib/components/nav/Related.svelte';
   import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
 
@@ -1877,22 +1878,22 @@
       </div>
     </div>
 
-    <nav class="hdr-nav hide-sm">
+    {#if !page.data.twoSides}<nav class="hdr-nav hide-sm">
       <a href="/lev" class="nav-lnk">{$t('concierge.new.nav.overview')}</a>
       <a href="/concierge" class="nav-lnk nav-act">{$t('concierge.new.nav.wishes')}</a>
       <a href="/deals" class="nav-lnk">{$t('concierge.new.nav.deals')}</a>
       <a href="/moach" class="nav-lnk">{$t('concierge.new.nav.moach')}</a>
-    </nav>
+    </nav>{/if}
 
     <div class="hdr-right">
       <ConciergeBell items={data?.bell ?? []} notices={data?.notices ?? null} />
-      <button class="av-btn" onclick={() => goto('/me')}>
+      <a class="av-btn" href="/me">
         {#if $uPic}
           <img src={$uPic} alt={$t('concierge.wp.profile')} class="av-img" />
         {:else}
           {$t('concierge.new.avatarFallback')}
         {/if}
-      </button>
+      </a>
     </div>
   </header>
 
@@ -3494,6 +3495,14 @@
       </div>
       <!-- /layout -->
       {/if}
+      <!-- Its deals are in the stages above; from here, what is ready and who already does it. -->
+      <Related
+        rows={[
+          { key: 'ready', href: '/gift', name: $t('nav.related.allProducts') },
+          { key: 'doers', href: '/project', name: $t('nav.page.foundRikmas') },
+          { key: 'bought', href: '/deals?view=bought', name: $t('nav.room.bought') }
+        ]}
+      />
     </div>
     <!-- /wrap -->
   </div>
@@ -3988,6 +3997,7 @@
     flex-shrink: 0;
   }
   .av-btn {
+    text-decoration: none;
     width: 34px;
     height: 34px;
     border-radius: 50%;

@@ -46,22 +46,22 @@
       <img
         src={profilePic}
         alt={username}
-        class="relative w-14 h-14 rounded-full object-cover ring-2 ring-bluesun"
+        class="relative w-14 h-14 rounded-full object-cover ring-2 ring-night"
       />
     {:else}
       <span
         class="relative flex items-center justify-center w-14 h-14 rounded-full
-               bg-bluesun ring-2 ring-bluesun text-gold font-litt text-2xl"
+               bg-night ring-2 ring-night text-night-gold font-litt text-2xl"
       >{initial}</span>
     {/if}
   </a>
 
   <!-- Greeting -->
   <div class="min-w-0 flex-1">
-    <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold/70 truncate">
+    <p class="text-xs font-medium uppercase tracking-[0.18em] text-night-gold/80 truncate">
       {dateStr}
     </p>
-    <h1 class="font-litt text-2xl leading-tight text-white truncate">
+    <h1 class="font-litt text-2xl leading-tight text-night-ink truncate">
       {greeting}{username ? `, ${username}` : ''}
     </h1>
   </div>

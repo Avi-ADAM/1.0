@@ -41,7 +41,8 @@
   );
 
   // Way back home: the deals screens sit outside the (reg) layout, so the
-  // header carries its own links to the app's main screens.
+  // header carries its own links to the app's main screens, unless the site's
+  // menu is there and already has them (docs/inprogress/PLAN_TWO_SIDES.md).
   const nl = (key: string) => $t(`common.nav.${key}`);
 </script>
 
@@ -49,11 +50,13 @@
   <a href="/deals" class="logo">
     <img src="/deals logo.png" alt="Deals" class="logo-img" />
   </a>
+  {#if !page.data.twoSides}
   <nav class="main-nav">
     <a href="/hub" class="nav-link"><span class="nav-icon"><EntityIcon kind="home" size={18} /></span><span class="nav-word">{nl('hub')}</span></a>
     <a href="/lev" class="nav-link"><span class="nav-icon"><EntityIcon kind="lev" size={18} /></span><span class="nav-word">{nl('lev')}</span></a>
     <a href="/moach" class="nav-link"><span class="nav-icon"><EntityIcon kind="moach" size={18} /></span><span class="nav-word">{nl('moach')}</span></a>
   </nav>
+  {/if}
   <div class="right">
     <!-- TODO: re-enable once the premium tier has real meaning -->
     <!-- <div class="badge">{$t('header.premiumBadge')}</div> -->
@@ -62,13 +65,13 @@
         <EntityIcon kind="notifications" size={18} />
       </ConciergeBell>
     {/if}
-    <button class="avatar" title={userName} aria-label={$t('header.profile')}>
+    <a class="avatar" href="/me" title={userName} aria-label={$t('header.profile')}>
       {#if profilePic}
         <img src={profilePic} alt={userName} class="avatar-img" />
       {:else}
         {initials}
       {/if}
-    </button>
+    </a>
   </div>
 </header>
 
@@ -86,6 +89,10 @@
     align-items: center;
     justify-content: space-between;
     height: 64px;
+  }
+  /* Business by day: the band is paper, like the page under it. */
+  :global(html.business:not(.dark)) .header {
+    background: rgba(255, 255, 255, 0.88);
   }
 
   .logo {
@@ -166,6 +173,7 @@
     font-family: 'Heebo', sans-serif;
     transition: all 0.2s;
     text-transform: uppercase;
+    text-decoration: none;
     padding: 0;
     overflow: hidden;
   }

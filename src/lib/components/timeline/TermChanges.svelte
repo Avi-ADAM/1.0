@@ -30,13 +30,13 @@
   <dl class="mt-1.5 space-y-1 text-sm">
     {#each diff as d (d.field)}
       <div class={TEXT.has(d.field) ? '' : 'flex flex-wrap items-baseline gap-x-2'}>
-        <dt class="text-pink-100/65">{$t(`timeline.field.${d.field}`)}</dt>
-        <dd class="text-white">
+        <dt class="text-pink-100/65 business-day:text-slate-600">{$t(`timeline.field.${d.field}`)}</dt>
+        <dd class="text-night-ink">
           {#if TEXT.has(d.field)}
             <p class="line-clamp-4 whitespace-pre-line"><bdi>{stripHtml(String(d.to))}</bdi></p>
           {:else}
             {#if d.from !== null}
-              <span class="text-pink-100/55 line-through">{@render value(d.field, d.from)}</span>
+              <span class="text-pink-100/55 business-day:text-slate-600 line-through">{@render value(d.field, d.from)}</span>
               <span aria-hidden="true" class="inline-block ltr:-scale-x-100">←</span>
             {/if}
             <strong class="font-bold">{@render value(d.field, d.to ?? '')}</strong>

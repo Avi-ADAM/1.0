@@ -11,9 +11,12 @@
    * It renders the SAME store as the dial and opens the SAME dialogs, so the
    * two are two skins of one page, not two pages.
    */
+  import EmptyDoors from '$lib/components/nav/EmptyDoors.svelte';
   import { t, isRtl } from '$lib/translations';
   import { timers } from '$lib/stores/timers';
   import { clock } from '$lib/stores/clock.svelte';
+  import { missionHref } from '$lib/notices/links';
+  import MonthLine from './MonthLine.svelte';
   import { hoursDone as computeHoursDone } from '$lib/timers/elapsed.js';
   import ProTimerRow from './ProTimerRow.svelte';
   import ChromeTimerInvite from './ChromeTimerInvite.svelte';
@@ -95,6 +98,7 @@
     <div class="titles">
       <h1>{$t('timers.proTitle')}</h1>
       <p>{$t('timers.proSubtitle')}</p>
+      <MonthLine ready={!loading} />
     </div>
 
     <dl class="stats">
@@ -149,18 +153,24 @@
     <p class="empty">{$t('timers.proLoading')}</p>
   {:else if $timers.length === 0}
     <p class="empty">{$t('timers.proEmpty')}</p>
+    <EmptyDoors
+      doors={[
+        { href: '/me/offerings', name: $t('nav.room.missions') },
+        { href: '/hub/opportunities', name: $t('nav.room.chances') }
+      ]}
+    />
   {:else if visible.length === 0}
     <p class="empty">{$t('timers.proNoMatch')}</p>
   {:else}
     {#each groups as group (group.key)}
       <section class="group">
         <div class="group-head">
-          <h2>{group.name}</h2>
+          <h2><a class="name-link" href="/moach/{group.rows[0].projectId}" dir="auto">{group.name}</a></h2>
           <span class="group-hours">{$t('timers.proHours', { done: oneDecimal(group.hours) })}</span>
         </div>
         <div class="rows">
           {#each group.rows as row (row.mId)}
-            <ProTimerRow missionId={row.mId} />
+            <ProTimerRow missionId={row.mId} href={missionHref(row.projectId, row.mId)} />
           {/each}
         </div>
       </section>

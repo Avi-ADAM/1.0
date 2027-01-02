@@ -1,8 +1,8 @@
 import type { SaleData } from '$lib/stores/levStores';
+import { dealStatus } from '$lib/sheirut/dealStatus';
 import type {
   Deal,
   DealDetailData,
-  DealStatus,
   Mission,
   Resource,
   TimelineEvent,
@@ -67,34 +67,12 @@ function computeProgress(s: SaleData): number {
   return 0;
 }
 
-function computeStatus(s: SaleData, kind: DealKind): DealStatus {
-  const done = s.moneyTransfered && (s.productExepted || s.iGotIt);
-  if (done) return 'done';
-
-  if (kind === 'purchase') {
-    if (!s.iGotIt && Array.isArray(s.weFinnish) && s.weFinnish.length > 0) {
-      return 'approval';
-    }
-    if (s.iTransferMoney && !s.moneyTransfered) return 'pending';
-  } else {
-    const alreadyVoted = Array.isArray(s.weFinnish)
-      ? s.weFinnish.some(
-          (v: any) => String(v?.users_permissions_user?.data?.id) === String(s.myid)
-        )
-      : false;
-    if (!alreadyVoted) return 'approval';
-  }
-
-  if (s.iGotIt || s.iTransferMoney) return 'active';
-  return 'pending';
-}
-
 function pickAvatarStyle(seed: string): string {
   const palette = [
     'background:#1a1200;color:#f0d878',
     'background:#0a120a;color:#4ade80',
     'background:#0a0a1a;color:#74bfff',
-    'background:#1a0010;color:#ff6fa8',
+    'background:rgb(var(--no-pink-1a0010, 26 0 16));color:rgb(var(--no-pink-ff6fa8, 255 111 168))',
     'background:#0a1a1a;color:#5eead4'
   ];
   let h = 0;
@@ -191,7 +169,8 @@ function buildParties(s: SaleData, kind: DealKind, t: TranslateFn): Party[] {
       initials: initials(c.username || t('deals.service.customer')),
       role: kind === 'purchase' && c.id === first ? t('deals.service.roleYouCustomer') : t('deals.service.roleCustomerOfDeal'),
       avatarStyle: pickAvatarStyle(String(c.id || c.username || 'c')),
-      status: 'active'
+      status: 'active',
+      href: c.id ? `/user/${c.id}` : undefined
     });
   }
 
@@ -206,7 +185,8 @@ function buildParties(s: SaleData, kind: DealKind, t: TranslateFn): Party[] {
       initials: initials(m.username || ''),
       role: isMe ? t('deals.service.roleYouSeller') : t('deals.service.roleProjectMember'),
       avatarStyle: pickAvatarStyle(String(m.id)),
-      status: 'active'
+      status: 'active',
+      href: `/user/${m.id}`
     });
   }
 
@@ -259,13 +239,14 @@ export function saleToDeal(
   return {
     id: String(s.id),
     sheirutId: String(s.id),
+    projectId: s.projectId ? String(s.projectId) : undefined,
     kind,
     product: s.name || t('deals.service.product'),
     project: s.projectName || t('deals.service.project'),
     category: KIND_CATEGORY[kindOfKey] ? t(KIND_CATEGORY[kindOfKey]) : t('deals.service.sale'),
     icon: KIND_ICON[kindOfKey] || '🎁',
     iconBg: KIND_BG[kindOfKey] || 'linear-gradient(135deg,#1a1200,#2e2000)',
-    status: computeStatus(s, kind),
+    status: dealStatus(s, kind),
     missions: { done: 0, inProgress: 0, total: 0 },
     hours: { done: 0, total: 0 },
     resources: { done: s.iGotIt ? 1 : 0, total: 1 },

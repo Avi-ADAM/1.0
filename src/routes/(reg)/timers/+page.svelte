@@ -14,6 +14,8 @@
   import Timer from '$lib/components/timers/timer.svelte';
   import ProTimers from '$lib/components/timers/ProTimers.svelte';
   import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
+  import MonthLine from '$lib/components/timers/MonthLine.svelte';
+  import EmptyDoors from '$lib/components/nav/EmptyDoors.svelte';
   let hoverText = '0';
   // The business theme reads the same store as a work log rather than as an
   // orbit of dials — see ProTimers.svelte. Everything below the fetch is the
@@ -283,7 +285,7 @@
   // גישה חדשה למדידת גודל החלון והתאמת ה-viewport
   function updateSizes() {
     // הגדרת גודל סבירים עבור החלון
-    ow = window.innerWidth;
+    ow = document.getElementById('screen')?.clientWidth || window.innerWidth;
     oh = window.innerHeight;
 
     // התאמת גודל הפריסה של הטיימרים לפי מספר הטיימרים
@@ -323,7 +325,7 @@
     dir="ltr"
     bind:clientWidth={ow}
     bind:clientHeight={oh}
-    style="position: fixed; width: 100vw; height: 100vh; top: 0; left: 0; max-width: 100vw; max-height: 100vh;"
+    style="position: fixed; width: calc(100vw - var(--nav-w)); height: 100vh; top: 0; left: var(--nav-left); max-width: 100vw; max-height: 100vh;"
     class="timer-container d"
   >
     <div class="center-wrapper">
@@ -360,6 +362,18 @@
   <!-- The dial fills the screen, so the extension's invitation floats in a
        corner above it (the business view carries it as a banner instead). -->
   <ChromeTimerInvite variant="floating" source="timers" />
+  <MonthLine floating ready={!loading} />
+  {#if !loading && !$timers.length}
+    <div class="none">
+      <EmptyDoors
+        text={$t('timers.proEmpty')}
+        doors={[
+          { href: '/me/offerings', name: $t('nav.room.missions') },
+          { href: '/hub/opportunities', name: $t('nav.room.chances') }
+        ]}
+      />
+    </div>
+  {/if}
 {/if}
 
 <style>
@@ -370,6 +384,14 @@
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     padding: 0;
+  }
+
+  .none {
+    position: fixed;
+    inset-block-start: 26vh;
+    inset-inline: var(--nav-w) 0;
+    padding-inline: 24px;
+    color: #fff;
   }
 
   .center-wrapper {

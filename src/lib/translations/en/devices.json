@@ -1,8 +1,8 @@
 {
   "title": "My devices",
   "thisDevice": "This device",
-  "certified": "Paired (cert)",
-  "tofu": "TOFU only",
+  "certified": "Approved from another device",
+  "tofu": "Registered at the first sign-in",
   "recovered": "Recovered by guardians",
   "revoked": "Revoked",
   "revokedReset": "Revoked (reset)",

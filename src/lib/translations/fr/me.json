@@ -15,10 +15,12 @@
     "hideKey": "Masquer",
     "algo": "Algorithme",
     "createdAt": "Créée le",
-    "signedEvents": "Vos événements signés",
     "retry": "Réessayer",
-    "backToMe": "Retour au profil",
     "nothing": "- aucune donnée -"
+  },
+  "security": {
+    "title": "Sécurité et appareils",
+    "intro": "Qui peut signer en votre nom, et depuis quels appareils. Si un appareil est perdu, c’est ici que cela se règle."
   },
   "income": {
     "title": "Ce que j’ai gagné ici",
@@ -147,7 +149,8 @@
     "show": {
       "all": "Tout",
       "work": "Travail",
-      "resources": "Ressources"
+      "resources": "Ressources",
+      "shifts": "Créneaux"
     },
     "whichResource": "Quelle ressource montrer",
     "allResources": "Toutes les ressources",
@@ -192,7 +195,8 @@
       "resources": "ressources dans des rikmas",
       "mine": "ma liste de ressources",
       "received": "argent reçu",
-      "ledger": "prêts et dates bloquées"
+      "ledger": "prêts et dates bloquées",
+      "shifts": "prochains créneaux"
     },
     "block": {
       "open": "Bloquer des dates",

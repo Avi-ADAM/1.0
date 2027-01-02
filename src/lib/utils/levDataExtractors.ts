@@ -2131,6 +2131,7 @@ export function mapSaleData(sheirut: any, projectId: string, userData: any, mode
   const shown = mode === 'buy' ? String(userData.id) : senderOf(halukaData);
   const customer = customers.find((u: any) => String(u.id) === shown) || customers[0];
   const firstMatana = attrs.matanots?.data?.[0]?.attributes;
+  const productId = attrs.matanot?.data?.id ?? attrs.matanots?.data?.[0]?.id;
   const forumData = attrs.forums?.data?.[0];
 
   // Extract iCanGetMonay users (manyToMany - array)
@@ -2249,6 +2250,7 @@ export function mapSaleData(sheirut: any, projectId: string, userData: any, mode
     customerSrc: customer?.attributes?.profilePic?.data?.attributes?.url,
 
     // Product details
+    productId: productId == null ? null : String(productId),
     name: firstMatana?.name || attrs.name || '',
     descrip: firstMatana?.desc || attrs.descrip || '',
     price: attrs.price || firstMatana?.price || 0,

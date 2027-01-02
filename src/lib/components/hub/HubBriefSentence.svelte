@@ -21,9 +21,11 @@
     brief?: Promise<{ payload: DigestPayload } | null>;
     /** The old counters, shown when the member opens "Details". */
     details?: Snippet;
+    /** In Business: a line under the greeting, without a card around it. */
+    plain?: boolean;
   }
 
-  let { summary, brief, details }: Props = $props();
+  let { summary, brief, details, plain = false }: Props = $props();
 
   let payload = $state<DigestPayload | null>(null);
 
@@ -70,13 +72,14 @@
 </script>
 
 <section
-  class="rounded-3xl border border-white/10 bg-white/[0.04] px-4 py-3.5"
+  class="rounded-3xl border border-night-line/10 bg-night-card/[0.04] px-4 py-3.5
+         {plain ? 'business:border-0 business:bg-transparent business:px-1 business:py-0' : ''}"
   aria-label={$t('hub.sentence.aria')}
 >
-  <p class="text-[15px] leading-relaxed text-white/85">
+  <p class="text-[15px] leading-relaxed text-night-ink/85">
     {#each clauses as c (c.key)}
       {#if c.href}
-        <a href={c.href} class="clause text-white hover:text-gold">{text(c)}</a>
+        <a href={c.href} class="clause text-night-ink hover:text-night-gold">{text(c)}</a>
       {:else}
         <span class="clause">{text(c)}</span>
       {/if}
@@ -86,7 +89,7 @@
 
   {#if details}
     <details class="mt-2 group">
-      <summary class="cursor-pointer select-none text-xs text-white/45 hover:text-white/70 w-fit">
+      <summary class="cursor-pointer select-none text-xs text-night-ink/70 hover:text-night-ink w-fit">
         {$t('hub.sentence.details')}
       </summary>
       <div class="mt-3">
@@ -102,7 +105,7 @@
   }
   a.clause {
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.25);
+    text-decoration-color: rgb(var(--night-ink-rgb) / 0.25);
     text-underline-offset: 3px;
   }
 </style>

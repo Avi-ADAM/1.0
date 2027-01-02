@@ -31,7 +31,7 @@
   ];
   const PALETTE = [
     { fill: 'rgba(238,232,170,.14)', ring: '#eee8aa', nucleus: '#f0c040' },
-    { fill: 'rgba(251,207,232,.14)', ring: '#fbcfe8', nucleus: '#ff4d9e' },
+    { fill: 'rgb(var(--c-pink-200) / .14)', ring: 'rgb(var(--c-pink-200))', nucleus: 'var(--pink-l)' },
     { fill: 'rgba(204,251,241,.12)', ring: '#ccfbf1', nucleus: '#49f3df' }
   ];
 

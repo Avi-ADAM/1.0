@@ -62,7 +62,7 @@
     '#7dd3fc', // sky
     '#2effa8', // green
     '#eee8aa', // gold
-    '#f9a8d4', // pink
+    'rgb(var(--c-pink-300))', // pink
     '#c4b5fd', // violet
     '#fdba74', // orange
     '#67e8f9', // cyan

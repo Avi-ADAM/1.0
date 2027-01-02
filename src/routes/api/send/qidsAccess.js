@@ -12,6 +12,7 @@
 
 export const qidsAccess = {
   '85levHubSummary': { allow: ['user', 'serviceAdmin'] },
+  'myWishesInMotion': { allow: ['user', 'serviceAdmin'] }, // $idL is rebound to the signed-in user: her own wishes
   // Daily digest (PLAN_DAILY_DIGEST, qidsDigest.js). The `$idL` reads answer
   // only "me" (/api/send rebinds idL to the session), so they may be `user`.
   // The `$uid` twins take any id and 346 enumerates the site's users — they are

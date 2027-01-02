@@ -7,7 +7,8 @@
   import IncomingWishCard from '$lib/components/deals/IncomingWishCard.svelte';
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
-  import { invalidateAll } from '$app/navigation';
+  import { page } from '$app/state';
+  import { afterNavigate, goto, invalidateAll } from '$app/navigation';
   import RecurringCycleCard from '$lib/components/sales/RecurringCycleCard.svelte';
   import {
     saleToDeal,
@@ -18,7 +19,6 @@
   let { data } = $props();
 
   type TabKind = DealKind | 'pending' | 'wishes';
-  let tab = $state<TabKind>('purchase');
 
   const purchases = $derived(data.purchases ?? []);
   const sales = $derived(data.sales ?? []);
@@ -27,6 +27,40 @@
   const pendingAll = $derived([...pendingBuy, ...pendingSell]);
   const incomingWishes = $derived(data.incomingWishes ?? []);
   const newWishCount = $derived(incomingWishes.filter((w) => w.status === 'suggested').length);
+
+  /**
+   * Buying and selling are two rooms of the menu (docs/inprogress/PLAN_TWO_SIDES.md), so each
+   * tab has an address: `?view=bought|sold`, and the two inner lists add `&tab=`. An address
+   * that does not say opens on the side that has something in it.
+   */
+  const view = $derived(page.url.searchParams.get('view'));
+  const inner = $derived(page.url.searchParams.get('tab'));
+  const sellsOnly = $derived(
+    purchases.length + pendingBuy.length === 0 &&
+      sales.length + pendingSell.length + incomingWishes.length > 0
+  );
+  const addressed = $derived<TabKind>(
+    inner === 'pending' || inner === 'wishes'
+      ? inner
+      : view === 'sold' || (view !== 'bought' && sellsOnly)
+        ? 'sale'
+        : 'purchase'
+  );
+  /** What was just pressed shows at once; its address follows. */
+  let pressed = $state<TabKind | null>(null);
+  const tab = $derived(pressed ?? addressed);
+  const side = $derived(tab === 'sale' || tab === 'wishes' || (tab === 'pending' && view === 'sold') ? 'sold' : 'bought');
+  const TABS = $derived([
+    { id: 'purchase', href: '?view=bought', label: 'deals.my_purchases', count: purchases.length },
+    { id: 'sale', href: '?view=sold', label: 'deals.my_sales', count: sales.length },
+    { id: 'pending', href: `?view=${side}&tab=pending`, label: 'deals.pending_requests', count: pendingAll.length, warn: pendingAll.length > 0 },
+    { id: 'wishes', href: '?view=sold&tab=wishes', label: 'deals.incoming_wishes', count: newWishCount || incomingWishes.length, warn: newWishCount > 0 }
+  ] satisfies { id: TabKind; href: string; label: string; count: number; warn?: boolean }[]);
+  afterNavigate(() => {
+    pressed = null;
+    // The menu marks the room by the address, so one that did not say gets it written in.
+    if (!view) void goto(`?view=${side}`, { replace: true, reset: false });
+  });
 
   // PLAN_RECURRING_SALES — standing orders where I'm the paying customer:
   // one open cycle per month, asking how much I transferred.
@@ -44,47 +78,50 @@
 </script>
 
 <svelte:head>
-  <title>{$t('deals.title')}</title>
+  <title>{$t(`nav.room.${side}`)} · 1lev1</title>
   <meta property="og:image" content="/deals%20logo.png" />
-  <meta property="og:title" content={$t('deals.title')} />
+  <meta property="og:title" content={$t(`nav.room.${side}`)} />
 </svelte:head>
 
 <main class="page-wrap">
   <div class="page-top anim">
     <div>
-      <h1 class="page-title">{$t('deals.title')} <span class="accent"></span></h1>
+      <h1 class="page-title">{$t(`nav.room.${side}`)} <span class="accent"></span></h1>
       <p class="page-sub">{$t('deals.subtitle')}</p>
     </div>
     <img src="/deals%20logo.png" alt={$t('deals.logo_alt')} class="page-logo" />
   </div>
 
-  <!-- Quick Action Links -->
+  <!-- Quick Action Links: each side has its own -->
   <div class="quick-links anim">
-    <a href="/deals/sales-center" class="quick-card quick-card--gold">
-      <span class="quick-icon"><EntityIcon kind="store" size={20} /></span>
-      <span class="quick-body">
-        <span class="quick-title">{$t('deals.quick_sales_center')}</span>
-        <span class="quick-hint">{$t('deals.quick_sales_center_hint')}</span>
-      </span>
-      <span class="quick-arrow inline-block ltr:-scale-x-100">←</span>
-    </a>
-    <a href="/concierge" class="quick-card quick-card--pink">
-      <span class="quick-icon"><EntityIcon kind="service" size={20} /></span>
-      <span class="quick-body">
-        <span class="quick-title">{$t('deals.quick_concierge')}</span>
-        <span class="quick-hint">{$t('deals.quick_concierge_hint')}</span>
-      </span>
-      <span class="quick-arrow inline-block ltr:-scale-x-100">←</span>
-    </a>
-    <!-- Someone approached you directly: write them a wish (PLAN_DIRECT_OFFER). -->
-    <a href="/deals/offers" class="quick-card quick-card--gold">
-      <span class="quick-icon"><EntityIcon kind="add" size={20} /></span>
-      <span class="quick-body">
-        <span class="quick-title">{$t('directOffer.entry.deals')}</span>
-        <span class="quick-hint">{$t('directOffer.entry.dealsHint')}</span>
-      </span>
-      <span class="quick-arrow inline-block ltr:-scale-x-100">←</span>
-    </a>
+    {#if side === 'bought'}
+      <a href="/concierge" class="quick-card quick-card--pink">
+        <span class="quick-icon"><EntityIcon kind="service" size={20} /></span>
+        <span class="quick-body">
+          <span class="quick-title">{$t('deals.quick_concierge')}</span>
+          <span class="quick-hint">{$t('deals.quick_concierge_hint')}</span>
+        </span>
+        <span class="quick-arrow inline-block ltr:-scale-x-100">←</span>
+      </a>
+    {:else}
+      <a href="/deals/sales-center" class="quick-card quick-card--gold">
+        <span class="quick-icon"><EntityIcon kind="store" size={20} /></span>
+        <span class="quick-body">
+          <span class="quick-title">{$t('nav.page.myProducts')}</span>
+          <span class="quick-hint">{$t('deals.quick_sales_center_hint')}</span>
+        </span>
+        <span class="quick-arrow inline-block ltr:-scale-x-100">←</span>
+      </a>
+      <!-- Someone approached you directly: write them a wish (PLAN_DIRECT_OFFER). -->
+      <a href="/deals/offers" class="quick-card quick-card--gold">
+        <span class="quick-icon"><EntityIcon kind="add" size={20} /></span>
+        <span class="quick-body">
+          <span class="quick-title">{$t('directOffer.entry.deals')}</span>
+          <span class="quick-hint">{$t('directOffer.entry.dealsHint')}</span>
+        </span>
+        <span class="quick-arrow inline-block ltr:-scale-x-100">←</span>
+      </a>
+    {/if}
   </div>
 
   {#if customerCycles.length > 0}
@@ -102,48 +139,22 @@
   {/if}
 
   <!-- Tabs -->
-  <div class="tabs anim">
-    <button
-      class="tab"
-      class:active={tab === 'purchase'}
-      onclick={() => (tab = 'purchase')}
-    >
-      {$t('deals.my_purchases')}
-      <span class="count">{purchases.length}</span>
-    </button>
-    <button
-      class="tab"
-      class:active={tab === 'sale'}
-      onclick={() => (tab = 'sale')}
-    >
-      {$t('deals.my_sales')}
-      <span class="count">{sales.length}</span>
-    </button>
-    <button
-      class="tab"
-      class:active={tab === 'pending'}
-      onclick={() => (tab = 'pending')}
-    >
-      {$t('deals.pending_requests')}
-      {#if pendingAll.length > 0}
-        <span class="count warn">{pendingAll.length}</span>
-      {:else}
-        <span class="count">{pendingAll.length}</span>
-      {/if}
-    </button>
-    <button
-      class="tab"
-      class:active={tab === 'wishes'}
-      onclick={() => (tab = 'wishes')}
-    >
-      {$t('deals.incoming_wishes')}
-      {#if newWishCount > 0}
-        <span class="count warn">{newWishCount}</span>
-      {:else}
-        <span class="count">{incomingWishes.length}</span>
-      {/if}
-    </button>
-  </div>
+  <nav class="tabs anim" data-sveltekit-replacestate data-sveltekit-reset="false">
+    {#each TABS as it (it.id)}
+      <a
+        class="tab"
+        class:active={tab === it.id}
+        aria-current={tab === it.id ? 'page' : undefined}
+        href={it.href}
+        onclick={(e) => {
+          if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) pressed = it.id;
+        }}
+      >
+        {$t(it.label)}
+        <span class="count" class:warn={it.warn}>{it.count}</span>
+      </a>
+    {/each}
+  </nav>
 
   {#if tab === 'purchase' || tab === 'sale'}
     <StatsRow {stats} currency={statsCurrency} />
@@ -167,6 +178,9 @@
         {#if tab === 'purchase'}
           <a href="/concierge" class="empty-cta empty-cta--pink">
             <EntityIcon kind="service" size={15} /> {$t('deals.cta_find_products')}
+          </a>
+          <a href="/gift" class="empty-cta empty-cta--gold">
+            <EntityIcon kind="store" size={15} /> {$t('nav.room.find')}
           </a>
         {:else}
           <a href="/deals/sales-center" class="empty-cta empty-cta--gold">
@@ -336,6 +350,7 @@
   .tab {
     background: transparent;
     border: none;
+    text-decoration: none;
     padding: 10px 18px;
     font-size: 14px;
     font-weight: 600;

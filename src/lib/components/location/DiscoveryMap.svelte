@@ -143,6 +143,9 @@
   function addLayer(layer: MapLayer) {
     if (!map) return;
     const srcId = `src-${layer.id}`;
+    // The map is drawn by WebGL, which knows no `var()`: two layers change colour with the look.
+    const name = /^var\((--[\w-]+)\)$/.exec(layer.color)?.[1];
+    const color = name ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() : layer.color;
     map.addSource(srcId, {
       type: 'geojson',
       data: toFeatureCollection(layer),
@@ -158,7 +161,7 @@
       filter: ['has', 'point_count'],
       layout: { visibility },
       paint: {
-        'circle-color': layer.color,
+        'circle-color': color,
         'circle-opacity': 0.75,
         'circle-radius': ['step', ['get', 'point_count'], 16, 10, 22, 50, 28],
         'circle-stroke-width': 2,
@@ -185,7 +188,7 @@
       filter: ['!', ['has', 'point_count']],
       layout: { visibility },
       paint: {
-        'circle-color': layer.color,
+        'circle-color': color,
         'circle-radius': 8,
         'circle-stroke-width': 2,
         'circle-stroke-color': '#ffffff'

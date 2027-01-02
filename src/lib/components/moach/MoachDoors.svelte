@@ -48,6 +48,18 @@
     activeDoor?.tools ?? nav.sections.find((s) => s.tools.includes(activeTool))?.tools ?? []
   );
 
+  /** The page that shows the same as this tool, from every rikma I am in (PLAN_TWO_SIDES §5.4). */
+  const ACROSS: Record<string, string> = {
+    votes: '/lev',
+    progress: '/me/offerings',
+    acts: '/myacts',
+    timers: '/timers',
+    shifts: '/me/calendar?show=shifts',
+    resources: '/me/calendar',
+    sales: '/deals?view=sold',
+    split: '/me/income'
+  };
+
   const doorBadge = (door: Door) => door.tools.reduce((sum, tool) => sum + (toolBadges[tool] ?? 0), 0);
 
   // Remember the last tool visited behind each door, per rikma.
@@ -218,6 +230,15 @@
           {/if}
         </a>
       {/each}
+      {#if ACROSS[activeTool]}
+        <a
+          href={ACROSS[activeTool]}
+          class="flex items-center gap-1 whitespace-nowrap px-2 py-1 text-xs text-slate-300 underline decoration-slate-500 underline-offset-4 transition-colors hover:text-gold sm:text-sm"
+        >
+          {$t('nav.ui.allMine')}
+          <span class="inline-block ltr:-scale-x-100" aria-hidden="true">←</span>
+        </a>
+      {/if}
     </div>
   </div>
 {/if}

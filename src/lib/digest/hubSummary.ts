@@ -10,6 +10,8 @@
  * summary out. `now` is injectable for the tests.
  */
 
+import { dealStatus } from '$lib/sheirut/dealStatus';
+
 export interface HubKpi {
   votes: number;
   urgent: number;
@@ -57,9 +59,34 @@ export interface HubFeedItem {
   createdAt: string | null;
 }
 
+/** The home shows a few of each and leads to the page that has them all. */
+const MAX_HOME_ROWS = 3;
+
+/** A deal or a wish on its way, as the home lists it. */
+export interface HubTradeItem {
+  id: string;
+  kind: 'buy' | 'sale' | 'wish';
+  name: string;
+  /** Who makes it for her, or which of her rikmas sells it. Empty for a wish. */
+  rikma: string;
+  /** `dealStatus` of a deal, or the wish's own state. */
+  stage: 'approval' | 'active' | 'pending' | 'open' | 'matching' | 'negotiating';
+  createdAt: string | null;
+}
+
+export interface HubRikma {
+  id: string;
+  name: string;
+  pic: string | null;
+}
+
 export interface HubSummary {
   kpi: HubKpi;
   topFive: HubFeedItem[];
+  /** A few running deals of both sides: first what waits for her, then the newest. */
+  trade: HubTradeItem[];
+  /** A few of her rikmas: where something waits for her, then the newest. */
+  rikmas: HubRikma[];
   username: string;
   profilePic?: string;
   /** Rikmot the user is a member of — the digest's "what's new" scope. */
@@ -78,6 +105,8 @@ export function emptyHubSummary(): HubSummary {
   return {
     kpi: { votes: 0, urgent: 0, suggestions: 0, activePurchases: 0, activeSales: 0 },
     topFive: [],
+    trade: [],
+    rikmas: [],
     username: '',
     projectIds: [],
     feed: []
@@ -206,6 +235,83 @@ export function compareFeedItems(a: HubFeedItem, b: HubFeedItem): number {
   return ac - bc;
 }
 
+const runningDeals = (rows: any[] | undefined): any[] =>
+  (rows ?? []).filter((s) => s?.attributes && !(s.attributes.moneyTransfered && s.attributes.productExepted));
+
+/** Her move first, then the newest. */
+function compareTrade(a: HubTradeItem, b: HubTradeItem): number {
+  return (
+    Number(b.stage === 'approval') - Number(a.stage === 'approval') ||
+    (b.createdAt ?? '').localeCompare(a.createdAt ?? '')
+  );
+}
+
+function dealItem(s: any, kind: 'buy' | 'sale', rikma: string, uid: string): HubTradeItem {
+  const a = s.attributes;
+  // Each of several customers follows their own transfer (PLAN_GROUP_BUYERS), as on the deals page.
+  const transfers: any[] = a.halukas?.data ?? [];
+  const mine =
+    kind === 'buy' && (a.users_permissions_users?.data ?? []).length > 1
+      ? transfers.filter((h) => String(h?.attributes?.usersend?.data?.id) === String(uid))
+      : transfers;
+  const stage = dealStatus(
+    {
+      ...a,
+      iTransferMoney: a.iTransferMoney || mine.length > 0,
+      weFinnish: (a.weFinnish?.data ?? []).map((v: any) => v.attributes),
+      myid: uid
+    },
+    kind === 'buy' ? 'purchase' : 'sale'
+  );
+  return {
+    id: String(s.id),
+    kind,
+    name: a.name || a.matanot?.data?.attributes?.name || '',
+    rikma,
+    // Received and paid, with one confirmation still missing: as good as on its way.
+    stage: stage === 'done' ? 'active' : stage,
+    createdAt: a.createdAt ?? null
+  };
+}
+
+function nearestRikmas(projects: any[], feed: HubFeedItem[]): HubRikma[] {
+  const waits = new Set(feed.map((f) => f.projectId));
+  return [...projects]
+    .sort((a, b) => Number(waits.has(String(b.id))) - Number(waits.has(String(a.id))) || Number(b.id) - Number(a.id))
+    .slice(0, MAX_HOME_ROWS)
+    .map((p) => {
+      const pic = p.attributes?.profilePic?.data?.attributes;
+      return {
+        id: String(p.id),
+        name: p.attributes?.projectName ?? '',
+        pic: pic?.formats?.thumbnail?.url ?? pic?.url ?? null
+      };
+    });
+}
+
+/** Qid `myWishesInMotion` as rows of the same list. */
+export function wishesInMotion(raw: any): HubTradeItem[] {
+  return (raw?.data?.ratsons?.data ?? []).map((r: any) => ({
+    id: String(r.id),
+    kind: 'wish',
+    name: r.attributes?.name ?? '',
+    rikma: '',
+    stage: r.attributes?.status_ratson ?? 'open',
+    createdAt: r.attributes?.createdAt ?? null
+  }));
+}
+
+/**
+ * As many of these as there is room for, in the list's own order. Who both buys and sells always
+ * sees one of each: a side with many deals does not push the other off the page.
+ */
+export function pickTrade(rows: HubTradeItem[], max: number): HubTradeItem[] {
+  const sorted = [...rows].sort(compareTrade);
+  const sides = [sorted.find((d) => d.kind === 'sale'), sorted.find((d) => d.kind !== 'sale')].filter((d) => !!d);
+  let room = max - sides.length;
+  return sorted.filter((d) => sides.includes(d) || room-- > 0);
+}
+
 export function processHubSummary(raw: any, uid: string, now: number = Date.now()): HubSummary {
   const userData = raw?.data?.usersPermissionsUser?.data;
   if (!userData) return emptyHubSummary();
@@ -330,19 +436,24 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
   feed.sort(compareFeedItems);
 
   // Active purchases (user as buyer – sheiruts directly on user)
-  const activePurchases = (attrs.sheiruts?.data ?? []).filter((s: any) => {
-    const sa = s.attributes;
-    return !(sa.moneyTransfered && sa.productExepted);
-  }).length;
+  const purchases = runningDeals(attrs.sheiruts?.data);
+  const activePurchases = purchases.length;
 
   // Active sales (user as seller – sheiruts via projects_1s)
-  let activeSales = 0;
-  for (const project of projects) {
-    activeSales += (project.attributes?.sheiruts?.data ?? []).filter((s: any) => {
-      const sa = s.attributes;
-      return !(sa.moneyTransfered && sa.productExepted);
-    }).length;
-  }
+  const sales = projects.flatMap((project: any) =>
+    runningDeals(project.attributes?.sheiruts?.data).map((s) => ({ s, rikma: project.attributes?.projectName ?? '' }))
+  );
+  const activeSales = sales.length;
+
+  // Her own rikma can sell to her: one deal, listed once.
+  const bought = new Set(purchases.map((s) => String(s.id)));
+  const trade = pickTrade(
+    [
+      ...purchases.map((s) => dealItem(s, 'buy', s.attributes.project?.data?.attributes?.projectName ?? '', uid)),
+      ...sales.filter(({ s }) => !bought.has(String(s.id))).map(({ s, rikma }) => dealItem(s, 'sale', rikma, uid))
+    ],
+    MAX_HOME_ROWS
+  );
 
   // suggestions proxy: active missions the user is working in
   const suggestions = attrs.mesimabetahaliches?.data?.length ?? 0;
@@ -350,6 +461,8 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
   return {
     kpi: { votes, urgent, suggestions, activePurchases, activeSales },
     topFive: feed.slice(0, 5),
+    trade,
+    rikmas: nearestRikmas(projects, feed),
     username: attrs.username ?? '',
     profilePic: attrs.profilePic?.data?.attributes?.url,
     projectIds: projects.map((p: any) => String(p.id)),

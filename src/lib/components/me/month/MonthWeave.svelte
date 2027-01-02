@@ -6,6 +6,7 @@
    * bottom of each day, a colour per rikma, and every resource out in a rikma
    * is a running stitch across the days it is out. One given for good is a knot
    * on the day it was given. Days the member closed are a quieter, dotted line.
+   * A shift ahead is the outline of the column it will be.
    *
    * The day is the only thing to press; what it holds is said in its label, so
    * the picture itself is decoration to a screen reader.
@@ -19,6 +20,7 @@
    * @property {string[][]} weeks - whole weeks of `YYYY-MM-DD`
    * @property {string} month - `YYYY-MM`
    * @property {Map<string, import('$lib/me/activity.js').DayWork>} days
+   * @property {Map<string, number>} [planned] - hours of the shifts ahead, by day
    * @property {BookingView[]} bookings - the ones this month has any part of
    * @property {string} today
    * @property {string | null} selected
@@ -32,7 +34,7 @@
    */
 
   /** @type {Props} */
-  let { weeks, month, days, bookings, today, selected, onPick, order, colorOf, hours, dayLabel, moreLabel, weekdays } =
+  let { weeks, month, days, planned, bookings, today, selected, onPick, order, colorOf, hours, dayLabel, moreLabel, weekdays } =
     $props();
 
   /** More threads than this and a square is all thread. */
@@ -60,7 +62,7 @@
   let hidden = $derived(bookings.filter((b) => (lanes.get(b.id) ?? 0) >= lines).length);
 
   /** A full day's work fills the square; a longer day sets the scale for the month. */
-  let scale = $derived(Math.max(8, ...[...days.values()].map((d) => d.hours)));
+  let scale = $derived(Math.max(8, ...[...days.values()].map((d) => d.hours), ...(planned?.values() ?? [])));
 
   /** @param {string} day */
   const stacked = (day) =>
@@ -129,6 +131,8 @@
                     <span style:flex-grow={part.hours} style:background={colorOf(part.rikmaId)}></span>
                   {/each}
                 </span>
+              {:else if planned?.has(day)}
+                <span class="column planned" style:height="{Math.max(12, ((planned.get(day) ?? 0) / scale) * 100)}%"></span>
               {/if}
             </span>
           </button>
@@ -275,6 +279,10 @@
   .column > span {
     flex: 1 1 0;
     min-height: 2px;
+  }
+  .planned {
+    border: 1.5px dashed var(--surface-muted);
+    border-bottom: 0;
   }
 
   /* A running stitch, over the days and never in the way of pressing one. */

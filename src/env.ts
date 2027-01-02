@@ -49,7 +49,9 @@ const PRIVATE = [
   'TRANSLATE_WARM_MAX_ITEMS', 'TRANSLATE_WARM_RPM_ANON', 'TRANSLATE_WARM_RPM_USER', 'TRANSLATE_WRITE',
   // Mail, Telegram and push (`URL` and the two keys are web-push's VAPID trio)
   // MAIL_QUEUE=off: mail leaves on the spot, without the site's one slow line ($lib/server/mailQueue)
-  'EXHIBIT_MAILS_ENABLED', 'MAIL_QUEUE', 'NEW_TELEGRAM', 'ORDER_MAILS_ENABLED', 'SIGNUP_NUDGE_SEND',
+  // MAIL_OWN=notices|all: our own mail server sends (docs/inprogress/PLAN_OWN_MAIL.md); unset, Zoho does.
+  // MAIL_HOOK_KEY signs what that server tells /api/mail/bounce
+  'EXHIBIT_MAILS_ENABLED', 'MAIL_HOOK_KEY', 'MAIL_OWN', 'MAIL_OWN_PASS', 'MAIL_QUEUE', 'NEW_TELEGRAM', 'ORDER_MAILS_ENABLED', 'SIGNUP_NUDGE_SEND',
   'TELEGRAM_BOT_TOKEN_NEW', 'TELEGRAM_WEBHOOK_SECRET', 'URL', 'ZOHO', 'privateKey', 'publicKey',
   // The rikma's shared space: sync, relay, calls, files
   'CF_TURN_API_TOKEN', 'CF_TURN_KEY_ID', 'CONSENT_MIRROR', 'CONSENT_TELEMETRY_FILE', 'P2P_ICE_SERVERS',
@@ -75,7 +77,9 @@ const PRIVATE = [
   'FORGOTTEN_TIMERS',
   // Feature switches and downloads
   'ANDROID_DOWNLOAD_URL', 'CONTENT_REPORTS', 'COVER_FIRST', 'DESKTOP_RELEASE_MANIFEST_URL', 'GROUP_BUYERS', 'MISSION_HEADCOUNT', 'RESOURCE_BOOKINGS',
-  'SHIFTS', 'WORLDWIDE_AGREEMENT'
+  'SHIFTS', 'WORLDWIDE_AGREEMENT',
+  // TWO_SIDES=off: the previous bottom bar instead of the menu of two sides (docs/inprogress/PLAN_TWO_SIDES.md)
+  'TWO_SIDES'
 ] as const;
 
 /** Sent to the browser. */

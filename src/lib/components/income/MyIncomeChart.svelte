@@ -17,18 +17,20 @@
    * `$lib/income/buildIncomeSeries`; this file only measures and draws.
    */
   import { t, locale } from '$lib/translations';
+  import { UNKNOWN_RIKMA } from '$lib/income/buildIncomeSeries.js';
+  import { rikmaHref } from '$lib/notices/links.js';
 
   /**
    * @typedef {import('$lib/income/buildIncomeSeries.js').IncomeSeries} IncomeSeries
-   * @typedef {{ series: IncomeSeries }} Props
+   * @typedef {{ series: IncomeSeries, mine?: string[] }} Props `mine`: the rikmas the member is in today
    */
 
   /** @type {Props} */
-  let { series } = $props();
+  let { series, mine = [] } = $props();
 
   /** Same family as the homepage split calculator, so one rikma reads as one colour. */
   const PALETTE = [
-    '#ff0092',
+    'rgb(var(--hot-rgb))',
     '#e0a800',
     '#3aa7a0',
     '#8b5cf6',
@@ -169,7 +171,11 @@
           class="inline-block w-3 h-3 rounded-sm shrink-0"
           style="background:{colorOf[rikma.id]}"
         ></span>
-        <span class="font-medium">{rikma.name}</span>
+        {#if rikma.id === UNKNOWN_RIKMA}
+          <span class="font-medium">{rikma.name}</span>
+        {:else}
+          <a class="name-link font-medium" href={rikmaHref(rikma.id, mine.includes(rikma.id))}>{rikma.name}</a>
+        {/if}
         <span class="text-slate-500">
           {money(rikma.total)} · {Math.round(rikma.share * 100)}%
         </span>

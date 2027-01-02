@@ -50,7 +50,7 @@
     },
     {
       icon: 'volunteer',
-      glow: 'rgba(255,0,146,0.6)',
+      glow: 'rgb(var(--hot-rgb) / 0.6)',
       type: $t('home.peek.lev.cards.c3.type'),
       project: $t('home.peek.lev.cards.c3.project'),
       title: $t('home.peek.lev.cards.c3.title'),

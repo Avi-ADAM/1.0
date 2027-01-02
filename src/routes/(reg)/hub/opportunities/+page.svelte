@@ -101,25 +101,29 @@
   onMount(load);
 </script>
 
-<svelte:head><title>{$t('hub.opps.title')} · 1💗1</title></svelte:head>
+<svelte:head><title>{$t('nav.room.chances')} · 1💗1</title></svelte:head>
 
-<div class="min-h-[100dvh] bg-bluesun text-white font-rubik">
+<div class="min-h-[100dvh] bg-night text-night-ink font-rubik">
   <div class="mx-auto max-w-2xl px-4 py-6 space-y-4">
     <header>
-      <a href="/hub" class="text-xs text-white/60 no-underline">
+      <a href="/hub" class="text-xs text-night-ink/60 no-underline">
         <span class="inline-block ltr:-scale-x-100">→</span> {$t('hub.opps.back')}
       </a>
       <h1 class="mt-2 text-xl font-bold">🛰️ {$t('hub.opps.title')}</h1>
-      <p class="mt-1 text-sm text-white/70">{$t('hub.opps.sub')}</p>
-      <p class="mt-1 text-xs text-white/50">{$t('hub.opps.sorted')}</p>
+      <p class="mt-1 text-sm text-night-ink/70">{$t('hub.opps.sub')}</p>
+      <p class="mt-1 text-xs text-night-ink/50">{$t('hub.opps.sorted')}</p>
+      <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <a class="name-link" href="/availableMission">{$t('nav.page.foundMissions')}</a>
+        <a class="name-link" href="/me">{$t('nav.related.mySkills')}</a>
+      </p>
     </header>
 
     {#if phase === 'loading'}
-      <p class="text-sm text-white/60" role="status">{$t('hub.opps.loading')}</p>
+      <p class="text-sm text-night-ink/60" role="status">{$t('hub.opps.loading')}</p>
     {:else if phase === 'notReady'}
-      <p class="rounded-2xl bg-white/5 border border-white/10 p-4 text-sm text-white/80">{$t('hub.opps.notReady')}</p>
+      <p class="rounded-2xl bg-night-card/5 border border-night-line/10 p-4 text-sm text-night-ink/80">{$t('hub.opps.notReady')}</p>
     {:else if phase === 'failed'}
-      <p class="rounded-2xl bg-white/5 border border-white/10 p-4 text-sm text-white/80">
+      <p class="rounded-2xl bg-night-card/5 border border-night-line/10 p-4 text-sm text-night-ink/80">
         {$t('hub.opps.failed')}
         <button type="button" class="underline ms-1" onclick={() => { phase = 'loading'; load(); }}>{$t('hub.opps.retry')}</button>
       </p>
@@ -140,13 +144,13 @@
               type="button"
               role="tab"
               aria-selected={tab === k}
-              class="text-xs rounded-full px-3 py-1 border {tab === k ? 'bg-white text-bluesun border-white' : 'border-white/20 text-white/80'}"
+              class="text-xs rounded-full px-3 py-1 border {tab === k ? 'bg-night-on text-night border-night-on' : 'border-night-line/20 text-night-ink/80'}"
               onclick={() => (tab = k)}
             >{$t(`hub.opps.tab.${k}`)} · {counts[k]}</button>
           {/each}
         </div>
 
-        {#if moveFailed}<p class="mt-2 text-xs text-white/70" role="status">{$t('hub.opps.moveFailed')}</p>{/if}
+        {#if moveFailed}<p class="mt-2 text-xs text-night-ink/70" role="status">{$t('hub.opps.moveFailed')}</p>{/if}
 
         {#if shown.length}
           <div class="mt-3 space-y-3">
@@ -160,7 +164,7 @@
             {/each}
           </div>
         {:else}
-          <p class="mt-3 text-sm text-white/60">{rows.length ? $t('hub.opps.emptyTab') : $t('hub.opps.empty')}</p>
+          <p class="mt-3 text-sm text-night-ink/60">{rows.length ? $t('hub.opps.emptyTab') : $t('hub.opps.empty')}</p>
         {/if}
       </section>
 
@@ -168,12 +172,12 @@
 
       <a
         href="/me/settings/mcp"
-        class="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-4 no-underline text-white"
+        class="flex items-center gap-3 rounded-2xl bg-night-card/5 border border-night-line/10 p-4 no-underline text-night-ink"
       >
         <span class="text-2xl">🔑</span>
         <span class="flex-1 min-w-0">
           <span class="block text-sm font-bold">{$t('hub.opps.agent.title')}</span>
-          <span class="block text-xs text-white/60">{$t('hub.opps.agent.sub')}</span>
+          <span class="block text-xs text-night-ink/60">{$t('hub.opps.agent.sub')}</span>
         </span>
       </a>
     {/if}

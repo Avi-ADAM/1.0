@@ -170,6 +170,14 @@
     overflow: hidden;
     overflow-wrap: anywhere;
   }
+  /* Business reads in a wider face: a little smaller, so a name keeps to its one line. */
+  :global(html.business) .orb-head {
+    max-width: 84%;
+  }
+  :global(html.business) .orb-title {
+    font-size: 1em;
+    font-weight: 700;
+  }
   a.orb-title:hover span:last-child {
     text-decoration: underline;
     text-underline-offset: 0.15em;

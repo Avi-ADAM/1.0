@@ -12,7 +12,7 @@
 <a
   {href}
   class="relative flex flex-1 flex-col items-center gap-2 px-3 py-4 rounded-2xl no-underline
-         bg-white/5 border border-white/10 transition-all active:scale-95 active:bg-white/10"
+         bg-night-card/5 border border-night-line/10 transition-all active:scale-95 active:bg-night-wash/10"
 >
   {#if badge > 0}
     <span
@@ -21,5 +21,5 @@
     >{badge}</span>
   {/if}
   <span class="text-2xl leading-none">{icon}</span>
-  <span class="text-xs font-medium text-white/75 text-center leading-tight">{label}</span>
+  <span class="text-xs font-medium text-night-ink/75 text-center leading-tight">{label}</span>
 </a>

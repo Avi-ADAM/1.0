@@ -3,9 +3,17 @@
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import type { EntityIconKind } from '$lib/celim/icons/entityIcons';
   import { lang } from '$lib/stores/lang.js';
+  import { missionHref } from '$lib/notices/links';
   import type { Mission, MissionStatus } from '$lib/types';
 
-  let { missions }: { missions: Mission[] } = $props();
+  interface Props {
+    missions: Mission[];
+    /** For a reader who is in the rikma: each mission that has started opens its own page. */
+    rikma?: string | null;
+  }
+  let { missions, rikma = null }: Props = $props();
+
+  const pageOf = (m: Mission) => (rikma && m.missionId ? missionHref(rikma, m.missionId) : null);
 
   const ICON: Record<MissionStatus, EntityIconKind> = {
     'done':           'done',
@@ -32,7 +40,7 @@
   }
 
   const STATUS_COLOR: Record<MissionStatus, string> = {
-    'done':           '#4ade80',
+    'done':           'var(--success)',
     'in-progress':    'var(--gold)',
     'waiting':        'var(--tm)',
     'needs-approval': 'var(--pink-l)',
@@ -44,7 +52,7 @@
     <div class="item" class:needs-approval={m.status === 'needs-approval'}>
       <div class="icon {ICON_CLS[m.status]}"><EntityIcon kind={ICON[m.status]} size={15} /></div>
       <div class="info">
-        <div class="name">{m.name}</div>
+        <div class="name">{#if pageOf(m)}<a class="name-link" href={pageOf(m)}>{m.name}</a>{:else}{m.name}{/if}</div>
         {#if m.sub}<div class="sub">{m.sub}</div>{/if}
       </div>
       <div class="right">

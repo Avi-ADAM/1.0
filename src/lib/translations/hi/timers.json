@@ -96,6 +96,7 @@
   "proEmpty": "अभी किसी मिशन पर टाइमर नहीं है।",
   "proNoMatch": "इस फ़िल्टर से कोई मिशन मेल नहीं खाता।",
   "proHours": "{{done}} घं.",
+  "month": "इस महीने: {{hours}} घं.",
   "proHoursOf": "{{target}} में से {{done}} घं.",
   "proProgressLabel": "सौंपे गए घंटों के मुकाबले प्रगति",
   "proStart": "शुरू करें",

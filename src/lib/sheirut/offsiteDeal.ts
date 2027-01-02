@@ -95,6 +95,7 @@ export function missionsFromBom(lines: any[]): Mission[] {
     const holder = str(a.users_permissions_user?.data?.attributes?.username);
     out.push({
       id: String(m.id),
+      missionId: String(m.id),
       name: str(a.name) ?? '',
       status: a.finnished === true ? 'done' : a.users_permissions_user?.data?.id != null ? 'in-progress' : 'waiting',
       hours,

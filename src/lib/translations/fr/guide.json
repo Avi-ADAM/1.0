@@ -50,9 +50,9 @@
         "cta": "Aller à Lev"
       },
       "hub": {
-        "title": "Hub - la vue d’ensemble",
-        "text": "Le hub montre les grands chiffres : combien de votes sont ouverts, ce qui est urgent, ce qui s’est vendu, et ce qui se passe sur la carte de la demande. De là, vous sautez directement à l’élément concerné dans Lev.",
-        "cta": "Aller au Hub"
+        "title": "Accueil - votre journée en un coup d’œil",
+        "text": "L’accueil réunit votre journée en sections : ce qui vous attend, ce que vous faites, vos achats et vos ventes, vos rikmas et ce qui a été trouvé pour vous. Chaque section mène à sa page complète.",
+        "cta": "Aller à l’accueil"
       }
     }
   },
@@ -73,11 +73,11 @@
         "desc": "La vitrine publique : ce que la communauté cherche et ce qu’elle propose. Ouverte aussi aux visiteurs."
       },
       "wish": {
-        "title": "Souhaits et conciergerie",
+        "title": "Souhaits",
         "desc": "Le côté consommateur - dites ce dont vous avez besoin et obtenez une réponse."
       },
       "money": {
-        "title": "Argent et accords",
+        "title": "Achats et ventes",
         "desc": "Ventes, demandes d’achat, et leur suivi."
       },
       "me": {
@@ -92,31 +92,24 @@
     },
     "links": {
       "hub": {
-        "label": "Hub",
-        "desc": "Vue d’ensemble quotidienne : votes urgents, ventes, demande et nouveautés."
+        "desc": "Votre journée en sections : ce qui attend, ce que vous faites, achats et ventes, vos rikmas."
       },
       "lev": {
-        "label": "Lev",
         "desc": "Tout ce qui vous attend personnellement, sous forme de cartes sur lesquelles décider."
       },
       "myacts": {
-        "label": "Mes tâches",
         "desc": "Les petites actions que vous avez prises, dans toutes vos rikmas."
       },
       "timers": {
-        "label": "Minuteurs",
         "desc": "Démarrer et arrêter le suivi du temps, et votre historique d’heures."
       },
       "calendar": {
-        "label": "Calendrier",
-        "desc": "Créneaux, dates et échéances qui vous concernent."
+        "desc": "Vos heures, créneaux et ressources jour par jour, et ce que le mois a accumulé."
       },
       "meeting": {
-        "label": "Réunions",
         "desc": "Visioconférences et planification entre membres de la rikma."
       },
       "moach": {
-        "label": "Cerveau de la rikma",
         "desc": "Choisissez une rikma - et de là, tout ce qui s’y passe."
       },
       "moachCreate": {
@@ -148,11 +141,9 @@
         "desc": "Le visage qu’une rikma montre à l’extérieur - et où l’on demande à la rejoindre."
       },
       "demand": {
-        "label": "Carte de la demande",
         "desc": "Une carte, deux côtés : ce qui est recherché près de chez vous et qui peut le fournir."
       },
       "projects": {
-        "label": "Rikmas",
         "desc": "Toutes les rikmas ouvertes - cherchez un partenariat et rejoignez-en une."
       },
       "products": {
@@ -160,27 +151,20 @@
         "desc": "Ce que vendent les rikmas, avec prix et disponibilité."
       },
       "missions": {
-        "label": "Missions ouvertes",
         "desc": "Du travail qui cherche des bras - vous pouvez demander à le prendre."
       },
       "resources": {
-        "label": "Ressources recherchées",
         "desc": "Argent, matériel, espace ou informations que les rikmas recherchent."
       },
       "concierge": {
-        "label": "Conciergerie",
         "desc": "Reçoit votre souhait, le comprend, et cherche une réponse."
       },
       "newWish": {
-        "label": "Nouveau souhait",
         "desc": "Écrivez ce dont vous avez besoin avec vos propres mots - sans formulaire."
       },
-      "deals": {
-        "label": "Accords",
-        "desc": "Ce que vous avez acheté, ce que vous vendez, et ce qui attend une coordination."
-      },
+      "bought": { "desc": "Ce que vous avez acheté, et ce qui attend encore une coordination." },
+      "sold": { "desc": "Ce que vendent vos rikmas, et les demandes qui attendent une réponse." },
       "salesCenter": {
-        "label": "Centre de ventes",
         "desc": "Déclaration des ventes, clients et ventes récurrentes."
       },
       "dealsRequest": {
@@ -188,35 +172,23 @@
         "desc": "Demander un produit ou un service à une rikma existante."
       },
       "profile": {
-        "label": "Profil",
         "desc": "Compétences, valeurs, rôles et zone dans laquelle vous travaillez."
       },
       "settings": {
-        "label": "Paramètres",
         "desc": "Langue, notifications et préférences d’affichage."
       },
       "offerings": {
-        "label": "Mon offre",
-        "desc": "Ce que vous offrez au monde - la base des correspondances."
+        "desc": "Ce que vous proposez, missions en cours et missions terminées."
       },
-      "identity": {
-        "label": "Identité",
-        "desc": "Vérification et détails d’identité, utilisés dans les accords."
-      },
-      "devices": {
-        "label": "Appareils",
-        "desc": "Appareils connectés et autorisations d’accès."
-      },
+      "security": { "desc": "Votre clé, vos appareils et vos connexions, et la récupération si quelque chose est perdu." },
       "onboard": {
         "label": "Accueil",
         "desc": "La courte visite qui présente à nouveau le système."
       },
       "faq": {
-        "label": "FAQ",
         "desc": "Des réponses courtes aux questions les plus fréquentes."
       },
       "consensus": {
-        "label": "Moteur de consentement",
         "desc": "Le site séparé pour la discussion approfondie et la formulation précise d’un désaccord."
       },
       "agreement": {
@@ -227,8 +199,8 @@
         "label": "Carte de l’accord",
         "desc": "Qui a adhéré, d’où dans le monde, et combien."
       },
-      "opportunities": { "label": "Mes opportunités", "desc": "Une boîte privée pour les opportunités que vous avez collées ou que votre agent a trouvées." },
-      "myShifts": { "label": "Mes créneaux", "desc": "Tous vos créneaux de toutes les rikmas, dans une seule liste." },
+      "opportunities": { "desc": "Une boîte privée pour les opportunités que vous avez collées ou que votre agent a trouvées." },
+      "myShifts": { "desc": "Tous vos créneaux de toutes les rikmas, dans une seule liste." },
       "moachShop": { "label": "Gérer les ventes", "desc": "Commandes, produits, stock, envois, promotions et connexions." },
       "moachLeads": { "label": "Contacts", "desc": "Les demandes de clients qui attendent une réponse, dans l’onglet En cours." },
       "moachShifts": { "label": "Créneaux", "desc": "Le planning de la rikma, établi selon la disponibilité de chacun." },
@@ -238,14 +210,14 @@
       "shop": { "label": "Une boutique pour la rikma", "desc": "Comment monter une boutique en ligne à partir d’un modèle prêt, ou connecter un site existant." },
       "supplierJoin": { "label": "Rejoindre comme fournisseur", "desc": "Une fiche fournisseur prête en une minute, publiée seulement avec votre accord." },
       "mcp": { "label": "Connecter un agent IA", "desc": "Connectez Claude, ChatGPT ou un éditeur de code à votre compte." },
-      "agentSettings": { "label": "Réglages des agents", "desc": "Une clé pour votre agent, et si les agents d’autres personnes peuvent trouver votre nom." },
-      "aiKey": { "label": "Votre propre clé IA", "desc": "Échanges avec l’assistant sur votre propre compte OpenAI, Anthropic ou Gemini." },
+      "agentSettings": { "desc": "Une clé pour votre agent, et si les agents d’autres personnes peuvent trouver votre nom." },
+      "aiKey": { "desc": "Échanges avec l’assistant sur votre propre compte OpenAI, Anthropic ou Gemini." },
       "chromeTimer": { "label": "Extension Chrome", "desc": "Un minuteur en un clic depuis la barre du navigateur." },
-      "download": { "label": "Application de bureau", "desc": "Une application Windows depuis le Microsoft Store." },
-      "structure": { "label": "Comment tout se relie", "desc": "Une carte animée : d’une commande à une rikma, aux revenus et au partage." },
-      "support": { "label": "Assistance", "desc": "Le bot du site, notre e-mail et de l’aide pour connecter des agents." },
-      "howto": { "label": "Comment faire ?", "desc": "Des réponses courtes aux questions fréquentes, étape par étape." },
-      "login": { "label": "Se connecter", "desc": "Connectez-vous à votre compte, aussi avec Google." }
+      "download": { "desc": "Une application Windows depuis le Microsoft Store." },
+      "structure": { "desc": "Une carte animée : d’une commande à une rikma, aux revenus et au partage." },
+      "support": { "desc": "Le bot du site, notre e-mail et de l’aide pour connecter des agents." },
+      "howto": { "desc": "Des réponses courtes aux questions fréquentes, étape par étape." },
+      "login": { "desc": "Connectez-vous à votre compte, aussi avec Google." }
     }
   },
   "objects": {
@@ -257,7 +229,7 @@
         "code": "Project",
         "what": "Une rikma est un groupe de personnes qui créent quelque chose ensemble et partagent ce qu’elles créent. C’est le contenant de tout : les valeurs, les membres, les missions, les ressources, les produits, les ventes et les partages. Chaque rikma a son propre délai de décision - combien de temps une proposition reste ouverte aux réponses avant d’être acceptée d’elle-même. Une rikma rapide fixe un jour, une rikma prudente deux semaines ; c’est au groupe d’en décider, pas au système.",
         "stages": "Idée → ouvrir une rikma → fixer les valeurs et le délai de décision → ajouter des membres → activité courante → partager ce qui s’est accumulé",
-        "where": "Toutes vos rikmas se trouvent dans le cerveau de la rikma. Le visage public d’une rikma est sa page rikma, et c’est aussi là que l’on demande à la rejoindre.",
+        "where": "Toutes vos rikmas se trouvent sur la page Rikmas. Le visage public d’une rikma est sa page rikma, et c’est aussi là que l’on demande à la rejoindre.",
         "do": "Ouvrir une rikma, modifier son nom, sa description, son image et ses liens externes, fixer le délai de décision, la publier comme ouverte aux associés, et gérer les membres."
       },
       "user": {
@@ -265,7 +237,7 @@
         "code": "User · Offerings",
         "what": "Votre profil n’est pas un CV mais une interface : les compétences, valeurs et rôles que vous choisissez proviennent d’un vocabulaire partagé par tout le site, pour que le système puisse croiser ce que vous savez avec ce que cherchent les rikmas. Votre offre personnelle en est le côté actif : ce que vous êtes prêt à donner - un service, un produit, un savoir, du matériel ou du temps.",
         "stages": "Inscription → accueil → compétences, valeurs et rôles → zone d’activité → offre personnelle → suggestions de correspondances dans Lev",
-        "where": "Dans votre profil, et sur la page mon offre. Les suggestions de correspondances construites à partir d’eux vous parviennent sous forme de cartes dans Lev.",
+        "where": "Dans votre profil, et sur la page Missions. Les suggestions de correspondances construites à partir d’eux vous parviennent sous forme de cartes dans Lev.",
         "do": "Mettre à jour compétences et valeurs, ajouter un nouvel élément au vocabulaire partagé, définir votre zone, et publier une offre personnelle visible sur les pages de découverte."
       },
       "mission": {
@@ -297,7 +269,7 @@
         "code": "Sale",
         "what": "Une vente est l’enregistrement d’un argent entré grâce à la rikma. Son champ essentiel n’est pas le montant mais qui détient réellement l’argent. « L’argent est chez moi » est une auto-déclaration souveraine et elle est définitive immédiatement. Mais déclarer que « l’argent est chez X » est une affirmation sur la situation financière de quelqu’un d’autre, cela s’ouvre donc comme un consentement bilatéral entre le déclarant et la personne censée le détenir. Une vente ne compte dans les soldes et les partages qu’une fois effective - jamais tant que l’affirmation est encore ouverte.",
         "stages": "Déclarer une vente → lier un produit et un client → qui détient l’argent → si quelqu’un d’autre : consentement bilatéral → vente effective → entre dans le partage",
-        "where": "Cerveau → Valeur → Ventes, et le centre de ventes personnel. Toute déclaration de détention qui vous attend apparaît dans Lev sous forme de carte avec approuver, discuter ou contre-proposer.",
+        "where": "Cerveau → Valeur → Ventes, et votre page Ventes. Toute déclaration de détention qui vous attend apparaît dans Lev sous forme de carte avec approuver, discuter ou contre-proposer.",
         "do": "Déclarer une vente, lier produit et client, la définir comme récurrente, approuver ou contre-proposer une déclaration de détention, et enregistrer un paiement viré."
       },
       "split": {
@@ -329,7 +301,7 @@
         "code": "Ratson · Concierge",
         "what": "Un souhait est ce dont vous avez besoin, écrit avec vos propres mots et sans formulaire. La conciergerie le reçoit, le comprend et cherche une réponse : un produit existant, un prestataire, ou un groupe qui cherche déjà la même chose. S’il n’existe pas de réponse, elle publie le souhait à la communauté comme une mission ouverte ou une ressource recherchée, et chacun peut alors se proposer. C’est ainsi qu’un besoin personnel devient un travail partagé.",
         "stages": "Écrire un souhait → compréhension et identification → réponses suggérées → choisir → publier à la communauté si besoin → volontaire ou fournisseur → exécution et suivi",
-        "where": "La conciergerie et la page nouveau souhait. Un souhait publié apparaît aussi sur la carte de la demande et sur les pages des missions et des ressources.",
+        "where": "La page Souhaits et la page nouveau souhait. Un souhait publié apparaît aussi sur la carte de la demande et sur les pages des missions et des ressources.",
         "do": "Écrire un souhait, définir une zone et un budget, l’ouvrir à d’autres, choisir entre les offres, et indiquer qu’une réponse a été reçue."
       },
       "maagad": {
@@ -345,7 +317,7 @@
         "code": "Sheirut · Sheirutpend",
         "what": "Une demande d’achat est le côté entrant du marché : quelqu’un de l’extérieur veut acheter un produit ou recevoir un service de la rikma. La demande arrive comme une proposition, est coordonnée entre le client et la rikma (date, quantité, prix), et une fois que les deux parties sont d’accord, elle devient du travail - et à la fin une vente et un partage. C’est le chemin par lequel l’argent extérieur entre dans le système par consentement plutôt que comme une commande anonyme.",
         "stages": "Demande du client → offre et coordination → les deux parties sont d’accord → exécution → vente → partage",
-        "where": "La page des accords et le centre de ventes. Les demandes qui vous attendent apparaissent dans Lev, et les produits que vous pouvez demander sont sur la page des produits.",
+        "where": "Mes achats et la page Ventes. Les demandes qui vous attendent apparaissent dans Lev, et les produits que vous pouvez demander sont sur la page des produits.",
         "do": "Envoyer une demande d’achat, coordonner date et quantité, approuver ou contre-proposer, marquer comme fait, et la convertir en vente."
       },
       "timer": {
@@ -367,8 +339,8 @@
       "order": { "name": "Commande", "code": "Order", "what": "Une commande est l’achat d’un client dans la boutique de la rikma. Elle arrive avec un paiement et un envoi ou un retrait, et elle se déduit du stock. La personne qui la gère indique quand elle est expédiée, et l’acheteur reçoit le suivi par e-mail.", "stages": "Achat en boutique → paiement → en attente d’envoi ou de retrait → expédiée → livrée", "where": "Dans la gestion des ventes de la rikma, onglet Commandes. Le stock, les envois et l’exécution y sont aussi.", "do": "Voir les commandes, marquer une commande comme expédiée ou livrée, annuler une commande que vous gérez, et suivre le stock." },
       "lead": { "name": "Contact", "code": "Lead", "what": "Un contact est un client qui a écrit et n’a pas encore acheté : une question sur un produit, une demande de devis, une personne inscrite à un événement, ou une entreprise qui s’est montrée intéressée après un message de la rikma. Il est gardé avec la façon dont il veut être contacté, et chaque échange est noté.", "stages": "Demande → réponse → offre → vente, ou clôture sans vente", "where": "Dans la gestion des ventes, onglet En cours. De nouveaux contacts arrivent aussi depuis Nouveaux clients et depuis les événements.", "do": "Enregistrer une demande reçue par téléphone, noter un échange, envoyer une offre et enregistrer une vente directement depuis le contact." },
       "event": { "name": "Événement", "code": "Event", "what": "Un événement est une rencontre de la rikma, sur place ou en ligne : webinaire, atelier, rencontre ou portes ouvertes. Il a une page publique avec inscription, et les inscrits reçoivent des rappels. Quand les places sont prises, une liste d’attente s’ouvre, et chaque inscrit arrive aussi dans les contacts.", "stages": "Brouillon → proposition de publication (si besoin) → publié → inscription et rappels → l’événement → clos", "where": "Cerveau → Personnes → Événements, et la page publique de l’événement de la rikma.", "do": "Créer un événement, partager sa page, voir qui s’est inscrit et gérer la liste d’attente." },
-      "shift": { "name": "Créneau", "code": "Shift", "what": "Un créneau est une plage horaire dans une mission qui demande plusieurs personnes à plusieurs horaires. Chaque membre indique quand il peut, et le planning se fait selon la disponibilité de tous.", "stages": "Définir les créneaux → indiquer sa disponibilité → planning → échange si besoin → le créneau", "where": "Cerveau → Faire → Créneaux, et une liste personnelle dans Mes créneaux.", "do": "Indiquer votre disponibilité, voir le planning et échanger un créneau avec un autre membre." },
-      "opportunity": { "name": "Opportunité", "code": "Opportunity", "what": "Une opportunité est une chose que vous avez repérée et qui vaut peut-être d’être suivie. La boîte est privée : elle contient ce que vous avez collé et ce que votre agent a trouvé sur le web, et rien n’en est envoyé à personne.", "stages": "Nouvelle → gardée → je m’en occupe → devenue du travail, ou mise de côté", "where": "Sur la page Mes opportunités, qui s’ouvre depuis le centre.", "do": "Coller un lien ou un texte, demander à votre agent de chercher, garder, marquer Je m’en occupe, ou mettre de côté." }
+      "shift": { "name": "Créneau", "code": "Shift", "what": "Un créneau est une plage horaire dans une mission qui demande plusieurs personnes à plusieurs horaires. Chaque membre indique quand il peut, et le planning se fait selon la disponibilité de tous.", "stages": "Définir les créneaux → indiquer sa disponibilité → planning → échange si besoin → le créneau", "where": "Cerveau → Faire → Créneaux, et une liste personnelle dans Mon mois.", "do": "Indiquer votre disponibilité, voir le planning et échanger un créneau avec un autre membre." },
+      "opportunity": { "name": "Opportunité", "code": "Opportunity", "what": "Une opportunité est une chose que vous avez repérée et qui vaut peut-être d’être suivie. La boîte est privée : elle contient ce que vous avez collé et ce que votre agent a trouvé sur le web, et rien n’en est envoyé à personne.", "stages": "Nouvelle → gardée → je m’en occupe → devenue du travail, ou mise de côté", "where": "Sur la page Opportunités, sous Activité.", "do": "Coller un lien ou un texte, demander à votre agent de chercher, garder, marquer Je m’en occupe, ou mettre de côté." }
     }
   },
   "flows": {
@@ -414,8 +386,8 @@
       "money": {
         "title": "De la vente au partage",
         "text": "Quand de l’argent entre, vous déclarez une vente, la liez à un produit et à un client, et indiquez qui détient l’argent. S’il est chez quelqu’un d’autre, un consentement bilatéral s’ouvre et la vente ne compte qu’une fois effective. Quand assez s’est accumulé, vous créez un partage : le système calcule la part de chaque membre à partir des heures et ressources approuvées pour lui, chacun approuve ou propose autrement, puis vous marquez les virements effectués.",
-        "where": "Le centre de ventes, et cerveau → Valeur → Ventes et Partage.",
-        "cta": "Aller au centre de ventes"
+        "where": "Mes produits, et cerveau → Valeur → Ventes et Partage.",
+        "cta": "Aller à Mes produits"
       }
     }
   },
@@ -462,6 +434,7 @@
     "title": "Nouveautés sur le site",
     "desc": "Ce qui a été ajouté récemment. Chaque carte mène directement à l’écran.",
     "items": {
+      "menu": { "title": "Un nouveau menu à quatre côtés", "text": "Accueil, Achats, Activité et Moi : touchez un côté pour voir ses pages. Le plus commence quelque chose de nouveau, et Toutes les pages retrouve n’importe quelle page par son nom." },
       "moachDoors": { "title": "De nouvelles portes dans le cerveau de la rikma", "text": "Le menu du cerveau compte maintenant cinq portes et les conversations : Pouls, Accords, Faire, Valeur et Personnes. Chaque porte ouvre ses outils, et tout le reste est dans Tous les outils." },
       "rikmaTools": { "title": "Chaque rikma choisit ses outils", "text": "Vous pouvez masquer les outils dont la rikma n’a pas besoin, les remettre et ajouter le vôtre par son adresse. Le changement part à la rikma comme une seule proposition." },
       "chromeTimer": { "title": "Un minuteur dans le navigateur", "text": "L’extension 1lev1 Timer démarre et arrête votre minuteur d’un clic ou avec Alt+Shift+T, sans ouvrir le site. Elle marche dans Chrome, Edge et Brave." },

@@ -28,6 +28,6 @@
     "customerLabel": "准确的 1lev1 用户名或电子邮箱",
     "customerPh": "用户名或电子邮箱",
     "customerHintRecurring": "长期订单会开启一张月度报告卡；指定的客户也会每月确认自己的转账。",
-    "customerHintPaid": "这笔销售会被记录为已付款 - 这次购买会出现在客户的交易页面上，无需确认。"
+    "customerHintPaid": "这笔销售会被记录为已付款 - 这次购买会出现在客户的“我的购买”中，无需确认。"
   }
 }

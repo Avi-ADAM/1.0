@@ -146,7 +146,7 @@
       );
 
       marker = new maplibregl.Marker({
-        color: '#ff4d9e',
+        color: 'var(--pink-l)',
         draggable: !disabled
       });
 

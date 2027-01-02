@@ -96,6 +96,7 @@
   "proEmpty": "タイマーのあるミッションはまだありません。",
   "proNoMatch": "この絞り込みに合うミッションはありません。",
   "proHours": "{{done}}時間",
+  "month": "今月: {{hours}}時間",
   "proHoursOf": "{{target}}時間中{{done}}時間",
   "proProgressLabel": "割り当てられた時間に対する進み具合",
   "proStart": "開始",

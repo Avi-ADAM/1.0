@@ -109,7 +109,7 @@
 <style>
   .dr-explain { font-size: 12px; color: var(--gold); line-height: 1.5; margin: 0 0 10px; }
   .dr-status { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
-  .dr-status.accepted { color: #4ade80; }
+  .dr-status.accepted { color: var(--success); }
   .dr-status.defects { color: #fbbf24; }
   .dr-deadline { font-size: 12px; color: var(--gold-l); margin: 0 0 10px; }
   .dr-history { list-style: none; margin: 0 0 12px; padding: 0; }
@@ -145,5 +145,6 @@
   }
   .dr-actions .dr-btn { margin-top: 0; }
   .dr-btn.primary { background: var(--gold); color: #111; }
+  :global(html.business) .dr-btn.primary { background: var(--pink); color: #fff; }
   .dr-btn:disabled { opacity: 0.5; cursor: default; }
 </style>

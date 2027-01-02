@@ -16,10 +16,12 @@
     "hideKey": "Ocultar",
     "algo": "Algoritmo",
     "createdAt": "Creado el",
-    "signedEvents": "Tus eventos firmados",
     "retry": "Reintentar",
-    "backToMe": "Volver al perfil",
     "nothing": "- sin datos -"
+  },
+  "security": {
+    "title": "Seguridad y dispositivos",
+    "intro": "Quién puede firmar en tu nombre y desde qué dispositivos. Si pierdes un dispositivo, aquí se resuelve."
   },
   "income": {
     "title": "Cuánto he ganado aquí",
@@ -148,7 +150,8 @@
     "show": {
       "all": "Todo",
       "work": "Trabajo",
-      "resources": "Recursos"
+      "resources": "Recursos",
+      "shifts": "Turnos"
     },
     "whichResource": "Qué recurso mostrar",
     "allResources": "Todos los recursos",
@@ -193,7 +196,8 @@
       "resources": "recursos en rikmas",
       "mine": "mi lista de recursos",
       "received": "dinero recibido",
-      "ledger": "préstamos y fechas bloqueadas"
+      "ledger": "préstamos y fechas bloqueadas",
+      "shifts": "próximos turnos"
     },
     "block": {
       "open": "Bloquear fechas",

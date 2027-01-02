@@ -1,10 +1,13 @@
+import { env } from '$env/dynamic/private';
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { emptyHubSummary, processHubSummary, type HubSummary } from '$lib/digest/hubSummary.js';
+import { emptyHubSummary, processHubSummary, wishesInMotion, type HubSummary, type HubTradeItem } from '$lib/digest/hubSummary.js';
 import type { DigestPayload } from '$lib/digest/compose.js';
 import { composeFromReads, startDigestReads } from '$lib/server/digest/collect.js';
 import { loadWishNotices } from '$lib/server/concierge/notices';
 import { loadDealNotices } from '$lib/server/deal/dealNotices';
 import { EMPTY_PREFS, loadNoticePrefs, type NoticePrefs } from '$lib/server/notices/prefs';
+import { loadMyShifts, type MyShift } from '$lib/server/shifts/mine';
+import { shiftsMode } from '$lib/server/shifts/mode';
 import type { Notice } from '$lib/notices';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes';
@@ -111,6 +114,8 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
         demand,
         brief: Promise.resolve(null as HubBrief | null),
         notices: Promise.resolve(null as HubNotices | null),
+        wishes: Promise.resolve([] as HubTradeItem[]),
+        shift: Promise.resolve(null as MyShift | null),
         deals: Promise.resolve(null as Notice[] | null)
       }
     };
@@ -139,12 +144,25 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
     .then(([wish, p]) => ({ wish, prefs: p ?? EMPTY_PREFS }))
     .catch(() => null);
 
+  // Only the home of the two sides lists them (PLAN_TWO_SIDES, stage 4), each one small read.
+  // One that fails leaves its rows out: the section's link leads to all of them.
+  const sections = env.TWO_SIDES !== 'off';
+  const wishes: Promise<HubTradeItem[]> = hubRaw
+    .catch(() => null)
+    .then(() => (sections ? sendToSer({ idL: uid }, 'myWishesInMotion', 0, 0, false, fetch).then(wishesInMotion) : []))
+    .catch(() => []);
+  const shift: Promise<MyShift | null> = hubRaw
+    .catch(() => null)
+    .then(() => (sections && shiftsMode() === 'on' ? loadMyShifts(String(uid), locals.tok || undefined, fetch) : []))
+    .then((mine) => mine.find((s) => s.rank === 1 && !s.draft) ?? null)
+    .catch(() => null);
+
   // The deals come last and on their own (PLAN_ONE_HOME stage 1): several reads
   // for each deal, the slowest on the page. Together with the wishes they held
   // back a list that was ready long before them.
-  const deals: Promise<Notice[] | null> = Promise.allSettled([hubRaw, demand, brief, notices])
+  const deals: Promise<Notice[] | null> = Promise.allSettled([hubRaw, demand, brief, notices, wishes, shift])
     .then(() => loadDealNotices(uid, fetch, prefs))
     .catch(() => null);
 
-  return { streamed: { summary, demand, brief, notices, deals } };
+  return { streamed: { summary, demand, brief, notices, wishes, shift, deals } };
 };

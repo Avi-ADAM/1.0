@@ -67,6 +67,16 @@ export function levFocusHref(focus: string, projectId?: string | number | null):
   return `/lev?focus=${encodeURIComponent(focus)}${project}`;
 }
 
+/** A mission somebody holds: its own page in the rikma. */
+export function missionHref(projectId: string | number, missionId: string | number): string {
+  return `/moach/${projectId}/progress/${missionId}`;
+}
+
+/** A rikma by its name: its rooms for somebody who is in it, its public page for everybody else. */
+export function rikmaHref(projectId: string | number, member: boolean): string {
+  return member ? `/moach/${projectId}` : `/project/${projectId}`;
+}
+
 /** The rikma's page for one vote. */
 export function voteHref(projectId: string | number, kind: VoteKind, id: string | number): string {
   return `/moach/${projectId}/votes/${kind}/${id}`;

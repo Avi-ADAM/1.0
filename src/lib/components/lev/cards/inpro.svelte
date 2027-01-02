@@ -477,7 +477,7 @@
       {/if}
 
       <!-- Link Button -->
-      {#if link && link != 'undefined'}
+      {#if link && link != 'undefined' && link != 'null'}
         <a
           onmouseenter={() => hover(linkDescription)}
           onmouseleave={() => hover('0')}

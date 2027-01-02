@@ -63,12 +63,12 @@
   <div class="grid min-h-56 place-items-center px-6 text-center">
     <div>
       <div
-        class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full border border-gold/50 bg-gold/10 text-2xl font-black text-gold"
+        class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full border border-gold/50 bg-gold/10 text-2xl font-black text-night-gold"
       >
         1
       </div>
-      <h2 class="text-lg font-bold text-gold">{$t('common.forumInbox.emptyTitle')}</h2>
-      <p class="mt-2 text-sm text-pink-100/70">{$t('common.forumInbox.emptyBody')}</p>
+      <h2 class="text-lg font-bold text-night-gold">{$t('common.forumInbox.emptyTitle')}</h2>
+      <p class="mt-2 text-sm text-pink-100/70 business-day:text-slate-600">{$t('common.forumInbox.emptyBody')}</p>
     </div>
   </div>
 {:else}
@@ -83,11 +83,11 @@
         aria-current={selected ? 'page' : undefined}
         class="group grid grid-cols-[44px_1fr_auto] items-center gap-3 rounded-md border px-3 py-3 transition
           {selected
-          ? 'border-gold/80 bg-gold/15 shadow-lg shadow-fuchsia-500/15'
-          : 'border-white/10 bg-white/[0.045] hover:border-barbi/60 hover:bg-white/[0.075]'}"
+          ? 'border-gold/80 bg-gold/15 shadow-lg shadow-fuchsia-500/15 business-day:border-barbi business-day:bg-blue-50 business-day:shadow-none'
+          : 'border-night-line/10 bg-night-card/[0.045] hover:border-barbi/60 hover:bg-night-card/[0.075]'}"
       >
         <span
-          class="relative h-11 w-11 overflow-hidden rounded-full border border-gold/40 bg-slate-900"
+          class="relative h-11 w-11 overflow-hidden rounded-full border border-gold/40 bg-slate-900 business-day:bg-gold"
         >
           {#if forum.projectPic}
             <img
@@ -107,23 +107,23 @@
 
         <span class="min-w-0">
           <span class="flex min-w-0 items-center gap-2">
-            <span class="truncate text-sm font-bold text-white"
+            <span class="truncate text-sm font-bold text-night-ink"
               >{forum.channel === 'rikma'
                 ? $t('common.forumInbox.rikmaChannelTitle', { name: forum.projectName || forum.title })
                 : forum.title}</span
             >
             <span
-              class="shrink-0 rounded-full border border-barbi/40 bg-barbi/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-normal text-pink-100"
+              class="shrink-0 rounded-full border border-barbi/40 bg-barbi/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-normal text-pink-100 business-day:text-slate-800"
             >
               {$t(`common.forumInbox.${forum.channel === 'rikma' ? 'rikmaChannel' : forum.kind}`) || forum.kind}
             </span>
           </span>
-          <span class="mt-1 block truncate text-xs text-gold/80">
+          <span class="mt-1 block truncate text-xs text-night-gold/80">
             {forum.subtitle || forum.projectName}
           </span>
-          <span class="mt-1 block truncate text-xs text-pink-100/65">
+          <span class="mt-1 block truncate text-xs text-pink-100/65 business-day:text-slate-600">
             {#if forum.lastMessage}
-              <strong class="text-pink-100/90"
+              <strong class="text-pink-100/90 business-day:text-slate-800"
                 >{$nameOf(forum.lastMessage) || $t('common.forumInbox.system')}:</strong
               >
               {messagePreview(forum.lastMessage.message)}
@@ -134,12 +134,12 @@
         </span>
 
         <span class="flex flex-col items-end gap-2">
-          <span class="text-[11px] text-pink-100/55">
+          <span class="text-[11px] text-pink-100/55 business-day:text-slate-600">
             {formatTime(forum.lastMessage?.timestamp)}
           </span>
           {#if forum.unreadCount > 0}
             <span
-              class="grid min-h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[10px] font-black text-slate-950"
+              class="grid min-h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[10px] font-black text-slate-950 business:bg-barbi business:text-gold"
             >
               {forum.unreadCount}
             </span>

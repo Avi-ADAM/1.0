@@ -115,7 +115,7 @@
         },
         background: {
           primary: '#333',
-          highlight: '#FF0092',
+          highlight: 'rgb(var(--hot-rgb))',
           hover: '#222',
         },
         border: '#222',

@@ -2,9 +2,9 @@
   import Money from '$lib/components/money/Money.svelte';
   import { isRtl } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
-  import { goto } from '$app/navigation';
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
+  import { rikmaHref } from '$lib/notices/links';
   import type { Deal } from '$lib/types';
 
   let { deal }: { deal: Deal } = $props();
@@ -19,20 +19,12 @@
   const progressVariant = $derived(
     deal.status === 'done' ? 'green' : deal.status === 'pending' ? 'pink' : ''
   );
-
-  function navigate() {
-    goto(`/deals/${deal.id}`);
-  }
 </script>
 
 <div
   class="card"
   class:faded={deal.status === 'done'}
   dir={$isRtl ? 'rtl' : 'ltr'}
-  role="button"
-  tabindex="0"
-  onclick={navigate}
-  onkeydown={(e) => e.key === 'Enter' && navigate()}
 >
   <!-- Top row: icon + status badge -->
   <div class="toper">
@@ -51,8 +43,10 @@
   </div>
 
   <!-- Names -->
-  <div class="product">{deal.product}</div>
-  <div class="project">{deal.project}</div>
+  <div class="product"><a class="open" href="/deals/{deal.id}">{deal.product}</a></div>
+  <div class="project">
+    {#if deal.projectId}<a class="name-link" href={rikmaHref(deal.projectId, deal.kind === 'sale')}>{deal.project}</a>{:else}{deal.project}{/if}
+  </div>
 
   <!-- Progress -->
   <div class="prog-header">
@@ -118,13 +112,13 @@
     padding: 1px;
   }
   .card:hover,
-  .card:focus-visible {
+  .card:has(.open:focus-visible) {
     transform: translateY(-4px);
     border-color: transparent;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   }
   .card:hover::after,
-  .card:focus-visible::after {
+  .card:has(.open:focus-visible)::after {
     opacity: 1;
   }
   .card.faded {
@@ -156,7 +150,7 @@
   }
   .badge.active {
     background: rgba(74, 222, 128, 0.1);
-    color: #4ade80;
+    color: var(--success);
     border: 1px solid rgba(74, 222, 128, 0.25);
   }
   .badge.pending {
@@ -202,10 +196,25 @@
     color: var(--text);
     margin-bottom: 4px;
   }
+  /* The name opens the deal from anywhere on the card; the rikma's own link stands above it. */
+  .open {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
   .project {
     font-size: 12px;
     color: var(--tm);
     margin-bottom: 16px;
+  }
+  .project a {
+    position: relative;
+    z-index: 1;
   }
 
   .prog-header {

@@ -58,6 +58,15 @@
     --pp-bg2: #2c0b1e;
     --pp-bg3: #120f26;
   }
+  /* Business has no pink: the same night in navy and blue. A rikma's own look is inline, and wins. */
+  :global(html.business) .rikma-skin {
+    --pp-barbi: 59 130 246;
+    --pp-barbi-soft: 147 197 253;
+    --pp-barbi-2: 29 78 216;
+    --pp-bg1: #0b1220;
+    --pp-bg2: #13254a;
+    --pp-bg3: #0f172a;
+  }
 
   /* The pages set `font-sans` on their own root, so the face has to reach it. */
   .pp-font,

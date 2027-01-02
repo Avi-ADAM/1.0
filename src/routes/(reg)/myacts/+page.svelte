@@ -3,7 +3,7 @@
   import { userStore, mtahaStore, myActsStore } from '$lib/stores/levStores';
   import { fetchMyActs } from '$lib/utils/levGraphQLQueries';
   import MyActs from '$lib/components/prPr/tasks/Myacts.svelte';
-  import { lang } from '$lib/stores/lang.js';
+  import { t } from '$lib/translations';
   import { useRealtime } from '$lib/realtime/bus.svelte';
 
   let { data } = $props();
@@ -51,7 +51,7 @@
 </script>
 
 <svelte:head>
-  <title>{$lang === 'he' ? 'הפעולות שלי' : $lang === 'ar' ? 'أعمالي' : 'My Acts'} · 1lev1</title>
+  <title>{$t('nav.room.acts')} · 1lev1</title>
 </svelte:head>
 
 <MyActs mesimot={mesimotToDisplay} />

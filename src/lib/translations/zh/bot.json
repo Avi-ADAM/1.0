@@ -1,6 +1,9 @@
 {
   "title": "机器人",
   "timerTitle": "帮助与操作机器人",
+  "talkWith": "和谁对话？",
+  "withAgent": "和助手",
+  "withPeople": "和人",
   "welcomeTitle": "欢迎来到 1💗1",
   "initialMessage": "关于网站的任何问题都可以问我！我也可以帮您报告错误、建议功能、提交合作咨询，或联系团队。",
   "errorMessage": "抱歉，出了点问题。",

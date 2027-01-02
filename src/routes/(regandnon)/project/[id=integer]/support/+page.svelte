@@ -582,7 +582,7 @@
     </div>
   </div>
 {:else}
-  <div class="support-page h-screen w-screen flex items-center justify-center">
+  <div class="support-page h-screen w-[calc(100vw-var(--nav-w))] flex items-center justify-center">
     <Spinner size="lg" />
   </div>
 {/if}

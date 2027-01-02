@@ -10,6 +10,7 @@ export type BomResourceMode     = 'createNew' | 'consumeExisting' | 'reuseSp';
 export interface Deal {
   currency?: string | null;
   id: string;
+  projectId?: string;
   product: string;
   project: string;
   category: string;
@@ -35,6 +36,8 @@ export interface Deal {
 
 export interface Mission {
   id: string;
+  /** The mission in progress behind it, once somebody does it: it has a page of its own. */
+  missionId?: string;
   name: string;
   status: MissionStatus;
   hours: number;
@@ -73,6 +76,8 @@ export interface Party {
   role: string;
   avatarStyle: string;
   status: 'active' | 'waiting';
+  /** Their own page; a customer who is not on the site has none. */
+  href?: string;
 }
 
 export interface PendingApproval {

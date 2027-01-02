@@ -1,6 +1,9 @@
 {
   "title": "Bot",
   "timerTitle": "Bot d’aide et d’actions",
+  "talkWith": "Avec qui parlez-vous ?",
+  "withAgent": "Avec l’agent",
+  "withPeople": "Avec des gens",
   "welcomeTitle": "Bienvenue sur 1💗1",
   "initialMessage": "Posez-moi n’importe quelle question sur le site ! Je peux aussi vous aider à signaler des bugs, proposer des fonctionnalités, soumettre une demande de partenariat ou contacter l’équipe.",
   "errorMessage": "Désolé, un problème est survenu.",

@@ -46,7 +46,7 @@
   const TRACKS = /** @type {const} */ ([
     { key: 'employee', color: '#64748b', ink: '#475569', fn: employeeAt },
     { key: 'freelancer', color: '#3aa7a0', ink: '#0f766e', fn: freelancerAt },
-    { key: 'partner', color: '#ff0092', ink: '#b80069', fn: partnerAt }
+    { key: 'partner', color: 'rgb(var(--hot-rgb))', ink: 'var(--barbi-pink)', fn: partnerAt }
   ]);
 
   let stopYear = $state(DEFAULT_STOP);

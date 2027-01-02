@@ -1,7 +1,6 @@
 <script>
   import { useFormatMoney } from '$lib/money/context.svelte';
   import '$lib/styles/concierge.css';
-  import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
   import { uPic } from '$lib/stores/uPic.js';
   import { loadMyPic } from '$lib/stores/myPic.js';
@@ -318,24 +317,13 @@
   function statusLabel(s) {
     return STATUS_META[s] ? $t(`concierge.status_short.${s}`) : s;
   }
-
-  function openWish(id) {
-    goto(`/concierge/${id}`);
-  }
-  /** To the composer, or to its plan when people are working on it together. */
-  function openDraft(id) {
-    goto(`/concierge/${id}`);
-  }
-  function newWish() {
-    goto('/concierge/new');
-  }
 </script>
 
 <!-- ===================================================================
      CONCIERGE HUB — wishes home + browse (M2)
      =================================================================== -->
 <svelte:head>
-  <title>{$t('concierge.title')}</title>
+  <title>{$t('nav.room.wishes')} · 1lev1</title>
 </svelte:head>
 
 <!-- ── HEADER ─────────────────────────────────────────────────────── -->
@@ -351,12 +339,12 @@
         >
       </div>
     </div>
-    <nav class="hdr-nav hide-sm">
+    {#if !page.data.twoSides}<nav class="hdr-nav hide-sm">
       <a href="/lev" class="nav-lnk">{$t('concierge.my_overview')}</a>
       <a href="/concierge" class="nav-lnk nav-act">{$t('concierge.wishes')}</a>
       <a href="/deals" class="nav-lnk">{$t('concierge.deals')}</a>
       <a href="/moach" class="nav-lnk">{$t('concierge.moach')}</a>
-    </nav>
+    </nav>{/if}
     <div class="hdr-right">
       {#if helpVideo}
         <button
@@ -368,13 +356,13 @@
         >
       {/if}
       <ConciergeBell items={data?.bell ?? []} notices={data?.notices ?? null} />
-      <button class="av-btn" onclick={() => goto('/me')}>
+      <a href="/me" class="av-btn">
         {#if $uPic}
           <img src={$uPic} alt={$t('concierge.new.profileAlt')} class="av-img" />
         {:else}
           {getUserInitials(data?.un)}
         {/if}
-      </button>
+      </a>
     </div>
   </header>
 
@@ -398,8 +386,8 @@
             </p>
 
             <div class="hero-ctas">
-              <button class="btn-jewel" onclick={newWish}
-                >{$t('concierge.new_wish_btn')}</button
+              <a href="/concierge/new" class="btn-jewel"
+                >{$t('concierge.new_wish_btn')}</a
               >
               <a
                 href="#browse"
@@ -417,10 +405,10 @@
 
             <div class="seed-row">
               {#each SAMPLE_SEEDS as seed (seed.label)}
-                <button class="seed-mini" onclick={newWish}>
+                <a href="/concierge/new" class="seed-mini">
                   <span class="seed-mini-icon">{seed.icon}</span>
                   <span>{seed.label}</span>
-                </button>
+                </a>
               {/each}
             </div>
           </div>
@@ -509,18 +497,16 @@
                       : $t('concierge.try_another_word')}
                   {/if}
                 </div>
-                <button
+                <a href="/concierge/new"
                   class="btn-jewel"
-                  style="margin-top:14px"
-                  onclick={newWish}>{$t('concierge.new_wish_btn')}</button
+                  style="margin-top:14px">{$t('concierge.new_wish_btn')}</a
                 >
               </div>
             {:else}
               <div class="wish-grid">
                 {#each filteredMine as w, i (w.id)}
-                  <button
+                  <a href="/concierge/{w.id}"
                     class="wish-card {w.pinkAccent ? 'wish-card-glow' : ''}"
-                    onclick={() => openWish(w.id)}
                     style="animation-delay:{(i + 3) * 0.06}s"
                   >
                     <div class="wc-top">
@@ -604,17 +590,17 @@
                       </div>
                       <span class="wc-event-time">{w.lastEventTime}</span>
                     </div>
-                  </button>
+                  </a>
                 {/each}
 
                 <!-- "Create new" placeholder card -->
-                <button class="wish-card wish-card-new" onclick={newWish}>
+                <a href="/concierge/new" class="wish-card wish-card-new">
                   <div class="new-icon">✦</div>
                   <div class="new-title">
                     {$t('concierge.new_wish_card_title')}
                   </div>
                   <div class="new-sub">{$t('concierge.new_wish_card_sub')}</div>
-                </button>
+                </a>
               </div>
             {/if}
           {/if}
@@ -647,9 +633,8 @@
             {:else}
               <div class="wish-grid">
                 {#each filteredPublic as w, i (w.id)}
-                  <button
+                  <a href="/wish/{w.id}"
                     class="wish-card wish-card-public"
-                    onclick={() => goto(`/wish/${w.id}`)}
                     style="animation-delay:{(i + 3) * 0.06}s"
                   >
                     <div class="wc-top">
@@ -702,7 +687,7 @@
                         >{$t('concierge.i_can_help')}</span
                       >
                     </div>
-                  </button>
+                  </a>
                 {/each}
               </div>
             {/if}
@@ -719,18 +704,16 @@
                 <div class="empty-icon">✎</div>
                 <div class="empty-title">{$t('concierge.no_drafts_title')}</div>
                 <div class="empty-sub">{$t('concierge.no_drafts_sub')}</div>
-                <button
+                <a href="/concierge/new"
                   class="btn-jewel"
-                  style="margin-top:14px"
-                  onclick={newWish}>{$t('concierge.start_wish_btn')}</button
+                  style="margin-top:14px">{$t('concierge.start_wish_btn')}</a
                 >
               </div>
             {:else}
               <div class="wish-grid">
                 {#each MY_DRAFTS as w, i (w.id)}
-                  <button
+                  <a href="/concierge/{w.id}"
                     class="wish-card"
-                    onclick={() => openDraft(w.id)}
                     style="animation-delay:{(i + 1) * 0.06}s"
                   >
                     <div class="wc-top">
@@ -755,7 +738,7 @@
                         >{$t('concierge.draft_continue')}</span
                       >
                     </div>
-                  </button>
+                  </a>
                 {/each}
               </div>
             {/if}
@@ -1093,6 +1076,7 @@
     background: linear-gradient(135deg, var(--cg-g-s3), var(--cg-g-s4));
   }
   .av-btn {
+    text-decoration: none;
     width: 34px;
     height: 34px;
     border-radius: 50%;
@@ -1118,6 +1102,7 @@
   /* ── Buttons ── */
   .btn-jewel {
     display: inline-flex;
+    text-decoration: none;
     align-items: center;
     gap: 8px;
     padding: 12px 22px;
@@ -1357,6 +1342,7 @@
   }
   .seed-mini {
     display: inline-flex;
+    text-decoration: none;
     align-items: center;
     gap: 7px;
     padding: 6px 12px;
@@ -1581,6 +1567,9 @@
   }
 
   .wish-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
     text-align: start;
     cursor: pointer;
     position: relative;

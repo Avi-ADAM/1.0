@@ -7,7 +7,7 @@
  * yields a running mission, an open one, or a proposal the rikma votes on. The
  * server reports which; this only turns that report into a page. Pure + tested.
  */
-import { cyclesHref, voteHref } from '$lib/notices/links';
+import { cyclesHref, missionHref, voteHref } from '$lib/notices/links';
 
 type Id = string | number;
 
@@ -46,7 +46,7 @@ export function createdMissionHref(projectId: Id, md: CreatedMission | null | un
   if (!id) return null;
   switch (md?.createdEntityType) {
     case 'mesimabetahalich':
-      return `/moach/${projectId}/progress/${id}`;
+      return missionHref(projectId, id);
     case 'pendm':
       return voteHref(projectId, 'pendm', id);
     case 'openMission':

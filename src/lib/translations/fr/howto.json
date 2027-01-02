@@ -65,7 +65,7 @@
     "offerings": {
       "q": "Comment publier ce que je propose ?",
       "a": "Votre offre permet aux rikmas et aux clients de vous trouver.",
-      "s1": "Ouvrez Mon offre.",
+      "s1": "Ouvrez Missions.",
       "s2": "Ajoutez un service, un produit, un savoir, du matériel ou du temps que vous êtes prêt à donner.",
       "s3": "Enregistrez. Votre offre apparaît sur les pages de découverte et dans les correspondances.",
       "go": "Vers mon offre"
@@ -173,7 +173,7 @@
       "a": "Les créneaux conviennent à une mission qui demande plusieurs personnes à plusieurs moments.",
       "s1": "Dans le cerveau de la rikma, ouvrez Créneaux et indiquez vos disponibilités.",
       "s2": "Le planning se construit à partir des disponibilités de chacun. Vous pouvez échanger un créneau avec un autre membre.",
-      "s3": "Tous vos créneaux, de toutes vos rikmas, sont dans une seule liste, Mes créneaux.",
+      "s3": "Tous vos créneaux, de toutes vos rikmas, sont dans une seule liste, dans Mon mois.",
       "go": "Vers mes créneaux"
     },
     "reportSale": {
@@ -277,7 +277,7 @@
     "opportunities": {
       "q": "Comment garder une opportunité que j’ai trouvée ?",
       "a": "Votre boîte à opportunités est privée : ce que vous avez collé et ce que votre agent a trouvé.",
-      "s1": "Ouvrez Mes opportunités.",
+      "s1": "Ouvrez Opportunités.",
       "s2": "Collez un lien ou un texte, ou demandez à votre agent de chercher.",
       "s3": "Gardez ce qui en vaut la peine et touchez Je m’en occupe quand vous commencez. Mettez le reste de côté.",
       "go": "Vers mes opportunités"

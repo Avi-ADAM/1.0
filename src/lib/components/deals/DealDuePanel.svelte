@@ -100,7 +100,7 @@
   .dd-cap { font-size: 11px; color: var(--gold); }
   .dd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--gold); }
   .dd-chip { padding: 1px 8px; border-radius: 99px; font-weight: 700; }
-  .dd-chip.done { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+  .dd-chip.done { background: rgba(74, 222, 128, 0.15); color: var(--success); }
   .dd-chip.open { background: var(--gold-d); color: var(--gold-l); }
   .dd-overrun { margin-top: 4px; font-size: 11px; color: var(--pink-l); }
   .dd-sum { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border-g); }
@@ -108,5 +108,5 @@
   .dd-row.strong { font-size: 14px; font-weight: 800; color: var(--gold-l); }
   .dd-row.warn { color: var(--pink-l); }
   .dd-status { margin: 10px 0 0; font-size: 11px; color: var(--gold); line-height: 1.5; }
-  .dd-status.final { color: #4ade80; }
+  .dd-status.final { color: var(--success); }
 </style>

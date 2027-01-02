@@ -212,7 +212,7 @@
     if (nook > 0) {
       ser.push({
         perc: nook,
-        color: '#80037e'
+        color: 'rgb(var(--no-pink-80037e, 128 3 126))'
       });
     }
     if (nut > 0 && nook > 0) {

@@ -6,6 +6,7 @@
   import { jsonLdBody, breadcrumbs } from '$lib/seo/jsonLd.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { idPr } from '$lib/stores/idPr';
+  import { pageKey, roomKey } from '$lib/nav/siteMap';
   // Reused, not copied: this atom already handles all five locales, writes the
   // `lang` cookie with `path=/` (a cookie written without it would scope to
   // /guid and never apply site-wide); `<html dir/lang>` then follow `locale`
@@ -63,20 +64,22 @@
   );
 
   /**
-   * One registry for every destination the guide points at. Labels and
-   * descriptions come from `guide.map.links.*`, so an entry can be reused in
-   * the site map, inside an object card, and as a flow CTA without duplicating
-   * any text.
+   * One registry for every destination the guide points at. Descriptions come
+   * from `guide.map.links.*`, so an entry can be reused in the site map, inside
+   * an object card, and as a flow CTA without duplicating any text.
+   *
+   * `name` is where its name is: a screen that is in the menu is called here what
+   * the menu calls it. One without it has a label of its own beside its description.
    */
-  /** @type {Record<string, { href: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, external?: boolean }>} */
+  /** @type {Record<string, { href: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, name?: string, external?: boolean }>} */
   let LINKS = $derived({
-    hub: { href: '/hub', icon: 'hub' },
-    lev: { href: '/lev', icon: 'lev' },
-    myacts: { href: '/myacts', icon: 'tasks' },
-    timers: { href: '/timers', icon: 'timer' },
-    calendar: { href: '/me/calendar', icon: 'calendar' },
-    meeting: { href: 'https://meetings.1lev1.com/meeting', icon: 'video' },
-    moach: { href: pid ? `/moach/${pid}/main` : '/moach', icon: 'moach' },
+    hub: { href: '/hub', icon: 'hub', name: roomKey('home') },
+    lev: { href: '/lev', icon: 'lev', name: roomKey('lev') },
+    myacts: { href: '/myacts', icon: 'tasks', name: roomKey('acts') },
+    timers: { href: '/timers', icon: 'timer', name: roomKey('timers') },
+    calendar: { href: '/me/calendar', icon: 'calendar', name: roomKey('month') },
+    meeting: { href: 'https://meetings.1lev1.com/meeting', icon: 'video', name: 'nav.ui.meetings' },
+    moach: { href: pid ? `/moach/${pid}/main` : '/moach', icon: 'moach', name: roomKey('rikmas') },
     moachCreate: { href: moachTab('create'), icon: 'add' },
     moachWork: { href: moachTab('progress'), icon: 'mission' },
     moachFlows: { href: moachTab('processes'), icon: 'link' },
@@ -84,28 +87,28 @@
     moachOpps: { href: moachTab('wishes'), icon: 'opportunity' },
     moachVotes: { href: moachTab('votes'), icon: 'votes' },
     projectPublic: { href: pid ? `/project/${pid}` : '/project', icon: 'rikmaPage' },
-    demand: { href: '/demand', icon: 'map' },
-    projects: { href: '/project', icon: 'rikma' },
+    demand: { href: '/demand', icon: 'map', name: pageKey('demandMap') },
+    projects: { href: '/project', icon: 'rikma', name: pageKey('foundRikmas') },
     products: { href: '/gift', icon: 'product' },
-    missions: { href: '/availableMission', icon: 'mission' },
-    resources: { href: '/availiableResorce', icon: 'resource' },
-    concierge: { href: '/concierge', icon: 'concierge' },
-    newWish: { href: '/wish/new', icon: 'wish' },
-    deals: { href: '/deals', icon: 'deals' },
-    salesCenter: { href: '/deals/sales-center', icon: 'receipt' },
+    missions: { href: '/availableMission', icon: 'mission', name: pageKey('foundMissions') },
+    resources: { href: '/availiableResorce', icon: 'resource', name: pageKey('foundResources') },
+    concierge: { href: '/concierge', icon: 'concierge', name: roomKey('wishes') },
+    newWish: { href: '/wish/new', icon: 'wish', name: pageKey('newWish') },
+    bought: { href: '/deals?view=bought', icon: 'deals', name: roomKey('bought') },
+    sold: { href: '/deals?view=sold', icon: 'money', name: roomKey('sold') },
+    salesCenter: { href: '/deals/sales-center', icon: 'receipt', name: pageKey('myProducts') },
     dealsRequest: { href: '/deals/request', icon: 'mail' },
-    profile: { href: '/me', icon: 'person' },
-    settings: { href: '/me/settings', icon: 'settings' },
-    offerings: { href: '/me/offerings', icon: 'offerings' },
-    identity: { href: '/me/identity', icon: 'identity' },
-    devices: { href: '/me/devices', icon: 'devices' },
+    profile: { href: '/me', icon: 'person', name: roomKey('profile') },
+    settings: { href: '/me/settings', icon: 'settings', name: roomKey('settings') },
+    offerings: { href: '/me/offerings', icon: 'offerings', name: roomKey('missions') },
+    security: { href: '/me/settings/security', icon: 'devices', name: pageKey('security') },
     onboard: { href: '/onboard', icon: 'onboard' },
-    faq: { href: '/faq', icon: 'faq' },
-    consensus: { href: '/consensus', icon: 'maagad' },
+    faq: { href: '/faq', icon: 'faq', name: pageKey('faq') },
+    consensus: { href: '/consensus', icon: 'maagad', name: pageKey('consensus') },
     agreement: { href: 'https://agreement.1lev1.com', icon: 'agreement', external: true },
     love: { href: loveMapUrl($locale), icon: 'world', external: true },
-    opportunities: { href: '/hub/opportunities', icon: 'opportunity' },
-    myShifts: { href: '/me/shifts', icon: 'calendar' },
+    opportunities: { href: '/hub/opportunities', icon: 'opportunity', name: roomKey('chances') },
+    myShifts: { href: '/me/calendar?show=shifts', icon: 'calendar', name: pageKey('shifts') },
     moachShop: { href: moachTab('sales/manage'), icon: 'store' },
     moachLeads: { href: moachTab('sales/manage/pipeline'), icon: 'inbox' },
     moachShifts: { href: moachTab('shifts'), icon: 'calendar' },
@@ -115,15 +118,18 @@
     shop: { href: '/shop', icon: 'store' },
     supplierJoin: { href: '/join/supplier', icon: 'service' },
     mcp: { href: '/mcp', icon: 'ai' },
-    agentSettings: { href: '/me/settings/mcp', icon: 'ai' },
-    aiKey: { href: '/me/settings/ai', icon: 'key' },
+    agentSettings: { href: '/me/settings/mcp', icon: 'ai', name: pageKey('agentKeys') },
+    aiKey: { href: '/me/settings/ai', icon: 'key', name: pageKey('aiKey') },
     chromeTimer: { href: chromeExtensionUrl('guide'), icon: 'timer', external: true },
-    download: { href: '/download', icon: 'devices' },
-    structure: { href: '/structure', icon: 'map' },
-    support: { href: '/support', icon: 'support' },
-    howto: { href: '/guid/how', icon: 'faq' },
-    login: { href: '/login', icon: 'signup' }
+    download: { href: '/download', icon: 'devices', name: pageKey('app') },
+    structure: { href: '/structure', icon: 'map', name: pageKey('structure') },
+    support: { href: '/support', icon: 'support', name: pageKey('support') },
+    howto: { href: '/guid/how', icon: 'faq', name: pageKey('howto') },
+    login: { href: '/login', icon: 'signup', name: roomKey('login') }
   });
+
+  /** What a screen is called, here as in the menu. @param {string} key */
+  const nameOf = (key) => $t(LINKS[key].name ?? `guide.map.links.${key}.label`);
 
   /** @type {{ key: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, href: string }[]} */
   const QUICK_STEPS = [
@@ -164,11 +170,11 @@
       links: ['demand', 'projects', 'products', 'missions', 'resources', 'shop', 'supplierJoin']
     },
     { key: 'wish', links: ['concierge', 'newWish'] },
-    { key: 'money', links: ['deals', 'salesCenter', 'dealsRequest'] },
+    { key: 'money', links: ['bought', 'sold', 'salesCenter', 'dealsRequest'] },
     { key: 'connect', links: ['mcp', 'agentSettings', 'aiKey', 'chromeTimer', 'download'] },
     {
       key: 'me',
-      links: ['profile', 'settings', 'offerings', 'identity', 'devices', 'onboard', 'login']
+      links: ['profile', 'settings', 'offerings', 'security', 'onboard', 'login']
     },
     {
       key: 'learn',
@@ -190,7 +196,7 @@
     { key: 'nego', icon: 'maagad', links: ['lev', 'consensus'] },
     { key: 'wish', icon: 'wish', links: ['newWish', 'concierge', 'demand'] },
     { key: 'maagad', icon: 'maagad', links: ['demand', 'moachOpps'] },
-    { key: 'service', icon: 'service', links: ['deals', 'dealsRequest', 'products'] },
+    { key: 'service', icon: 'service', links: ['bought', 'sold', 'dealsRequest', 'products'] },
     { key: 'timer', icon: 'timer', links: ['timers', 'myacts'] },
     { key: 'process', icon: 'link', links: ['moachFlows', 'moachWork'] },
     { key: 'order', icon: 'cart', links: ['moachShop', 'products'] },
@@ -203,10 +209,11 @@
   /**
    * "What's new": recent features, newest areas first. Each card points at a
    * key in LINKS (its label becomes the button), or at nothing when the
-   * feature lives everywhere (the language switch).
+   * feature lives everywhere (the menu, the language switch).
    */
   /** @type {{ key: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, link?: string }[]} */
   const WHATS_NEW = [
+    { key: 'menu', icon: 'hub' },
     { key: 'moachDoors', icon: 'moach', link: 'moach' },
     { key: 'rikmaTools', icon: 'settings', link: 'moachTools' },
     { key: 'chromeTimer', icon: 'timer', link: 'chromeTimer' },
@@ -410,7 +417,7 @@
                 rel={link.external ? 'noreferrer' : undefined}
                 class="mt-3 inline-flex items-center gap-1 self-start rounded-lg border border-rose-300 px-3 py-1.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white"
               >
-                {$t(`guide.map.links.${item.link}.label`)}
+                {nameOf(item.link)}
                 <span aria-hidden="true">{$isRtl ? '←' : '→'}</span>
               </a>
             {/if}
@@ -452,7 +459,7 @@
                     <EntityIcon kind={link.icon} size={20} />
                     <span class="min-w-0">
                       <span class="block font-semibold text-slate-800">
-                        {$t(`guide.map.links.${key}.label`)}
+                        {nameOf(key)}
                       </span>
                       <span class="block text-sm leading-snug text-slate-500">
                         {$t(`guide.map.links.${key}.desc`)}
@@ -548,7 +555,7 @@
                     class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-sm font-semibold text-rose-800 transition hover:border-rose-400 hover:bg-rose-100"
                   >
                     <EntityIcon kind={link.icon} size={14} />
-                    {$t(`guide.map.links.${key}.label`)}
+                    {nameOf(key)}
                   </a>
                 </li>
               {/each}
@@ -633,7 +640,7 @@
           href="/guid/how"
           class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-rose-400 hover:text-rose-700"
         >
-          {$t('guide.map.links.howto.label')}
+          {nameOf('howto')}
         </a>
         <a
           href="/faq"

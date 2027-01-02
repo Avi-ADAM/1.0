@@ -36,6 +36,32 @@ async function post(path: string, body: unknown): Promise<Response> {
   });
 }
 
+/** A device that can sign as its member, or could once. */
+export interface DeviceRow {
+  devicePubB64: string;
+  algo: string;
+  /** The start of the text its browser sent, as it was when it joined. */
+  label: string;
+  revokedAt: number | null;
+  revokedReason: 'manual' | 'reset' | null;
+  /** Another device of the member signed for it. */
+  certified: boolean;
+  recovered?: boolean;
+  addedAt: number;
+}
+
+/** The member's devices, the newest first. */
+export async function listDevices(userId: string): Promise<PairingResult<{ devices: DeviceRow[] }>> {
+  try {
+    const res = await fetch(`/api/consent/keys/${encodeURIComponent(userId)}`, { credentials: 'include' });
+    if (!res.ok) return { ok: false, reason: `http_${res.status}` };
+    const { keys = [] } = (await res.json()) as { keys?: DeviceRow[] };
+    return { ok: true, devices: keys.sort((a, b) => b.addedAt - a.addedAt) };
+  } catch (e) {
+    return { ok: false, reason: (e as Error).message };
+  }
+}
+
 /** NEW device: open a pairing session, get the code to show the user. */
 export async function openPairingAsNewDevice(): Promise<PairingResult<{ code: string; ttlMs: number }>> {
   const userId = cookieUserId();

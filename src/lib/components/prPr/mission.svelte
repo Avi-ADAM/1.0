@@ -2124,7 +2124,7 @@
   <div
     class="sticky z-10 mt-4 flex items-center gap-3 rounded-2xl border border-[#eee2a6] bg-[#fffdf7] p-3 shadow-[0_-6px_30px_rgba(0,0,0,.18)] lg:hidden {fullscreen
       ? 'bottom-2'
-      : 'bottom-24'}"
+      : 'bottom-[calc(var(--foot-now)+.5rem)] transition-[bottom] duration-300 motion-reduce:transition-none'}"
   >
     <div class="min-w-0 flex-1">
       <strong class="block truncate text-xl font-extrabold text-[#c8155f]" dir="auto">{totalText}</strong>

@@ -482,7 +482,7 @@
   }
   .tray {
     position: sticky;
-    bottom: 5rem;
+    bottom: calc(var(--foot-now) + 1rem);
     display: flex;
     flex-direction: column;
     gap: 0.6rem;

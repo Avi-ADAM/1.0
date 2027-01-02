@@ -64,7 +64,7 @@ export const themeMeta = {
   business: {
     labelKey: 'ui.appearance.themeBusiness',
     descKey: 'ui.appearance.themeBusinessDesc',
-    swatch: ['#f8fafc', '#1d4ed8']
+    swatch: ['#f4f1ea', '#1d4ed8']
   }
 };
 

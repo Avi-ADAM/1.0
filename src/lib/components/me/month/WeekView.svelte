@@ -18,6 +18,7 @@
    * @property {string} day - the day whose week opens first
    * @property {import('$lib/me/activity.js').WorkPiece[]} pieces - the whole of them: a week crosses months
    * @property {import('$lib/resources/bookingView.js').BookingView[]} bookings
+   * @property {{ shift: import('$lib/server/shifts/mine').MyShift, day: string }[]} ahead - shifts not worked yet
    * @property {import('$lib/me/activity.js').Work} work
    * @property {(rikmaId: string) => string} colorOf
    * @property {string} locale
@@ -28,7 +29,7 @@
    */
 
   /** @type {Props} */
-  let { month, day, pieces, bookings, work, colorOf, locale, opensOn, onPick, onMonth, words } = $props();
+  let { month, day, pieces, bookings, ahead, work, colorOf, locale, opensOn, onPick, onMonth, words } = $props();
 
   let date = $state.raw(untrack(() => dayStart(day)));
   /** The month most of the shown week is in. */
@@ -50,6 +51,16 @@
       backgroundColor: colorOf(p.session.rikmaId),
       textColor: '#fff',
       extendedProps: { day: p.day }
+    })),
+    ...ahead.map(({ shift, day: on }) => ({
+      id: `s-${shift.id}`,
+      start: new Date(shift.start),
+      end: new Date(shift.end),
+      title: [shift.projectName, shift.planName].filter(Boolean).join(' · '),
+      backgroundColor: 'transparent',
+      textColor: 'var(--surface-ink)',
+      classNames: ['planned'],
+      extendedProps: { day: on }
     })),
     ...bookings.map((b) => ({
       id: `r-${b.id}`,
@@ -133,6 +144,9 @@
   .week-host :global(.ec-title) {
     font-size: 1rem;
     font-weight: 600;
+  }
+  .week-host :global(.planned) {
+    border: 1.5px dashed var(--surface-muted);
   }
   .week-host :global(.thread-bar) {
     border-radius: 0;

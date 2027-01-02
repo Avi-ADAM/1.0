@@ -96,6 +96,7 @@
   "proEmpty": "لا توجد بعد مهمّة عليها مؤقّت.",
   "proNoMatch": "لا توجد مهمّة تطابق هذه التصفية.",
   "proHours": "{{done}} ساعة",
+  "month": "هذا الشهر: {{hours}} ساعة",
   "proHoursOf": "{{done}} من {{target}} ساعة",
   "proProgressLabel": "التقدّم مقابل الساعات المخصّصة",
   "proStart": "تشغيل",

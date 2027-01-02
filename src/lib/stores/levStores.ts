@@ -264,6 +264,7 @@ export interface SaleData {
   customerSrc?: string;
 
   // Product details
+  productId?: string | null;
   name: string;
   descrip?: string;
   price: number;

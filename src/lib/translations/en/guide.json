@@ -50,9 +50,9 @@
         "cta": "Go to Lev"
       },
       "hub": {
-        "title": "Hub - the overview",
-        "text": "The hub shows the big numbers: how many votes are open, what is urgent, what has sold, and what is happening on the demand map. From there you jump straight to the relevant item in Lev.",
-        "cta": "Go to Hub"
+        "title": "Home - your day at a glance",
+        "text": "Home gathers your day in sections: what is waiting for you, what you are doing, what you buy and sell, your rikmas, and what was found for you. Each section leads to its full page.",
+        "cta": "Go to Home"
       }
     }
   },
@@ -73,11 +73,11 @@
         "desc": "The public window: what the community is looking for and what it offers. Open to visitors too."
       },
       "wish": {
-        "title": "Wishes and concierge",
+        "title": "Wishes",
         "desc": "The consumer side - say what you need and get an answer."
       },
       "money": {
-        "title": "Money and deals",
+        "title": "Buying and selling",
         "desc": "Sales, purchase requests, and keeping track of them."
       },
       "me": {
@@ -91,13 +91,13 @@
       "connect": { "title": "Connections and AI", "desc": "AI agents, your own AI key, the browser extension and the desktop app." }
     },
     "links": {
-      "hub": { "label": "Hub", "desc": "Daily overview: urgent votes, sales, demand and what is new." },
-      "lev": { "label": "Lev", "desc": "Everything waiting for you personally, as cards you can decide on." },
-      "myacts": { "label": "My tasks", "desc": "The small action items you took on, across all your rikmas." },
-      "timers": { "label": "Timers", "desc": "Start and stop time tracking, and your hours history." },
-      "calendar": { "label": "Calendar", "desc": "Shifts, dates and deadlines that involve you." },
-      "meeting": { "label": "Meetings", "desc": "Video meetings and scheduling between rikma members." },
-      "moach": { "label": "Rikma brain", "desc": "Pick a rikma - and from there everything happening inside it." },
+      "hub": { "desc": "Your day in sections: what is waiting, what you are doing, buying and selling, your rikmas." },
+      "lev": { "desc": "Everything waiting for you personally, as cards you can decide on." },
+      "myacts": { "desc": "The small action items you took on, across all your rikmas." },
+      "timers": { "desc": "Start and stop time tracking, and your hours history." },
+      "calendar": { "desc": "Your hours, shifts and resources by day, and what this month adds up to." },
+      "meeting": { "desc": "Video meetings and scheduling between rikma members." },
+      "moach": { "desc": "Pick a rikma - and from there everything happening inside it." },
       "moachCreate": { "label": "Create", "desc": "Create a mission, request a resource, or build a process - with AI help too." },
       "moachWork": { "label": "Doing", "desc": "In progress, acts, kanban, gantt, timers and shifts." },
       "moachFlows": { "label": "Processes", "desc": "Processes and chains - the order in which things happen." },
@@ -105,28 +105,28 @@
       "moachOpps": { "label": "Incoming wishes", "desc": "Incoming wishes: customers asking the rikma for something." },
       "moachVotes": { "label": "Votes", "desc": "Every open proposal in the rikma, each with its own clock." },
       "projectPublic": { "label": "Rikma public profile", "desc": "The face a rikma shows outward - and where you ask to join." },
-      "demand": { "label": "Demand map", "desc": "One map, two sides: what is wanted nearby and who can supply it." },
-      "projects": { "label": "Rikmas", "desc": "All open rikmas - look for partnership and join." },
+      "demand": { "desc": "One map, two sides: what is wanted nearby and who can supply it." },
+      "projects": { "desc": "All open rikmas - look for partnership and join." },
       "products": { "label": "Products", "desc": "What rikmas sell, with price and availability." },
-      "missions": { "label": "Open missions", "desc": "Work looking for hands - you can ask to take it on." },
-      "resources": { "label": "Wanted resources", "desc": "Money, equipment, space or information that rikmas are looking for." },
-      "concierge": { "label": "Concierge", "desc": "Takes your wish, understands it, and looks for an answer." },
-      "newWish": { "label": "New wish", "desc": "Write what you need in your own words - no forms." },
-      "deals": { "label": "Deals", "desc": "What you bought, what you sell, and what awaits coordination." },
-      "salesCenter": { "label": "Sales center", "desc": "Reporting sales, customers and recurring sales." },
+      "missions": { "desc": "Work looking for hands - you can ask to take it on." },
+      "resources": { "desc": "Money, equipment, space or information that rikmas are looking for." },
+      "concierge": { "desc": "Takes your wish, understands it, and looks for an answer." },
+      "newWish": { "desc": "Write what you need in your own words - no forms." },
+      "bought": { "desc": "What you bought, and what still awaits coordination." },
+      "sold": { "desc": "What your rikmas sell, and requests waiting for an answer." },
+      "salesCenter": { "desc": "Reporting sales, customers and recurring sales." },
       "dealsRequest": { "label": "Purchase request", "desc": "Request a product or service from an existing rikma." },
-      "profile": { "label": "Profile", "desc": "Skills, values, roles and the area you work in." },
-      "settings": { "label": "Settings", "desc": "Language, notifications and display preferences." },
-      "offerings": { "label": "My offering", "desc": "What you offer the world - the basis for matches." },
-      "identity": { "label": "Identity", "desc": "Verification and identity details, used in deals." },
-      "devices": { "label": "Devices", "desc": "Connected devices and access permissions." },
+      "profile": { "desc": "Skills, values, roles and the area you work in." },
+      "settings": { "desc": "Language, notifications and display preferences." },
+      "offerings": { "desc": "What you offer, missions in progress and missions completed." },
+      "security": { "desc": "Your key, your devices and sign-ins, and recovery if something is lost." },
       "onboard": { "label": "Onboarding", "desc": "The short tour that reintroduces the system." },
-      "faq": { "label": "FAQ", "desc": "Short answers to what gets asked most." },
-      "consensus": { "label": "Consent engine", "desc": "The separate site for deep discussion and precise framing of a disagreement." },
+      "faq": { "desc": "Short answers to what gets asked most." },
+      "consensus": { "desc": "The separate site for deep discussion and precise framing of a disagreement." },
       "agreement": { "label": "The agreement", "desc": "The agreement the system rests on - and the people who signed it." },
       "love": { "label": "Agreement map", "desc": "Who agreed, from where in the world, and how many." },
-      "opportunities": { "label": "My opportunities", "desc": "A private box for opportunities you pasted or your agent found." },
-      "myShifts": { "label": "My shifts", "desc": "All your shifts from every rikma, in one list." },
+      "opportunities": { "desc": "A private box for opportunities you pasted or your agent found." },
+      "myShifts": { "desc": "All your shifts from every rikma, in one list." },
       "moachShop": { "label": "Sales management", "desc": "Orders, products, stock, shipping, promotions and connections." },
       "moachLeads": { "label": "Leads", "desc": "Customer enquiries waiting for an answer, in the In progress tab." },
       "moachShifts": { "label": "Shifts", "desc": "The rikma's shift roster, built from everyone's availability." },
@@ -136,14 +136,14 @@
       "shop": { "label": "A shop for the rikma", "desc": "How to set up an online shop from a ready-made template, or connect an existing site." },
       "supplierJoin": { "label": "Join as a supplier", "desc": "A supplier card ready in a minute, published only with your approval." },
       "mcp": { "label": "Connect an AI agent", "desc": "Connect Claude, ChatGPT or a code editor to your account." },
-      "agentSettings": { "label": "Agent settings", "desc": "A key for your agent, and whether other people's agents may see your name." },
-      "aiKey": { "label": "Your own AI key", "desc": "Chats with the assistant on your own OpenAI, Anthropic or Gemini account." },
+      "agentSettings": { "desc": "A key for your agent, and whether other people's agents may see your name." },
+      "aiKey": { "desc": "Chats with the assistant on your own OpenAI, Anthropic or Gemini account." },
       "chromeTimer": { "label": "Chrome extension", "desc": "A one-click timer from the browser toolbar." },
-      "download": { "label": "Desktop app", "desc": "A Windows app from the Microsoft Store." },
-      "structure": { "label": "How it all connects", "desc": "An animated map: from a request to a rikma, to income and the split." },
-      "support": { "label": "Support", "desc": "The site's bot, our email, and help connecting agents." },
-      "howto": { "label": "How do I?", "desc": "Short answers to common questions, step by step." },
-      "login": { "label": "Sign in", "desc": "Sign in to your account, also with Google." }
+      "download": { "desc": "A Windows app from the Microsoft Store." },
+      "structure": { "desc": "An animated map: from a request to a rikma, to income and the split." },
+      "support": { "desc": "The site's bot, our email, and help connecting agents." },
+      "howto": { "desc": "Short answers to common questions, step by step." },
+      "login": { "desc": "Sign in to your account, also with Google." }
     }
   },
   "objects": {
@@ -155,7 +155,7 @@
         "code": "Project",
         "what": "A rikma is a group of people creating something together and sharing what they create. It is the container for everything: the values, the members, the missions, the resources, the products, the sales and the splits. Every rikma has its own decision time - how long a proposal stays open for a response before it is accepted on its own. A fast rikma sets a day, a careful one sets two weeks; that is the group's call, not the system's.",
         "stages": "Idea → open a rikma → set values and decision time → add members → ongoing activity → split what accrued",
-        "where": "All your rikmas live in the rikma brain. A rikma's public face is its rikma page, and that is also where people ask to join.",
+        "where": "All your rikmas are on the Rikmas page. A rikma's public face is its rikma page, and that is also where people ask to join.",
         "do": "Open a rikma, edit its name, description, image and external links, set the decision time, publish it as open to partners, and manage members."
       },
       "user": {
@@ -163,7 +163,7 @@
         "code": "User · Offerings",
         "what": "Your profile is not a CV but an interface: the skills, values and roles you pick come from one vocabulary shared across the whole site, so the system can cross what you know with what rikmas are looking for. Your personal offering is the active side: what you are willing to give - a service, a product, knowledge, equipment or time.",
         "stages": "Sign up → onboarding → skills, values and roles → area of activity → personal offering → match suggestions in Lev",
-        "where": "In your profile, and on the my-offering page. The match suggestions built from them reach you as cards in Lev.",
+        "where": "In your profile, and on the Missions page. The match suggestions built from them reach you as cards in Lev.",
         "do": "Update skills and values, add a new item to the shared vocabulary, set your area, and publish a personal offering that is visible on the discovery pages."
       },
       "mission": {
@@ -195,7 +195,7 @@
         "code": "Sale",
         "what": "A sale is a record of money that came in thanks to the rikma. Its critical field is not the amount but who actually holds the money. 'The money is with me' is a sovereign self-report and is final immediately. But reporting that 'the money is with X' is a claim about someone else's financial state, so it opens as a bilateral consent between the reporter and the person said to hold it. A sale counts in balances and splits only once it is effective - never while the claim is still open.",
         "stages": "Report a sale → link a product and a customer → who holds the money → if someone else: bilateral consent → sale effective → enters the split",
-        "where": "Brain → Value → Sales, and the personal sales center. Any holding claim waiting for you appears in Lev as a card with approve, chat or counter-proposal.",
+        "where": "Brain → Value → Sales, and your Sales page. Any holding claim waiting for you appears in Lev as a card with approve, chat or counter-proposal.",
         "do": "Report a sale, link product and customer, define it as recurring, approve or counter a holding claim, and record a payment that was transferred."
       },
       "split": {
@@ -227,7 +227,7 @@
         "code": "Ratson · Concierge",
         "what": "A wish is what you need, written in your own words with no form. The concierge receives it, understands it, and looks for an answer: an existing product, a service provider, or a group already looking for the same thing. If no answer exists, it publishes the wish to the community as an open mission or a wanted resource, and then anyone can volunteer for it. That is how a personal need becomes shared work.",
         "stages": "Write a wish → understanding and identification → suggested answers → choose → publish to the community if needed → volunteer or supplier → execution and follow-up",
-        "where": "The concierge and the new-wish page. A published wish also appears on the demand map and on the missions and resources pages.",
+        "where": "The Wishes page and the New wish page. A published wish also appears on the demand map and on the missions and resources pages.",
         "do": "Write a wish, set an area and a budget, open it for others to join, choose between offers, and mark that an answer was received."
       },
       "maagad": {
@@ -243,7 +243,7 @@
         "code": "Sheirut · Sheirutpend",
         "what": "A purchase request is the market's incoming side: someone outside wants to buy a product or receive a service from the rikma. The request arrives as a proposal, gets coordinated between the customer and the rikma (date, quantity, price), and once both sides agree it becomes work - and at the end a sale and a split. This is the path by which outside money enters the system by consent rather than as an anonymous order.",
         "stages": "Customer request → offer and coordination → both sides agree → execution → sale → split",
-        "where": "The deals page and the sales center. Requests waiting for you appear in Lev, and the products you can request are on the products page.",
+        "where": "My purchases and the Sales page. Requests waiting for you appear in Lev, and the products you can request are on the products page.",
         "do": "Send a purchase request, coordinate date and quantity, approve or counter, mark it as done, and convert it into a sale."
       },
       "timer": {
@@ -265,8 +265,8 @@
       "order": { "name": "Order", "code": "Order", "what": "An order is a customer's purchase from the rikma's shop. It comes with a payment and with shipping or pickup, and it takes items out of stock. Whoever handles it marks when it was shipped, and the buyer gets the tracking details by email.", "stages": "Purchase in the shop → payment → waiting for shipping or pickup → shipped → delivered", "where": "In the rikma's sales management, on the Orders tab. Stock, shipping and fulfilment are there too.", "do": "See orders, mark an order shipped or delivered, cancel an order you hold, and keep track of stock." },
       "lead": { "name": "Lead", "code": "Lead", "what": "A lead is a customer who got in touch and hasn't bought yet: a question about a product, a request for an offer, someone who registered for an event, or a business that showed interest after the rikma wrote to it. It is kept with the way the customer asked to be contacted, and every conversation with them is logged.", "stages": "Enquiry → answer → offer → sale, or closed without a sale", "where": "In sales management, on the In progress tab. New leads also come from New customers and from events.", "do": "Log an enquiry that came by phone, record a conversation, send an offer, and report a sale straight from the lead." },
       "event": { "name": "Event", "code": "Event", "what": "An event is a gathering of the rikma, in person or online: a webinar, workshop, meetup or open house. It has a public page with registration, and the people who register get reminders. When the seats run out a waiting list opens, and everyone who registers also lands in the leads.", "stages": "Draft → proposal to publish (if needed) → published → registration and reminders → the event → closed", "where": "Brain → People → Events, and the rikma's public event page.", "do": "Create an event, share its page, see who registered, and manage the waiting list." },
-      "shift": { "name": "Shift", "code": "Shift", "what": "A shift is a time slot in a mission that needs several people at several times. Each member marks when they can, and the roster is built from everyone's availability.", "stages": "Define shifts → mark availability → roster → swap if needed → the shift", "where": "Brain → Doing → Shifts, and a personal list on My shifts.", "do": "Mark your availability, see the roster, and swap a shift with another member." },
-      "opportunity": { "name": "Opportunity", "code": "Opportunity", "what": "An opportunity is something you saw that may be worth pursuing. The box is private to you: it holds what you pasted and what your agent found on the web, and nothing in it is sent to anyone.", "stages": "New → saved → on it → turned into work, or put aside", "where": "On the My opportunities page, which opens from the hub.", "do": "Paste a link or text, ask your agent to search, save, mark I'm on it, or put aside." }
+      "shift": { "name": "Shift", "code": "Shift", "what": "A shift is a time slot in a mission that needs several people at several times. Each member marks when they can, and the roster is built from everyone's availability.", "stages": "Define shifts → mark availability → roster → swap if needed → the shift", "where": "Brain → Doing → Shifts, and a personal list in My month.", "do": "Mark your availability, see the roster, and swap a shift with another member." },
+      "opportunity": { "name": "Opportunity", "code": "Opportunity", "what": "An opportunity is something you saw that may be worth pursuing. The box is private to you: it holds what you pasted and what your agent found on the web, and nothing in it is sent to anyone.", "stages": "New → saved → on it → turned into work, or put aside", "where": "On the Opportunities page, under Doing.", "do": "Paste a link or text, ask your agent to search, save, mark I'm on it, or put aside." }
     }
   },
   "flows": {
@@ -312,8 +312,8 @@
       "money": {
         "title": "From sale to split",
         "text": "When money comes in you report a sale, link it to a product and a customer, and state who holds the money. If it is with someone else, a bilateral consent opens and the sale only counts once it is effective. When enough has accumulated you create a split: the system computes each member's share from the hours and resources approved for them, everyone approves or proposes otherwise, and then you mark the transfers that were made.",
-        "where": "The sales center, and brain → Value → Sales and Split.",
-        "cta": "Go to sales center"
+        "where": "My products, and brain → Value → Sales and Split.",
+        "cta": "Go to My products"
       }
     }
   },
@@ -360,6 +360,7 @@
     "title": "What's new on the site",
     "desc": "What was added recently. Each card leads straight to the screen.",
     "items": {
+      "menu": { "title": "A new menu with four sides", "text": "Home, Buying, Doing and Me: tap a side to see its pages. The plus starts something new, and All pages finds any page by name." },
       "moachDoors": { "title": "New doors in the rikma brain", "text": "The brain's menu is now five doors plus conversations: Pulse, Agreements, Doing, Value and People. Each door opens its own tools, and everything else is under All tools." },
       "rikmaTools": { "title": "Each rikma picks its tools", "text": "You can hide tools the rikma doesn't need, bring them back, and add a tool of your own by its address. The change goes to the rikma as one proposal." },
       "chromeTimer": { "title": "A timer in your browser", "text": "The 1lev1 Timer extension starts and stops your timer in one click or with Alt+Shift+T, without opening the site. It works in Chrome, Edge and Brave." },

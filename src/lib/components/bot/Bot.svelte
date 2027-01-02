@@ -8,6 +8,7 @@
   import { browser, dev } from '$app/env';
   import { page } from '$app/state';
   import { chatMessages, lastKnownOwn, loadChatAi, noteChatAi } from '$lib/stores/chatStore';
+  import { isChatOpen } from '$lib/stores/pendMisMes.js';
   import DemoRequest from '$lib/components/main/DemoRequest.svelte';
   import ChatComponents from '$lib/chat/ChatComponents.svelte';
   import ChatAiLine from '$lib/chat/ChatAiLine.svelte';
@@ -26,6 +27,17 @@
     visible = !visible;
     if (visible) troubleSeen();
     if (visible && user) loadChatAi();
+  }
+
+  /**
+   * The other kind of talk: the conversations with people. They open in the floating panel
+   * where the page has one (footer/foot.svelte), and on their own page everywhere else.
+   */
+  function withPeople() {
+    visible = false;
+    if (page.url.pathname.startsWith('/forum')) return;
+    if (/^\/\((reg|regandnon)\)/.test(page.route.id ?? '')) isChatOpen.set(true);
+    else goto('/forum');
   }
 
   /** @param {'bug' | 'idea' | 'content'} kind */
@@ -185,7 +197,7 @@
 {#if !isOnChatPage}
   <div
     dir={$isRtl ? 'rtl' : 'ltr'}
-    class="fixed bottom-[var(--rail-bottom,5rem)] sm:bottom-12 end-4 z-50"
+    class="fixed bottom-[var(--rail-bottom,5rem)] sm:bottom-12 end-4 z-50 transition-[bottom] duration-300 motion-reduce:transition-none"
   >
     <!-- The float loop runs forever, so it answers to the same motion setting
          the 3D scene does: a visitor who paused motion, or asked the OS for
@@ -267,6 +279,12 @@
             </button>
           </div>
         </div>
+        {#if user && page.data.twoSides}
+          <div class="talk-with" role="group" aria-label={$t('bot.talkWith')}>
+            <span aria-current="true">{$t('bot.withAgent')}</span>
+            <button type="button" onclick={withPeople}>{$t('bot.withPeople')}</button>
+          </div>
+        {/if}
         <div class="flex flex-wrap gap-2 px-3 py-2 bg-white border-b border-gray-200">
           <button
             type="button"
@@ -459,6 +477,31 @@
       max-height: calc(100vh - 8rem - var(--bot-top-clear));
       max-height: calc(100dvh - 8rem - var(--bot-top-clear));
     }
+  }
+  .talk-with {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0.5rem 0.75rem 0;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: #ffffff;
+  }
+  .talk-with > * {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    border-radius: 999px;
+    color: #1b2340;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .talk-with > button:hover {
+    background: #eef0f6;
+  }
+  .talk-with > [aria-current] {
+    background: #1b2340;
+    color: #ffffff;
   }
   .chat {
     display: flex;

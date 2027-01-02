@@ -8,6 +8,8 @@ import {
   needsOrderedVote,
   needsSimpleVote,
   processHubSummary,
+  wishesInMotion,
+  pickTrade,
   type HubFeedItem
 } from './hubSummary';
 
@@ -121,6 +123,75 @@ describe('processHubSummary', () => {
     );
     expect(s.kpi).toMatchObject({ activePurchases: 0, activeSales: 1, suggestions: 2 });
     expect(s.username).toBe('dana');
+  });
+});
+
+// The home's sections (docs/inprogress/PLAN_ONE_HOME.md §3.2).
+describe('what the home lists', () => {
+  const deal = (id: string, attrs: Record<string, unknown> = {}) => ({
+    id,
+    attributes: { name: `D${id}`, createdAt: at(NOW - Number(id) * HOUR), moneyTransfered: false, productExepted: false, ...attrs }
+  });
+  const delivered = (uid: string) => ({
+    data: [{ attributes: { users_permissions_user: { data: { id: uid } } } }]
+  });
+  const from = (name: string) => ({ data: { attributes: { projectName: name } } });
+
+  it('running deals of both sides: her move first, then the newest, each deal once', () => {
+    const s = processHubSummary(
+      raw(
+        { sheiruts: { data: [deal('4'), deal('2', { iGotIt: true, weFinnish: delivered('7') }), deal('1')] } },
+        { sheiruts: { data: [deal('1', { project: from('Bakery') }), deal('3', { project: from('Bakery'), iTransferMoney: true, moneyTransfered: true })] } }
+      ),
+      '7',
+      NOW
+    );
+    // 4: a sale she has not said was delivered. 1 is bought from her own rikma: a purchase, once.
+    expect(s.trade.map((d) => `${d.kind} ${d.id} ${d.stage} ${d.rikma}`)).toEqual([
+      'sale 4 approval Garden',
+      'buy 1 pending Bakery',
+      'sale 2 active Garden'
+    ]);
+  });
+
+  it('with several customers, another one\'s transfer does not move hers', () => {
+    const shared = (usersend: string) =>
+      deal('1', {
+        users_permissions_users: { data: [{ id: '7' }, { id: '8' }] },
+        halukas: { data: [{ attributes: { usersend: { data: { id: usersend } } } }] },
+        moneyTransfered: false,
+        iGotIt: true
+      });
+    const stageOf = (usersend: string) =>
+      processHubSummary(raw({}, { sheiruts: { data: [shared(usersend)] } }), '7', NOW).trade[0].stage;
+    expect(stageOf('7')).toBe('pending'); // hers left and has not been received yet
+    expect(stageOf('8')).toBe('active');
+  });
+
+  it('wishes on their way join the deals by the same order', () => {
+    const { trade } = processHubSummary(raw({}, { sheiruts: { data: [deal('2', { weFinnish: delivered('5') }), deal('5')] } }), '7', NOW);
+    const wishes = wishesInMotion({
+      data: { ratsons: { data: [{ id: '9', attributes: { name: 'Kitchen', status_ratson: 'matching', createdAt: at(NOW - HOUR) } }] } }
+    });
+    expect(pickTrade([...trade, ...wishes], 3).map((d) => `${d.kind} ${d.id}`)).toEqual(['buy 2', 'wish 9', 'buy 5']);
+    expect(wishesInMotion(null)).toEqual([]);
+  });
+
+  it('who buys and sells sees one of each, however many wait on one side', () => {
+    const row = (kind: 'buy' | 'sale', id: string, stage: 'approval' | 'active') => ({ id, kind, name: '', rikma: '', stage, createdAt: at(NOW) });
+    const rows = [row('sale', '1', 'approval'), row('sale', '2', 'approval'), row('sale', '3', 'approval'), row('buy', '4', 'active')];
+    expect(pickTrade(rows, 2).map((d) => d.id)).toEqual(['1', '4']);
+    expect(pickTrade(rows, 3).map((d) => d.id)).toEqual(['1', '2', '4']);
+    expect(pickTrade(rows.slice(0, 3), 2).map((d) => d.id)).toEqual(['1', '2']);
+  });
+
+  it('a few rikmas: where something waits for her, then the newest', () => {
+    const r = raw({});
+    r.data.usersPermissionsUser.data.attributes.projects_1s.data = ['3', '12', '8', '5'].map((id) => ({
+      id,
+      attributes: { projectName: `R${id}`, ...(id === '3' ? { decisions: { data: [{ id: '1', attributes: { vots: [] } }] } } : {}) }
+    })) as any;
+    expect(processHubSummary(r, '7', NOW).rikmas.map((p) => p.id)).toEqual(['3', '12', '8']);
   });
 });
 

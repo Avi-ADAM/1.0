@@ -240,20 +240,20 @@
   {/if}
 {/snippet}
 
-<div class="flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-gray-900/70">
+<div class="flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-gray-900/70 business-day:bg-white">
   {#if pinned.length}
-    <section aria-label={$t('timeline.waiting')} class="border-b border-gold/30 bg-gold/10 px-3 py-2 text-sm">
+    <section aria-label={$t('timeline.waiting')} class="border-b border-gold/30 bg-gold/10 business-day:border-amber-300 business-day:bg-amber-50 px-3 py-2 text-sm">
       <ul class="max-h-40 space-y-1 overflow-y-auto">
         {#each allPinned ? pinned : pinned.slice(0, 1) as item (item.key)}
           <li>
             <a
               href={voteHref(projectId, item.open!.voteKind, item.subject.id)}
-              class="flex flex-wrap items-baseline gap-x-2 rounded text-pink-50 hover:text-gold"
+              class="flex flex-wrap items-baseline gap-x-2 rounded text-pink-50 business-day:text-slate-800 hover:text-night-gold"
             >
-              <strong class="text-gold">{$t('timeline.waiting')}</strong>
+              <strong class="text-night-gold">{$t('timeline.waiting')}</strong>
               <span>{cardTitle(item)}</span>
               {#if item.open?.deadline}
-                <span class="text-xs text-pink-100/70">{$t('timeline.clock', { date: view.date(item.open.deadline) })}</span>
+                <span class="text-xs text-pink-100/70 business-day:text-slate-600">{$t('timeline.clock', { date: view.date(item.open.deadline) })}</span>
               {/if}
             </a>
           </li>
@@ -264,7 +264,7 @@
           type="button"
           aria-expanded={allPinned}
           onclick={() => (allPinned = !allPinned)}
-          class="mt-1 text-xs font-bold text-gold underline"
+          class="mt-1 text-xs font-bold text-night-gold underline"
         >
           {allPinned ? $t('timeline.less') : $t('timeline.more', { count: pinned.length - 1 })}
         </button>
@@ -272,8 +272,8 @@
     </section>
   {/if}
 
-  <div class="flex justify-end border-b border-white/10 px-3 py-1.5">
-    <label class="flex cursor-pointer items-center gap-2 text-xs text-pink-100/80">
+  <div class="flex justify-end border-b border-night-line/10 px-3 py-1.5">
+    <label class="flex cursor-pointer items-center gap-2 text-xs text-pink-100/80 business-day:text-slate-600">
       <input type="checkbox" bind:checked={onlyMessages} class="accent-pink-500" />
       {$t('timeline.onlyMessages')}
     </label>
@@ -286,23 +286,23 @@
           type="button"
           disabled={loadingEarlier}
           onclick={() => showEarlier(true)}
-          class="rounded-full border border-white/15 px-4 py-1.5 text-xs text-pink-100/80 hover:border-gold hover:text-gold disabled:opacity-60"
+          class="rounded-full border border-night-line/15 px-4 py-1.5 text-xs text-pink-100/80 business-day:text-slate-600 hover:border-gold hover:text-night-gold disabled:opacity-60"
         >
           {loadingEarlier ? $t('common.chat.loading') : $t('timeline.earlier')}
         </button>
-        {#if failed}<p role="alert" class="mt-1 text-xs text-gold">{$t('timeline.earlierError')}</p>{/if}
+        {#if failed}<p role="alert" class="mt-1 text-xs text-night-gold">{$t('timeline.earlierError')}</p>{/if}
       </div>
     {/if}
 
     {#if !entries.length}
-      <p class="py-8 text-center text-sm text-pink-100/60">{$t('common.chat.noMessages')}</p>
+      <p class="py-8 text-center text-sm text-pink-100/60 business-day:text-slate-600">{$t('common.chat.noMessages')}</p>
     {/if}
 
     <ol class="space-y-3">
       {#each entries as entry, i (entry.key)}
         {#if startsDay(i)}
-          <li class="flex items-center gap-3 pt-1 text-xs text-pink-100/60">
-            <span class="h-px flex-1 bg-white/10"></span>{view.date(entry.at)}<span class="h-px flex-1 bg-white/10"></span>
+          <li class="flex items-center gap-3 pt-1 text-xs text-pink-100/60 business-day:text-slate-600">
+            <span class="h-px flex-1 bg-night-line/10"></span>{view.date(entry.at)}<span class="h-px flex-1 bg-night-line/10"></span>
           </li>
         {/if}
         <li>
@@ -311,7 +311,7 @@
               type="button"
               aria-expanded={!!openFolds[entry.key]}
               onclick={() => (openFolds[entry.key] = !openFolds[entry.key])}
-              class="w-full rounded-lg border border-dashed border-white/15 px-3 py-2 text-sm text-pink-100/75 hover:border-gold/50 hover:text-gold"
+              class="w-full rounded-lg border border-dashed border-night-line/15 px-3 py-2 text-sm text-pink-100/75 business-day:text-slate-600 hover:border-gold/50 hover:text-night-gold"
             >
               {openFolds[entry.key] ? $t('timeline.less') : foldLabel(entry)}
             </button>
@@ -319,7 +319,7 @@
               <ol class="mt-2 space-y-2">
                 {#each entry.items as item (item.key)}
                   <li>
-                    <p class="px-1 text-xs text-pink-100/50">{view.date(item.at)}</p>
+                    <p class="px-1 text-xs text-pink-100/50 business-day:text-slate-600">{view.date(item.at)}</p>
                     {@render row(item)}
                   </li>
                 {/each}
@@ -334,21 +334,21 @@
   </div>
 
   <form
-    class="border-t border-white/10 bg-gray-800/60 px-3 py-3"
+    class="border-t border-night-line/10 bg-gray-800/60 business-day:bg-night px-3 py-3"
     onsubmit={(e) => {
       e.preventDefault();
       void send();
     }}
   >
-    {#if typingText}<p aria-live="polite" class="mb-1 text-xs italic text-gold">{typingText}</p>{/if}
+    {#if typingText}<p aria-live="polite" class="mb-1 text-xs italic text-night-gold">{typingText}</p>{/if}
     {#if severalPlaces && goesToSource}
-      <p class="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-xs text-pink-100/75">
+      <p class="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-xs text-pink-100/75 business-day:text-slate-600">
         <span>{$t('timeline.goesTo', { place: placeOf(goesToSource) })}</span>
         {#if goesToSource.kind === 'candidacy'}
-          <strong class="text-gold">{$t('timeline.candidateReads', { name: view.name(goesToSource.userId) })}</strong>
+          <strong class="text-night-gold">{$t('timeline.candidateReads', { name: view.name(goesToSource.userId) })}</strong>
         {/if}
         {#if goesTo !== forumId}
-          <button type="button" class="font-bold text-gold underline" onclick={() => (target = null)}>
+          <button type="button" class="font-bold text-night-gold underline" onclick={() => (target = null)}>
             {$t('timeline.backHere')}
           </button>
         {/if}
@@ -365,7 +365,7 @@
         rows="1"
         placeholder={$t('lev.diun.labelForum')}
         aria-label={$t('lev.diun.labelForum')}
-        class="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-gray-600/40 bg-gray-700/40 px-3 py-2.5 text-base text-white placeholder-gray-400 [field-sizing:content] focus:border-barbi/60 focus:outline-none focus:ring-2 focus:ring-barbi/40"
+        class="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-gray-600/40 bg-gray-700/40 business-day:border-night-line business-day:bg-white px-3 py-2.5 text-base text-night-ink placeholder-gray-400 business-day:placeholder-gray-600 [field-sizing:content] focus:border-barbi/60 focus:outline-none focus:ring-2 focus:ring-barbi/40"
       ></textarea>
       <button
         type="submit"

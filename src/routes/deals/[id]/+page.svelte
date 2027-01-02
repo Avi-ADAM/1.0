@@ -1,7 +1,7 @@
 <script lang="ts">
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import Money from '$lib/components/money/Money.svelte';
-  import { goto, invalidateAll } from '$app/navigation';
+  import { invalidateAll } from '$app/navigation';
   import { toast } from 'svelte-sonner';
   import Panel from '$lib/components/Panel.svelte';
   import DonutChart from '$lib/components/deals/DonutChart.svelte';
@@ -20,6 +20,8 @@
   import ForumPanel from '$lib/components/deals/ForumPanel.svelte';
   import PartiesPanel from '$lib/components/deals/PartiesPanel.svelte';
   import DealStages from '$lib/components/deals/DealStages.svelte';
+  import Related, { type RelatedRow } from '$lib/components/nav/Related.svelte';
+  import { rikmaHref } from '$lib/notices/links';
   import CustomerPayment from '$lib/components/lev/cards/CustomerPayment.svelte';
   import ChatSmall from '$lib/components/footer/chatSmall.svelte';
   import { isChatOpen } from '$lib/stores/pendMisMes.js';
@@ -183,6 +185,38 @@
   };
   const parts = $derived(data.parts ?? null);
   let signingId: string | null = $state(null);
+
+  // Where the deal leads from here: a purchase to who does it, a sale to the work behind it.
+  const sells = $derived(kind === 'sale');
+  const room = $derived(sells ? 'sold' : 'bought');
+  const rikmaId = $derived(sale?.projectId ? String(sale.projectId) : null);
+  const wishStage = $derived((data.stages ?? []).find((s) => s.key === 'wish' && s.href));
+  // The product of a wish's deal was composed for it alone: the wish is its page.
+  const product = $derived<RelatedRow | null>(
+    sale?.productId && !wishStage && deal ? { key: 'product', href: `/gift/${sale.productId}`, name: deal.product } : null
+  );
+  const related = $derived<(RelatedRow | null | false)[]>(
+    !deal
+      ? []
+      : sells
+        ? [
+            rikmaId && { key: 'rikma', href: rikmaHref(rikmaId, true), name: deal.project },
+            rikmaId && missionList.length > 0 && {
+              key: 'missions',
+              href: `/moach/${rikmaId}/progress`,
+              name: missionList.map((m) => m.name).join(', ')
+            },
+            product,
+            { key: 'hours', href: '/me/calendar', name: $t('nav.room.month') },
+            { key: 'came', href: '/me/income', name: $t('nav.room.income') }
+          ].map((r) => r || null) as (RelatedRow | null)[]
+        : [
+            wishStage?.href && { key: 'from', href: wishStage.href, name: $t('nav.related.wish') },
+            rikmaId && { key: 'who', href: rikmaHref(rikmaId, false), name: deal.project },
+            product,
+            { key: 'bought', href: '/deals?view=bought', name: $t('nav.room.bought') }
+          ].map((r) => r || null) as (RelatedRow | null)[]
+  );
   let confirmingPart = $state(false);
 
   // A fixed-price deal is received as a whole (P6): the rikma says it delivered, she
@@ -340,9 +374,10 @@
 </svelte:head>
 
 <main class="page-wrap">
-  <button class="back-btn anim" onclick={() => goto('/deals')}>
-    ← {$t('deals.request.allDeals')}
-  </button>
+  <a class="back-btn anim" href="/deals?view={room}">
+    <span class="inline-block rtl:-scale-x-100" aria-hidden="true">←</span>
+    {$t(`nav.room.${room}`)}
+  </a>
 
   {#if !deal}
     <div class="state">
@@ -357,7 +392,9 @@
       <div class="hero-icon" style="background:{deal.iconBg}">{deal.icon}</div>
       <div class="hero-info">
         <h1 class="hero-product">{deal.product}</h1>
-        <p class="hero-project">{deal.project} · {deal.category}</p>
+        <p class="hero-project">
+          {#if rikmaId}<a class="name-link" href={rikmaHref(rikmaId, sells)}>{deal.project}</a>{:else}{deal.project}{/if} · {deal.category}
+        </p>
         {#if offsite}
           <p class="hero-project">
             {$t('deals.offsite.for', { name: offsite.lead?.name || $t('deals.offsite.noName') })}
@@ -386,7 +423,7 @@
           <div class="hs-l">{due ? (due.track === 'fixed' ? $t('deals.due.heroLabelFixed') : $t('deals.due.heroLabel')) : $t('deals.totalCost')}</div>
         </div>
         <div class="hs">
-          <div class="hs-v" style="color:#4ade80"><Money amount={paid} /></div>
+          <div class="hs-v" style="color:var(--success)"><Money amount={paid} /></div>
           <div class="hs-l">{$t('deals.paid')}</div>
         </div>
         <div class="hs">
@@ -414,7 +451,7 @@
                 hoursDone={hours.done}
                 hoursTotal={hours.total}
               />
-              <MissionList missions={missionList} />
+              <MissionList missions={missionList} rikma={sells ? rikmaId : null} />
             </Panel>
           </div>
         {/if}
@@ -566,6 +603,7 @@
         </div>
       </div>
     </div>
+    <Related rows={related} />
   {/if}
 </main>
 
@@ -580,10 +618,10 @@
 <style>
   .chat-overlay {
     position: fixed;
-    bottom: 24px;
+    bottom: calc(var(--foot-now, 0px) + 12px);
     inset-inline-end: 24px;
     width: min(340px, calc(100vw - 32px));
-    height: min(500px, calc(100vh - 48px));
+    height: min(500px, calc(100dvh - var(--foot-h, 0px) - 24px));
     background: var(--s1, #fff);
     border: 1px solid var(--border, #e5e7eb);
     border-radius: 16px;
@@ -630,6 +668,7 @@
     border-radius: 10px;
     transition: all 0.2s;
     font-family: 'Heebo', sans-serif;
+    text-decoration: none;
   }
   .back-btn:hover { color: var(--gold-l); border-color: var(--border-g); }
 
@@ -677,7 +716,7 @@
     padding: 4px 12px;
     border-radius: 20px;
   }
-  .status-badge.active   { background: rgba(74,222,128,.1);  color: #4ade80;       border: 1px solid rgba(74,222,128,.25); }
+  .status-badge.active   { background: rgba(74,222,128,.1);  color: var(--success);       border: 1px solid rgba(74,222,128,.25); }
   .status-badge.pending  { background: var(--gold-d);         color: var(--gold-l); border: 1px solid var(--border-g);      }
   .status-badge.approval { background: var(--pink-d);         color: var(--pink-l); border: 1px solid rgba(200,21,95,.3);   }
   .status-badge.done     { background: rgba(148,163,184,.1);  color: #94a3b8;       border: 1px solid rgba(148,163,184,.2); }

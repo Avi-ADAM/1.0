@@ -262,5 +262,48 @@
       "sub": "您的代理准备了这份邀请。在您点击之前不会发送任何内容。",
       "nobody": "未找到链接中的成员，或对方已不再接受邀请。"
     }
+  },
+  "home": {
+    "waiting": "等我处理",
+    "doing": "正在做的事",
+    "trade": "买与卖",
+    "found": "为您找到",
+    "news": "昨天以来的新动态",
+    "missions": "{{count}} 个任务进行中",
+    "stopped": "已停止，工时待保存",
+    "save": "保存",
+    "notStopped": "计时器未停止，请重试",
+    "all": {
+      "heart": "全部，在心页",
+      "timers": "计时器",
+      "bought": "所有购买",
+      "sold": "所有销售",
+      "wishes": "所有心愿",
+      "rikmas": "所有里克玛",
+      "found": "所有建议"
+    },
+    "kind": {
+      "buy": "购买",
+      "sale": "销售",
+      "wish": "心愿",
+      "mission": "任务",
+      "resource": "资源",
+      "task": "待办",
+      "shift": "班次"
+    },
+    "why": {
+      "invited": "个人邀请",
+      "skills": "符合您的 {{count}} 项技能",
+      "roles": "符合您的 {{count}} 个角色",
+      "resource": "您有这样的资源"
+    },
+    "stage": {
+      "approval": "等待批准",
+      "active": "进行中",
+      "pending": "协调中",
+      "open": "开放",
+      "matching": "正在寻找匹配",
+      "negotiating": "正在达成一致"
+    }
   }
 }

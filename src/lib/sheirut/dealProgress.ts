@@ -35,6 +35,7 @@ export function missionsFromDue(due: Pick<DealDue, 'lines'> | null | undefined):
       const hoursDone = Number(l.approvedHours ?? 0) || 0;
       return {
         id: String(l.missionId ?? l.key),
+        ...(l.missionId ? { missionId: String(l.missionId) } : {}),
         name: l.name,
         status: !l.providerId ? 'waiting' : l.closed ? 'done' : 'in-progress',
         hours,

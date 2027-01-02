@@ -28,6 +28,6 @@
     "customerLabel": "Nom d’utilisateur 1lev1 exact ou e-mail",
     "customerPh": "nom d’utilisateur ou e-mail",
     "customerHintRecurring": "Un virement permanent ouvre une fiche de rapport mensuel ; un client nommé confirme aussi son virement chaque mois.",
-    "customerHintPaid": "La vente est enregistrée comme déjà payée - l’achat apparaît sur la page des accords du client, sans confirmation nécessaire."
+    "customerHintPaid": "La vente est enregistrée comme déjà payée - l’achat apparaît dans Mes achats du client, sans confirmation nécessaire."
   }
 }

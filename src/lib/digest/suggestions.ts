@@ -11,6 +11,15 @@
 
 export const MAX_SUGGESTION_ITEMS = 3;
 
+/**
+ * Why it was found, from what the engine kept on the row (`matchedOn`): she was invited,
+ * so many of her own skills or roles are asked for, or she has such a resource.
+ */
+export interface SuggestionWhy {
+  by: 'invited' | 'skills' | 'roles' | 'resource';
+  count: number;
+}
+
 export interface SuggestionItem {
   id: string;
   kind: 'mission' | 'resource';
@@ -18,6 +27,8 @@ export interface SuggestionItem {
   projectId: string;
   projectName: string;
   score: number;
+  /** Null when the row does not say: then nothing is claimed. */
+  why: SuggestionWhy | null;
 }
 
 export interface SuggestionSummary {
@@ -37,6 +48,14 @@ function total(node: any): number {
   return typeof n === 'number' && Number.isFinite(n) ? n : 0;
 }
 
+function whyFound(on: any): SuggestionWhy | null {
+  if (on?.invitedBy) return { by: 'invited', count: 1 };
+  for (const by of ['skills', 'roles'] as const) {
+    if (Array.isArray(on?.[by]) && on[by].length > 0) return { by, count: on[by].length };
+  }
+  return on?.spId || on?.mashaabim ? { by: 'resource', count: 1 } : null;
+}
+
 function items(node: any, kind: SuggestionItem['kind']): SuggestionItem[] {
   const rel = kind === 'mission' ? 'open_mission' : 'open_mashaabim';
   return (node?.data ?? []).flatMap((row: any) => {
@@ -50,7 +69,8 @@ function items(node: any, kind: SuggestionItem['kind']): SuggestionItem[] {
         title: target.attributes?.name ?? '',
         projectId: project?.id != null ? String(project.id) : '',
         projectName: project?.attributes?.projectName ?? '',
-        score: Number(row.attributes?.score ?? 0) || 0
+        score: Number(row.attributes?.score ?? 0) || 0,
+        why: whyFound(row.attributes?.matchedOn)
       }
     ];
   });

@@ -120,17 +120,18 @@
   .dp-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: var(--text); }
   .dp-due { font-size: 12px; color: var(--gold-l); }
   .dp-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--gold-d); color: var(--gold-l); }
-  .dp-chip.ok { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+  .dp-chip.ok { background: rgba(74, 222, 128, 0.15); color: var(--success); }
   .dp-status { margin: 10px 0 0; font-size: 12px; color: var(--gold); line-height: 1.5; }
-  .dp-status.ok { color: #4ade80; font-weight: 700; }
+  .dp-status.ok { color: var(--success); font-weight: 700; }
   .dp-mine {
     margin-top: 12px; width: 100%; padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer;
     background: linear-gradient(135deg, var(--gold), var(--gold-l)); color: #1a1408;
     font-weight: 800; font-size: 13px; font-family: inherit;
   }
+  :global(html.business) .dp-mine { background: var(--pink); color: #fff; }
   .dp-mine:disabled { opacity: 0.6; cursor: wait; }
   .dp-via { flex-basis: 100%; font-size: 11px; color: var(--gold); padding-inline-start: 4px; }
-  .dp-ok { color: #4ade80; font-weight: 700; }
+  .dp-ok { color: var(--success); font-weight: 700; }
   .dp-split { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
   .dp-split-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--gold-l); }
   .dp-hint { margin: 6px 0 0; font-size: 11px; color: var(--gold); line-height: 1.5; }

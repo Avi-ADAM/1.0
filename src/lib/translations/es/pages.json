@@ -239,7 +239,7 @@
   },
   "gift": {
     "gift": "Producto",
-    "seeProject": "Ver el proyecto",
+    "seeProject": "Ver la rikma",
     "buyNow": "Comprar",
     "notAvailable": "No disponible",
     "unlimited": "Por unidad, sin límite",
@@ -362,8 +362,6 @@
     "saveKeyWarning": "Guárdala ahora: no se volverá a mostrar.",
     "cancel": "Cancelar",
     "create": "Crear",
-    "identityTitle": "Tu identidad criptográfica",
-    "identityDesc": "Una clave de firma personal que vive solo en tu navegador. El servidor nunca guarda una copia: ni siquiera nosotros podemos falsificar acciones en tu nombre.",
     "identityManage": "Detalles",
     "noEmails": "No me envíes correos",
     "days": [
@@ -444,7 +442,7 @@
     "message9": "Tu lista de rikmas: una rikma es un grupo que colabora. Pulsa el nombre para ir a su cerebro; el más crea una nueva",
     "myfr": "Mis rikmas",
     "crnfr": "Crear una nueva rikma",
-    "message12": "Barra de navegación inferior: cerebro de la rikma, chat, crear un proyecto nuevo, el corazón y el menú de perfil"
+    "message12": "El menú: Inicio, Compras, Actividad y Yo. El más empieza algo nuevo, y el botón de puntos abre todas las páginas"
   },
   "meSettings": {
     "title": "Ajustes",
@@ -485,8 +483,8 @@
     "subtitle": "Todos tus productos de todas las rikmas y la gestión de ventas en un solo lugar",
     "newProduct": "Producto nuevo",
     "search": "Buscar productos...",
-    "filterByProject": "Filtrar por proyecto",
-    "allProjects": "Todos los proyectos",
+    "filterByProject": "Filtrar por rikma",
+    "allProjects": "Todas las rikmas",
     "noProducts": "No se encontraron productos",
     "noProductsDesc": "Ahora mismo no tienes productos disponibles para la venta",
     "loading": "Cargando productos...",
@@ -494,7 +492,7 @@
     "productName": "Nombre del producto",
     "price": "Precio",
     "quantity": "Cantidad disponible",
-    "project": "Proyecto",
+    "project": "Rikma",
     "actions": "Acciones",
     "sellButton": "Vender",
     "refresh": "Actualizar datos",
@@ -514,7 +512,7 @@
     "linkCopied": "Enlace copiado",
     "linkCopyFailed": "No se pudo copiar el enlace",
     "refreshed": "Datos de productos actualizados",
-    "unknownProject": "Proyecto desconocido",
+    "unknownProject": "Rikma desconocida",
     "claimsMineOne": "Tienes 1 informe de venta esperando tu respuesta en la página del corazón",
     "claimsMineMany": "Tienes {{count}} informes de venta esperando tu respuesta en la página del corazón",
     "claimsWaitingOne": "1 informe de venta esperando el consentimiento de quien tiene el dinero",

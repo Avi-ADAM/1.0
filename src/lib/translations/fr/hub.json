@@ -262,5 +262,48 @@
       "sub": "Votre agent a préparé cette invitation. Rien n’est envoyé avant votre clic.",
       "nobody": "Le membre de ce lien est introuvable, ou n’est plus ouvert aux invitations."
     }
+  },
+  "home": {
+    "waiting": "M’attend",
+    "doing": "En ce moment",
+    "trade": "Achats et ventes",
+    "found": "Trouvé pour vous",
+    "news": "Nouveau depuis hier",
+    "missions": "{{count; 1:Une mission en cours; default:{{count}} missions en cours;}}",
+    "stopped": "Arrêté. Les heures restent à enregistrer",
+    "save": "Enregistrer",
+    "notStopped": "Le minuteur ne s’est pas arrêté. Réessayez",
+    "all": {
+      "heart": "Tout, dans le Cœur",
+      "timers": "Minuteurs",
+      "bought": "Tous les achats",
+      "sold": "Toutes les ventes",
+      "wishes": "Tous les souhaits",
+      "rikmas": "Toutes les rikmas",
+      "found": "Toutes les suggestions"
+    },
+    "kind": {
+      "buy": "Achat",
+      "sale": "Vente",
+      "wish": "Souhait",
+      "mission": "Mission",
+      "resource": "Ressource",
+      "task": "Tâche",
+      "shift": "Créneau"
+    },
+    "why": {
+      "invited": "Invitation personnelle",
+      "skills": "{{count; 1:Correspond à une de vos compétences; default:Correspond à {{count}} de vos compétences;}}",
+      "roles": "{{count; 1:Correspond à un de vos rôles; default:Correspond à {{count}} de vos rôles;}}",
+      "resource": "Vous avez une ressource de ce type"
+    },
+    "stage": {
+      "approval": "En attente d’approbation",
+      "active": "En cours",
+      "pending": "En coordination",
+      "open": "Ouvert",
+      "matching": "Recherche de correspondances",
+      "negotiating": "En accord"
+    }
   }
 }

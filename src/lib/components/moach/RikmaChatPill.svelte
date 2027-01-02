@@ -100,7 +100,7 @@
   .pill {
     position: fixed;
     z-index: 40;
-    bottom: 7.5rem;
+    bottom: calc(var(--rail-bottom) + 2.5rem);
     inset-inline-end: 1rem;
   }
   .open {

@@ -1,4 +1,5 @@
 <script>
+  import { missionHref } from '$lib/notices/links';
   import {
     applyTimerState,
     startMissionTimer,
@@ -781,14 +782,16 @@
     <!-- Project Name -->
     <g style="overflow:hidden; text-anchor: middle;">
       <!-- Text with glow and outline -->
-      <text
-        x="300"
-        y="210"
-        fill="#FF0092"
-        font-family="Sababa"
-        text-anchor="middle"
-        font-size="62">{timer?.projectName}</text
-      >
+      <a href={timer ? `/moach/${timer.projectId}` : undefined}>
+        <text
+          x="300"
+          y="210"
+          fill="#FF0092"
+          font-family="Sababa"
+          text-anchor="middle"
+          font-size="62">{timer?.projectName}</text
+        >
+      </a>
     </g>
     <!-- Hands (simplified) -->
     <g transform="translate(300,300)">
@@ -852,21 +855,32 @@
       id="curveooo8"
       d=" M 0 0 A 200 200 0 0 0 400 0"
     />
-    <text x={tx} fill="#00ffff" font-weight="bold" stroke="purple">
-      <textPath
-        font-size="60"
-        fill="#00ffff"
-        font-weight="bold"
-        stroke="purple"
-        xlink:href="#curveooo8"
-        startOffset="50%"
-        text-anchor="middle"
-      >
-        <tspan fill="#00ffff" font-weight="bold" stroke="purple" dy="-5"
-          >{timer?.missionName}</tspan
+    <a href={timer ? missionHref(timer.projectId, missionId) : undefined}>
+      <!-- The whole band of the name answers a tap, not only the strokes of its letters. -->
+      <path
+        transform="matrix(1.4, 0, 0, 1.4 , 20, 280)"
+        fill="none"
+        stroke="none"
+        stroke-width="44"
+        pointer-events="stroke"
+        d="M 60 120 A 178 178 0 0 0 340 120"
+      />
+      <text x={tx} fill="#00ffff" font-weight="bold" stroke="purple">
+        <textPath
+          font-size="60"
+          fill="#00ffff"
+          font-weight="bold"
+          stroke="purple"
+          xlink:href="#curveooo8"
+          startOffset="50%"
+          text-anchor="middle"
         >
-      </textPath>
-    </text>
+          <tspan fill="#00ffff" font-weight="bold" stroke="purple" dy="-5"
+            >{timer?.missionName}</tspan
+          >
+        </textPath>
+      </text>
+    </a>
 
     <!-- New curved path for Total Hours Display --><!-- Adjusted Y position for top curve -->
     <!-- New curved path for Total Hours Display -->

@@ -238,7 +238,7 @@
   },
   "gift": {
     "gift": "产品",
-    "seeProject": "查看项目",
+    "seeProject": "查看里克玛",
     "buyNow": "立即购买",
     "notAvailable": "不可用",
     "unlimited": "不限",
@@ -361,8 +361,6 @@
     "saveKeyWarning": "请立即保存 - 它不会再次显示。",
     "cancel": "取消",
     "create": "创建",
-    "identityTitle": "您的加密身份",
-    "identityDesc": "一把只存在于您浏览器中的个人签名密钥。服务器从不保存副本 - 即使是我们也无法以您的名义伪造操作。",
     "identityManage": "详情",
     "noEmails": "不要给我发邮件",
     "days": [
@@ -443,7 +441,7 @@
     "message9": "您的里克玛列表 - 里克玛是一个协作的团体。点击名称前往其大脑页面；加号用于新建一个",
     "myfr": "我的里克玛",
     "crnfr": "创建新的里克玛",
-    "message12": "底部导航栏 - 里克玛大脑页面、聊天、创建新项目、心页以及个人资料菜单"
+    "message12": "菜单：首页、购买、做事和我。加号开始新的事情，圆点按钮打开所有页面"
   },
   "meSettings": {
     "title": "设置",
@@ -484,8 +482,8 @@
     "subtitle": "您在每个里克玛中的所有产品 - 以及销售管理，集中在一处",
     "newProduct": "新产品",
     "search": "搜索产品...",
-    "filterByProject": "按项目筛选",
-    "allProjects": "所有项目",
+    "filterByProject": "按里克玛筛选",
+    "allProjects": "所有里克玛",
     "noProducts": "没有找到产品",
     "noProductsDesc": "您目前没有可供销售的产品",
     "loading": "正在加载产品...",
@@ -493,7 +491,7 @@
     "productName": "产品名称",
     "price": "价格",
     "quantity": "可售数量",
-    "project": "项目",
+    "project": "里克玛",
     "actions": "操作",
     "sellButton": "销售",
     "refresh": "刷新数据",
@@ -513,7 +511,7 @@
     "linkCopied": "链接已复制到剪贴板",
     "linkCopyFailed": "复制链接失败",
     "refreshed": "产品数据已刷新",
-    "unknownProject": "未知项目",
+    "unknownProject": "未知里克玛",
     "claimsMineOne": "您有 1 份销售报告在心页上等待您的回应",
     "claimsMineMany": "您有 {{count}} 份销售报告在心页上等待您的回应",
     "claimsWaitingOne": "1 份销售报告在等待保管人的同意",

@@ -1,6 +1,7 @@
   const tailwindcss = require("tailwindcss");
   const autoprefixer = require("autoprefixer");
   const cssnano = require("cssnano");
+  const noPink = require("./no-pink.cjs");
 
   const mode = process.env.NODE_ENV;
   const dev = mode === "development";
@@ -11,6 +12,8 @@
           tailwindcss(),
           //But others, like autoprefixer, need to run after,
           autoprefixer(),
+          //Business has no pink: reads what Tailwind and the components wrote,
+          noPink.styles(),
           !dev && cssnano({
         preset: "default",
       })

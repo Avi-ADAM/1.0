@@ -15,7 +15,7 @@
   const yKey = 'leb';
   const zKey = 'key';
 
-  const seriesColors = ['#FF0092', '#EEE8AA', '#c4e2ed', '#f7f6e3'];
+  const seriesColors = ['rgb(var(--hot-rgb))', '#EEE8AA', '#c4e2ed', '#f7f6e3'];
 
   const seriesNames = $derived(
     Object.keys(datai[0] ?? {}).filter((d) => d !== yKey)

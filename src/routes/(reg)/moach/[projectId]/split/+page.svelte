@@ -34,7 +34,7 @@
   // Distinct in both themes and both modes; the slice, its rim, the legend
   // row and the breakdown rows all carry the same one.
   const COLORS = [
-    '#e11d74',
+    'rgb(var(--no-pink-e11d74, 225 29 116))',
     '#2563eb',
     '#f59e0b',
     '#10b981',

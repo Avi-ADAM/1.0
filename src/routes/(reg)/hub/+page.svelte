@@ -18,6 +18,8 @@
   import FirstSteps from '$lib/components/hub/FirstSteps.svelte';
   import DailyBrief from '$lib/components/hub/DailyBrief.svelte';
   import HubBriefSentence from '$lib/components/hub/HubBriefSentence.svelte';
+  import Home from '$lib/components/hub/home/Home.svelte';
+  import { nav } from '$lib/nav/state.svelte';
 
   // The heart shows cards from every rikma the member belongs to, each keeping
   // its books in its own currency (PLAN_MULTI_CURRENCY). One lookup for all of
@@ -74,6 +76,18 @@
     { icon: '🛰️', label: $t('hub.nav.opportunities'), href: '/hub/opportunities', badge: 0 }
   ]);
 
+  // The menu carries the number this page opens with.
+  $effect(() => {
+    let live = true;
+    data.streamed.summary.then(
+      (s: { kpi: { votes: number } }) => live && (nav.waiting = s.kpi.votes),
+      () => {}
+    );
+    return () => {
+      live = false;
+    };
+  });
+
   onMount(() => {
     // Warm the lev stores while the user reads the hub — /lev is the main
     // destination from here and its full query takes a long time cold.
@@ -103,8 +117,7 @@
       }
     };
 
-    const { summary, demand, brief, notices, deals } = data.streamed;
-    void Promise.allSettled([summary, demand, brief, notices, deals]).then(() => {
+    void Promise.allSettled(Object.values(data.streamed)).then(() => {
       if (!gone) schedule(warmHeart);
     });
 
@@ -116,10 +129,10 @@
 </script>
 
 <svelte:head>
-  <title>Hub</title>
+  <title>{$t('nav.room.home')} · 1lev1</title>
 </svelte:head>
 
-<div {dir} class="hub-shell relative min-h-[100dvh] bg-bluesun text-white font-rubik overflow-hidden">
+<div {dir} class="hub-shell relative min-h-[100dvh] bg-night text-night-ink font-rubik overflow-hidden">
   <!-- Atmospheric gold glow anchored to the header -->
   <div class="glow pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true"></div>
 
@@ -128,154 +141,159 @@
            pt-[calc(env(safe-area-inset-top)+1.5rem)] lg:pt-10
            pb-[calc(env(safe-area-inset-bottom)+6rem)]"
   >
-    {#await data.streamed.summary}
-      <HubSkeleton />
-    {:then summary}
-      {@const isNewUser =
-        summary.kpi.votes +
-          summary.kpi.urgent +
-          summary.kpi.suggestions +
-          summary.kpi.activePurchases +
-          summary.kpi.activeSales ===
-          0 && summary.topFive.length === 0}
+    {#if page.data.twoSides}
+      <Home streamed={data.streamed} />
+    {:else}
+      <!-- TWO_SIDES=off: the home as it was. -->
+      {#await data.streamed.summary}
+        <HubSkeleton />
+      {:then summary}
+        {@const isNewUser =
+          summary.kpi.votes +
+            summary.kpi.urgent +
+            summary.kpi.suggestions +
+            summary.kpi.activePurchases +
+            summary.kpi.activeSales ===
+            0 && summary.topFive.length === 0}
 
-      {#snippet firstSteps()}
-        <div class="stagger" style="--i:1">
-          <FirstSteps username={summary.username} />
-        </div>
-      {/snippet}
-
-      {#snippet urgent()}
-        {#if summary.kpi.urgent > 0}
+        {#snippet firstSteps()}
           <div class="stagger" style="--i:1">
-            <UrgentVotePill count={summary.kpi.urgent} href="/lev?focus=votes" />
+            <FirstSteps username={summary.username} />
           </div>
-        {/if}
-      {/snippet}
+        {/snippet}
 
-      <!-- What the member needs to know today, as sentences
-           (PLAN_DISCOVERY_NETWORK §8.1). The five counters it replaces stay
-           one tap away under "Details". -->
-      {#snippet kpi()}
-        <div class="stagger" style="--i:2">
-          <HubBriefSentence {summary} brief={data.streamed.brief}>
-            {#snippet details()}
-              <KpiBar
-                votes={summary.kpi.votes}
-                urgent={summary.kpi.urgent}
-                suggestions={summary.kpi.suggestions}
-                activePurchases={summary.kpi.activePurchases}
-                activeSales={summary.kpi.activeSales}
-              />
-            {/snippet}
-          </HubBriefSentence>
-        </div>
-      {/snippet}
-
-      <!-- The daily brief (PLAN_DAILY_DIGEST): the same payload the morning
-           digest is composed from. Streams in after the summary. -->
-      {#snippet dailyBrief(i: number)}
-        {#await data.streamed.brief then brief}
-          {#if brief}
-            <div class="stagger" style="--i:{i}">
-              <DailyBrief payload={brief.payload} failed={brief.failed} />
+        {#snippet urgent()}
+          {#if summary.kpi.urgent > 0}
+            <div class="stagger" style="--i:1">
+              <UrgentVotePill count={summary.kpi.urgent} href="/lev?focus=votes" />
             </div>
           {/if}
-        {/await}
-      {/snippet}
+        {/snippet}
 
-      {#snippet cta()}
-        <div class="stagger" style="--i:3">
-          <CustomPurchaseCta />
-        </div>
-      {/snippet}
-
-      <!-- The public demand map is the recruitment engine — a new user sees
-           what the community seeks and offers right now -->
-      {#snippet demandMap(i: number)}
-        {#await data.streamed.demand then demand}
-          <div class="stagger" style="--i:{i}">
-            <DemandMapTeaser {demand} />
+        <!-- What the member needs to know today, as sentences
+             (PLAN_DISCOVERY_NETWORK §8.1). The five counters it replaces stay
+             one tap away under "Details". -->
+        {#snippet kpi()}
+          <div class="stagger" style="--i:2">
+            <HubBriefSentence {summary} brief={data.streamed.brief}>
+              {#snippet details()}
+                <KpiBar
+                  votes={summary.kpi.votes}
+                  urgent={summary.kpi.urgent}
+                  suggestions={summary.kpi.suggestions}
+                  activePurchases={summary.kpi.activePurchases}
+                  activeSales={summary.kpi.activeSales}
+                />
+              {/snippet}
+            </HubBriefSentence>
           </div>
-        {/await}
-      {/snippet}
+        {/snippet}
 
-      {#snippet shortcutRow()}
-        <section class="stagger" style="--i:4">
-          <h2 class="section-title">{$t('hub.nav.shortcuts')}</h2>
-          <div class="flex gap-3">
-            {#each shortcuts as s (s.href)}
-              <KindShortcut icon={s.icon} label={s.label} href={s.href} badge={s.badge} />
-            {/each}
+        <!-- The daily brief (PLAN_DAILY_DIGEST): the same payload the morning
+             digest is composed from. Streams in after the summary. -->
+        {#snippet dailyBrief(i: number)}
+          {#await data.streamed.brief then brief}
+            {#if brief}
+              <div class="stagger" style="--i:{i}">
+                <DailyBrief payload={brief.payload} failed={brief.failed} />
+              </div>
+            {/if}
+          {/await}
+        {/snippet}
+
+        {#snippet cta()}
+          <div class="stagger" style="--i:3">
+            <CustomPurchaseCta />
           </div>
-        </section>
-      {/snippet}
+        {/snippet}
 
-      <!-- What waits for the member, said as sentences (PLAN_SMART_NOTICES §6.3):
-           the heart, the concierge and the deals in one list. The old feed stands
-           in until the heart's items have loaded. -->
-      {#snippet feed(i: number)}
-        <section class="stagger" style="--i:{i}">
-          <HubNotices pending={data.streamed.notices} deals={data.streamed.deals}>
-            {#snippet header()}
-              <h2 class="section-title">{$t('hub.nav.feed')}</h2>
-            {/snippet}
-            {#snippet fallback()}
-              {#if summary.topFive.length > 0}
-                <ActionFeed items={toFeedItems(summary.topFive)} />
+        <!-- The public demand map is the recruitment engine — a new user sees
+             what the community seeks and offers right now -->
+        {#snippet demandMap(i: number)}
+          {#await data.streamed.demand then demand}
+            <div class="stagger" style="--i:{i}">
+              <DemandMapTeaser {demand} />
+            </div>
+          {/await}
+        {/snippet}
+
+        {#snippet shortcutRow()}
+          <section class="stagger" style="--i:4">
+            <h2 class="section-title">{$t('hub.nav.shortcuts')}</h2>
+            <div class="flex gap-3">
+              {#each shortcuts as s (s.href)}
+                <KindShortcut icon={s.icon} label={s.label} href={s.href} badge={s.badge} />
+              {/each}
+            </div>
+          </section>
+        {/snippet}
+
+        <!-- What waits for the member, said as sentences (PLAN_SMART_NOTICES §6.3):
+             the heart, the concierge and the deals in one list. The old feed stands
+             in until the heart's items have loaded. -->
+        {#snippet feed(i: number)}
+          <section class="stagger" style="--i:{i}">
+            <HubNotices pending={data.streamed.notices} deals={data.streamed.deals}>
+              {#snippet header()}
+                <h2 class="section-title">{$t('hub.nav.feed')}</h2>
+              {/snippet}
+              {#snippet fallback()}
+                {#if summary.topFive.length > 0}
+                  <ActionFeed items={toFeedItems(summary.topFive)} />
+                {/if}
+              {/snippet}
+            </HubNotices>
+          </section>
+        {/snippet}
+
+        <HubHeader username={summary.username} profilePic={summary.profilePic} />
+
+        {#if wide.current}
+          <div class="hub-cols">
+            <div class="space-y-6 min-w-0">
+              {#if isNewUser}
+                {@render firstSteps()}
+                <!-- A concierge customer can be "new" here and still have offers waiting. -->
+                {@render feed(2)}
+              {:else}
+                {@render urgent()}
+                {@render kpi()}
+                {@render feed(3)}
+                {@render dailyBrief(4)}
               {/if}
-            {/snippet}
-          </HubNotices>
-        </section>
-      {/snippet}
-
-      <HubHeader username={summary.username} profilePic={summary.profilePic} />
-
-      {#if wide.current}
-        <div class="hub-cols">
-          <div class="space-y-6 min-w-0">
-            {#if isNewUser}
-              {@render firstSteps()}
-              <!-- A concierge customer can be "new" here and still have offers waiting. -->
-              {@render feed(2)}
-            {:else}
-              {@render urgent()}
-              {@render kpi()}
-              {@render feed(3)}
-              {@render dailyBrief(4)}
-            {/if}
+            </div>
+            <aside class="hub-side space-y-6 min-w-0">
+              {#if isNewUser}
+                {@render dailyBrief(2)}
+              {:else}
+                {@render cta()}
+              {/if}
+              {@render demandMap(isNewUser ? 2 : 4)}
+              {#if !isNewUser}
+                {@render shortcutRow()}
+              {/if}
+            </aside>
           </div>
-          <aside class="hub-side space-y-6 min-w-0">
-            {#if isNewUser}
-              {@render dailyBrief(2)}
-            {:else}
-              {@render cta()}
-            {/if}
-            {@render demandMap(isNewUser ? 2 : 4)}
-            {#if !isNewUser}
-              {@render shortcutRow()}
-            {/if}
-          </aside>
-        </div>
-      {:else if isNewUser}
-        {@render firstSteps()}
-        {@render feed(2)}
-        <!-- No votes yet does not mean nothing to say: suggestions and
-             what's new can already be waiting -->
-        {@render dailyBrief(2)}
-        {@render demandMap(2)}
-      {:else}
-        {@render urgent()}
-        {@render kpi()}
-        {@render feed(3)}
-        {@render dailyBrief(4)}
-        {@render cta()}
-        {@render demandMap(4)}
-        {@render shortcutRow()}
-      {/if}
-    {:catch err}
-      <p class="text-red-400 text-center p-8">{$t('common.pageLoadError', { message: err.message })}</p>
-    {/await}
+        {:else if isNewUser}
+          {@render firstSteps()}
+          {@render feed(2)}
+          <!-- No votes yet does not mean nothing to say: suggestions and
+               what's new can already be waiting -->
+          {@render dailyBrief(2)}
+          {@render demandMap(2)}
+        {:else}
+          {@render urgent()}
+          {@render kpi()}
+          {@render feed(3)}
+          {@render dailyBrief(4)}
+          {@render cta()}
+          {@render demandMap(4)}
+          {@render shortcutRow()}
+        {/if}
+      {:catch err}
+        <p class="text-red-400 business-day:text-red-700 text-center p-8">{$t('common.pageLoadError', { message: err.message })}</p>
+      {/await}
+    {/if}
   </main>
 </div>
 
@@ -288,6 +306,9 @@
       rgba(179, 135, 40, 0.06) 38%,
       transparent 70%
     );
+  }
+  :global(html.business) .glow {
+    display: none;
   }
 
   /* Desktop: status column + a narrower sticky actions column */
@@ -309,7 +330,7 @@
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgb(var(--night-ink-rgb) / max(0.4, var(--night-ink-min)));
   }
 
   /* Staggered entrance — each section eases up in sequence on load */

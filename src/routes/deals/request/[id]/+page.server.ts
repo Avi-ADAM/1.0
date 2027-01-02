@@ -71,6 +71,8 @@ export const load: PageServerLoad = async ({ locals, params, fetch, depends }) =
     return {
       id: params.id,
       kind: isOwner ? 'buy' : 'sell',
+      // The same address is a purchase to one side and a sale to the other ($lib/nav).
+      navRoom: isOwner ? 'bought' : 'sold',
       isSeller: !isOwner && isProjectMember,
       memberCount: members.length,
       voteCount,

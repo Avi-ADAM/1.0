@@ -1,6 +1,7 @@
 import path from 'node:path';
 import adapter from '@sveltejs/adapter-node';
 import staticAdapter from '@sveltejs/adapter-static';
+import noPink from './no-pink.cjs';
 
 /**
  * What `vite.config.js` and `vitest.config.js` both hand to Vite. SvelteKit 3
@@ -23,6 +24,7 @@ export function kitOptions() {
     // Tauri (Android/desktop) build: pure SPA, no SvelteKit server at runtime.
     // All /api/* traffic must go to the remote server (VITE_URL) — see $lib/platform.
     return {
+      preprocess: [noPink.markup],
       adapter: staticAdapter({
         pages: 'build',
         assets: 'build',
@@ -33,6 +35,8 @@ export function kitOptions() {
     };
   }
   return {
+    // Business has no pink: the drawings and inline styles (their stylesheets: postcss.config.cjs).
+    preprocess: [noPink.markup],
     adapter: adapter({ out: 'build' }),
     // The cross-site form check lives in hooks.server.js ($lib/server/csrf.js),
     // which carries the trusted-origin list (the www pages posting

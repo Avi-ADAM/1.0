@@ -1,8 +1,8 @@
 {
   "title": "Mes appareils",
   "thisDevice": "Cet appareil",
-  "certified": "Associé (certificat)",
-  "tofu": "TOFU uniquement",
+  "certified": "Approuvé depuis un autre appareil",
+  "tofu": "Enregistré à la première connexion",
   "recovered": "Récupéré par les garants",
   "revoked": "Révoqué",
   "revokedReset": "Révoqué (réinitialisation)",

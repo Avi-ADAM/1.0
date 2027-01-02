@@ -95,7 +95,7 @@
         attributionControl: false
       });
       map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
-      new maplibregl.Marker({ color: '#ff4d9e' }).setLngLat(center).addTo(map);
+      new maplibregl.Marker({ color: 'var(--pink-l)' }).setLngLat(center).addTo(map);
       map.on('load', () => {
         mapLoaded = true;
         map.addSource('radius', { type: 'geojson', data: circleFeature(center, radiusKm) });

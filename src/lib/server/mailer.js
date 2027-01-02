@@ -25,18 +25,26 @@
  *    `./mailQueue`, and `ok: true` says it was taken there, not that it left.
  *    Off: `MAIL_QUEUE=off`. In dev, and where there is no shared Postgres, a
  *    mail is sent on the spot as before.
+ *
+ * Who carries it is `MAIL_OWN` (docs/inprogress/PLAN_OWN_MAIL.md): unset, Zoho does; `notices`,
+ * our own server does, except for a mail somebody waits for; `all`, our own server does. When it
+ * can not be reached the mail goes by Zoho, and the team is told. What the recipient's server
+ * refuses after ours took it comes to `/api/mail/bounce`.
  */
 
 import nodemailer from 'nodemailer';
 import { building, dev } from '$app/env';
 import { env } from '$env/dynamic/private';
-import { mailFailed } from './mailAlarm';
+import { mailFailed, ownServerDown } from './mailAlarm';
 import { mailQueue } from './mailQueue';
 import { postgresQueue } from './mailQueueDb';
 
 const FROM = 'notifications@1lev1.com';
+/** Our own server's account, and where it sends back what bounced: SPF is checked on this one. */
+const OWN_SENDER = 'bounce@mail.1lev1.com';
 
 let transporter;
+let ownTransporter;
 
 /** @type {ReturnType<typeof mailQueue> | null | undefined} */
 let line;
@@ -106,6 +114,29 @@ export function getTransporter() {
   return transporter;
 }
 
+/** Whether our own server carries this mail. Anything but the two known words is off. */
+function ownCarries(urgent) {
+  const how = env.MAIL_OWN;
+  return Boolean(env.MAIL_OWN_PASS) && (how === 'all' || (how === 'notices' && !urgent));
+}
+
+function getOwnTransporter() {
+  ownTransporter ??= nodemailer.createTransport({
+    host: 'stalwart', // its name on the server's Docker network
+    port: 465,
+    secure: true,
+    tls: { servername: 'mail.1lev1.com' },
+    auth: { user: OWN_SENDER, pass: env.MAIL_OWN_PASS },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 60_000
+  });
+  return ownTransporter;
+}
+
+/** It failed before the letter was handed over, so sending it another way can not send it twice. */
+const neverReached = (error) => error?.command === 'CONN' || error?.code === 'EAUTH' || error?.code === 'EDNS';
+
 /**
  * A display name that cannot break out of the From header: one line, no
  * quotes or angle brackets, bounded. Empty ⇒ send under the plain address.
@@ -141,7 +172,7 @@ export function safeDisplayName(value) {
  */
 export async function sendMailSafe({ urgent, goodForMs, ...letter }) {
   if (!letter.to) return { ok: false, error: 'missing recipient' };
-  const waiting = zohoPassword() ? queue() : null;
+  const waiting = zohoPassword() || ownCarries(urgent) ? queue() : null;
   if (waiting) {
     try {
       await waiting.put(letter, { urgent, goodForMs });
@@ -150,38 +181,50 @@ export async function sendMailSafe({ urgent, goodForMs, ...letter }) {
     } catch (error) {
       // The mail is not lost over it. Not awaited: at this pace it may take minutes.
       console.error('[mail queue] not kept, sent beside it', /** @type {any} */ (error)?.message ?? error);
-      void sendNow(letter).then((out) => (out.ok || dev ? undefined : mailFailed(out.error)));
+      void sendNow(letter, urgent).then((out) => (out.ok || dev ? undefined : mailFailed(out.error)));
       return { ok: true };
     }
   }
-  const out = await sendNow(letter);
+  const out = await sendNow(letter, urgent);
   // Not awaited: whoever sent this should not wait for Telegram as well.
   if (!out.ok && !dev) void mailFailed(out.error);
   return out;
 }
 
 /**
- * Hands one email to Zoho, now. Never rejects.
+ * Hands one email to whoever carries it, now. Never rejects.
  *
  * @param {import('./mailQueue').Letter} letter
+ * @param {boolean} [urgent]
  * @returns {Promise<{ ok: boolean, error?: unknown }>}
  */
-async function sendNow({ to, subject, html, text, fromName, replyTo, attachments }) {
-  if (!zohoPassword()) {
-    getTransporter(); // logs the CRITICAL line once
-    return { ok: false, error: 'ZOHO not configured' };
-  }
+async function sendNow({ to, subject, html, text, fromName, replyTo, attachments }, urgent = false) {
+  const name = safeDisplayName(fromName);
+  const mail = {
+    from: name ? { name, address: FROM } : FROM,
+    to,
+    subject,
+    html,
+    text,
+    ...(replyTo ? { replyTo } : {}),
+    ...(attachments?.length ? { attachments } : {})
+  };
   try {
-    const name = safeDisplayName(fromName);
-    await getTransporter().sendMail({
-      from: name ? { name, address: FROM } : FROM,
-      to,
-      subject,
-      html,
-      text,
-      ...(replyTo ? { replyTo } : {}),
-      ...(attachments?.length ? { attachments } : {})
-    });
+    if (ownCarries(urgent)) {
+      try {
+        await getOwnTransporter().sendMail({ ...mail, envelope: { from: OWN_SENDER, to } });
+        return { ok: true };
+      } catch (error) {
+        if (!neverReached(error) || !zohoPassword()) throw error;
+        console.error('[mail] our own server was not reached, Zoho sends', /** @type {any} */ (error)?.message ?? error);
+        if (!dev) void ownServerDown(error);
+      }
+    }
+    if (!zohoPassword()) {
+      getTransporter(); // logs the CRITICAL line once
+      return { ok: false, error: 'ZOHO not configured' };
+    }
+    await getTransporter().sendMail(mail);
     return { ok: true };
   } catch (error) {
     console.error(

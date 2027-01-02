@@ -31,9 +31,9 @@ describe('missionsFromBom', () => {
       line(9, { name: 'משלוח' }, 1.5)
     ]);
     expect(out).toEqual([
-      { id: '7', name: 'עיצוב', status: 'in-progress', hours: 10, hoursDone: 4, paid: false, sub: 'dana' },
-      { id: '8', name: 'הדפסה', status: 'done', hours: 2, hoursDone: 2, paid: false, sub: undefined },
-      { id: '9', name: 'משלוח', status: 'waiting', hours: 1.5, hoursDone: 0, paid: false, sub: undefined }
+      { id: '7', missionId: '7', name: 'עיצוב', status: 'in-progress', hours: 10, hoursDone: 4, paid: false, sub: 'dana' },
+      { id: '8', missionId: '8', name: 'הדפסה', status: 'done', hours: 2, hoursDone: 2, paid: false, sub: undefined },
+      { id: '9', missionId: '9', name: 'משלוח', status: 'waiting', hours: 1.5, hoursDone: 0, paid: false, sub: undefined }
     ]);
   });
 });

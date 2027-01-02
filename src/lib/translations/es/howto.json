@@ -65,7 +65,7 @@
     "offerings": {
       "q": "¿Cómo publico lo que ofrezco?",
       "a": "Tu oferta es la forma en que las rikmas y los clientes te encuentran.",
-      "s1": "Abre Mi oferta.",
+      "s1": "Abre Misiones.",
       "s2": "Añade un servicio, producto, conocimiento, equipo o tiempo que estés dispuesto a dar.",
       "s3": "Guarda. Tu oferta aparece en las páginas de descubrimiento y en las coincidencias.",
       "go": "A mi oferta"
@@ -173,7 +173,7 @@
       "a": "Los turnos sirven para una misión que necesita varias personas en varios horarios.",
       "s1": "En el cerebro de la rikma, abre Turnos y marca cuándo puedes.",
       "s2": "El cuadrante se arma con la disponibilidad de todos. Puedes cambiar un turno con otro miembro.",
-      "s3": "Todos tus turnos, de todas las rikmas, están en una sola lista en Mis turnos.",
+      "s3": "Todos tus turnos, de todas las rikmas, están en una sola lista en Mi mes.",
       "go": "A mis turnos"
     },
     "reportSale": {
@@ -277,7 +277,7 @@
     "opportunities": {
       "q": "¿Cómo guardo una oportunidad que encontré?",
       "a": "Tu buzón de oportunidades es privado: lo que pegaste y lo que encontró tu agente.",
-      "s1": "Abre Mis oportunidades.",
+      "s1": "Abre Oportunidades.",
       "s2": "Pega un enlace o un texto, o pide a tu agente que busque.",
       "s3": "Guarda lo que valga la pena y toca Me pongo cuando empieces a seguirlo. Deja aparte el resto.",
       "go": "A mis oportunidades"

@@ -510,7 +510,7 @@
   onpointerdown={takeOver}
   ontouchstart={takeOver}
   dir="ltr"
-  style="position:fixed; width:100vw; height:100dvh; overflow: auto; top:0; left:0;
+  style="position:fixed; width:calc(100vw - var(--nav-w)); height:100dvh; overflow: auto; top:0; left:var(--nav-left);
             max-width: 100vw; max-height:{isMobileOrTablet()
     ? 'calc(100dvh - 3rem)'
     : '100dvh'};"
@@ -828,10 +828,10 @@
     position: fixed;
     /* Clear of the page's own bottom-right furniture — the demand map's chip
        (`.map-fab`) and the accessibility button both anchor there, and the ⌘
-       button used to sit on top of them. Measured on a real heart: the chip's
-       top edge is 109px off the bottom, so this stack starts above it. */
-    bottom: 7.5rem;
-    right: 1rem;
+       button used to sit on top of them. They take the two bottom slots of the
+       rail (`--rail-*` in app.postcss), so this stack starts at the third. */
+    bottom: calc(var(--rail-bottom) + 2 * var(--rail-step));
+    right: calc(1rem + var(--nav-right));
     display: flex;
     flex-direction: column;
     align-items: center;

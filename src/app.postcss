@@ -663,16 +663,16 @@ ul {
     0 2px 8px rgba(71, 85, 105, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     inset 0 -1px 0 rgba(71, 85, 105, 0.1);
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgb(var(--neutral-300));
   background: linear-gradient(
     -72deg,
-    #f8fafc,
+    rgb(var(--neutral-50)),
     #ffffff 20%,
-    #f1f5f9 35%,
+    rgb(var(--neutral-100)) 35%,
     #ffffff 50%,
-    #e2e8f0 65%,
+    rgb(var(--neutral-200)) 65%,
     #ffffff 80%,
-    #f8fafc
+    rgb(var(--neutral-50))
   );
   transition: all 0.2s ease;
 }
@@ -1208,16 +1208,16 @@ ul {
     0 2px 8px rgba(71, 85, 105, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     inset 0 -1px 0 rgba(71, 85, 105, 0.1);
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgb(var(--neutral-300));
   background: linear-gradient(
     -72deg,
-    #e2e8f0,
+    rgb(var(--neutral-200)),
     #ffffff 20%,
-    #f1f5f9 35%,
+    rgb(var(--neutral-100)) 35%,
     #ffffff 50%,
-    #e2e8f0 65%,
+    rgb(var(--neutral-200)) 65%,
     #ffffff 80%,
-    #f8fafc
+    rgb(var(--neutral-50))
   );
 }
 
@@ -1234,11 +1234,11 @@ ul {
   background: linear-gradient(
     -72deg,
     #94a3b8,
-    #f8fafc 20%,
-    #cbd5e1 35%,
-    #f8fafc 50%,
+    rgb(var(--neutral-50)) 20%,
+    rgb(var(--neutral-300)) 35%,
+    rgb(var(--neutral-50)) 50%,
     #64748b 65%,
-    #f8fafc 80%,
+    rgb(var(--neutral-50)) 80%,
     #475569
   );
 }
@@ -1340,16 +1340,16 @@ ul {
     0 2px 8px rgba(71, 85, 105, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     inset 0 -1px 0 rgba(71, 85, 105, 0.1);
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgb(var(--neutral-300));
   background: linear-gradient(
     -72deg,
-    #f1f5f9,
+    rgb(var(--neutral-100)),
     #ffffff 20%,
-    #e2e8f0 25%,
+    rgb(var(--neutral-200)) 25%,
     #ffffff 30%,
     #64748b 40%,
     #94a3b8 50%,
-    #f1f5f9 65%,
+    rgb(var(--neutral-100)) 65%,
     #ffffff 80%,
     #475569
   );
@@ -1442,6 +1442,15 @@ button:focus:not(:focus-visible) {
 @media (min-width: 720px) {
 	
 } */
+
+/* The name of a thing, leading to the page of that thing. It keeps the look of the words
+   around it, and a quiet line says it can be pressed. Weak on purpose: a colour given to
+   the same link wins. */
+a:where(.name-link) {
+	color: inherit;
+	text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+	text-underline-offset: 0.22em;
+}
 
 /*card Buttons
    .btnb{
@@ -1646,6 +1655,22 @@ button:focus:not(:focus-visible) {
   --pink: #c8155f;
   --pink-l: #ff4d9e;
   --pink-d: rgba(200, 21, 95, 0.14);
+  /* For a script (a chart's colours): the build cannot see a pink there, and Business has none
+     (no-pink.cjs). Same for the two map layers. */
+  --hot-rgb: 255 0 146;
+  --map-wishes: #ec4899;
+  --map-projects: #ff0092;
+  /* the pages drawn in light ink on a dark ground (`night` in tailwind.config.cjs) */
+  --night-rgb: 44 56 74;
+  --night-ink-rgb: 255 255 255;
+  --night-ink-min: 0;
+  --night-wash-rgb: 255 255 255;
+  --night-line-rgb: 255 255 255;
+  --night-card-rgb: 255 255 255;
+  --night-well-rgb: 0 0 0;
+  --night-card-min: 0;
+  --night-on-rgb: 255 255 255;
+  --night-gold-rgb: var(--gold-rgb);
   --text: #ede5d8;
   --tm: #9a8f80;
   --td: #52493e;
@@ -1671,7 +1696,10 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Heebo', sans-serif;
+  /* By name, so a part of the page that sits under the element rules above (every `div` and
+     `span` gets a face of its own there) can ask for the body's face in the page's language. */
+  --body-font: 'Heebo', sans-serif;
+  font-family: var(--body-font);
   /* No `direction` here: it inherits from `<html dir>`, which the server
      stamps per locale (hooks.server.js `%dir%`, PLAN_LTR_LAYOUT §0). A hard
      `rtl` here laid every English form out right-to-left. */
@@ -1690,12 +1718,21 @@ body {
   padding-bottom: var(--foot-pad, 0px);
 }
 
+/* The page's own ground, found by the menu (SiteNav), goes on under it. What it adds in height it
+   takes back in margin, so nothing moves. All of it over the page's own rules: a `background:`
+   there puts the origin back, and a gradient would start again under the menu. */
+[data-under-menu] {
+  margin-bottom: calc(-1 * var(--foot-pad, 0px)) !important;
+  border-bottom: var(--foot-pad, 0px) solid transparent !important;
+  background-origin: border-box !important;
+}
+
 /* Chinese (zh): Heebo and Rubik carry no Han glyphs, so every character fell
    to whatever face the OS picks for the run — on some systems a Japanese one.
    Name the Simplified Chinese faces explicitly, after Heebo so digits and
    Latin words keep the site's own font. */
 html:lang(zh) body {
-  font-family: 'Heebo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+  --body-font: 'Heebo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
     'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
 }
 
@@ -1703,7 +1740,7 @@ html:lang(zh) body {
    words in the site's font; the Devanagari faces are the ones Android, Windows
    and Apple ship, then Noto from the font loader in app.html. */
 html:lang(hi) body {
-  font-family: 'Heebo', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN',
+  --body-font: 'Heebo', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN',
     'Mangal', sans-serif;
 }
 
@@ -1712,7 +1749,7 @@ html:lang(hi) body {
    Chinese face for the kanji and another one for the kana. Apple, Windows and
    Android each ship one of these, so nothing is downloaded. */
 html:lang(ja) body {
-  font-family: 'Heebo', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo',
+  --body-font: 'Heebo', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo',
     'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
 }
 
@@ -1960,27 +1997,42 @@ html.personal.dark {
 }
 
 /* --- BUSINESS · LIGHT ---------------------------------------------------- */
+/* Cream and white surfaces, slate ink, one blue. No pink anywhere: it put some people off,
+   and this theme is for them. */
 html.business {
+  /* The neutral end of every colour family and of the metal buttons below: cream by day,
+     steel by night. */
+  --neutral-50: 251 249 244;
+  --neutral-100: 247 244 236;
+  --neutral-200: 233 227 214;
+  --neutral-300: 211 202 184;
+  /* the same for "needs attention": sand by day, stone by night */
+  --sand-50: 252 246 230;
+  --sand-100: 245 234 203;
+  --sand-200: 233 216 168;
+  --sand-300: 222 203 150;
+  --sand-400: 199 154 58;
+
   /* the pair */
-  --gold-rgb: 248 250 252;
+  --gold-rgb: 251 249 244;
   --gold: rgb(var(--gold-rgb));
   --goldink-rgb: 30 58 138;
   --goldink: rgb(var(--goldink-rgb)); /* 10.2:1 on white */
   --barbi-pink-rgb: 29 78 216;
-  --barbi-pink: rgb(var(--barbi-pink-rgb)); /* 6.6:1 on white · --gold on it = 6.4:1 */
+  --barbi-pink: rgb(var(--barbi-pink-rgb)); /* 6.6:1 on white · --gold on it = 6.4:1, and it on the page = 5.9:1 */
 
   /* surfaces */
-  --pinki: #f1f5f9;
+  --pinki: #f7f4ec;
   --blue: #e0f2fe;
-  --naim: #f1f5f9;
-  --sturk: #f1f5f9;
-  --lpink: #e2e8f0;
-  --silver: #cbd5e1;
+  --naim: #f7f4ec;
+  --sturk: #f7f4ec;
+  --lpink: #e9e3d6;
+  --silver: #d3cab8;
   --background-without-opacity: rgb(255 255 255 / 0.92);
   --column-width: 42rem;
   --column-margin-top: 4rem;
 
-  /* ink & accents — all >=4.5:1 on white */
+  /* ink & accents — all >=4.5:1 on white and on the cream page */
   --lturk: #0369a1; /* 6.0:1 */
   --mturk: #0f766e; /* 5.6:1 */
   --mpink: #334155; /* 10.4:1 */
@@ -1988,7 +2040,7 @@ html.business {
   --stgold: #334155;
   --neww: #0e7490;
   --wow: #047857;
-  --wow2: #15803d;
+  --wow2: #166534;
   /* --wowt is not a free colour: its only call site is the Tile
      component's `wow` chip, which sets `bg-neww text-wowt`. It was
      #064e3b — a dark green ON the dark teal above it, 2.1:1 — because the
@@ -1997,35 +2049,54 @@ html.business {
      --wow it swaps to on hover. */
   --wowt: #ecfeff;
   --blueg: #2563eb;
-  --oranges: #b45309;
+  --oranges: #a1500a;
 
-  /* the gradient ramp — brushed steel, kept pale so `text-barbi` on it is
-     5.1:1 at the ramp's darkest stop */
-  --gra: #e8edf3;
-  --grb: #f8fafc;
-  --grc: #dde3ea;
-  --grd: #f1f5f9;
-  --gre: #e8edf3;
-  /* see --ramp-ink in :root — dark in both modes, because the steel ramp is
-     pale in both modes. 15.6:1 on #e8edf3. */
+  /* the gradient ramp — paper, kept pale so `text-barbi` on it is 5.0:1 at
+     the ramp's darkest stop */
+  --gra: #eee9dd;
+  --grb: #fbf9f4;
+  --grc: #e4ddcd;
+  --grd: #f7f4ec;
+  --gre: #eee9dd;
+  /* see --ramp-ink in :root — dark in both modes, because the ramp is pale in
+     both modes. 14.7:1 on #eee9dd. */
   --ramp-ink: #0f172a;
-  --graa: #e8edf3;
+  --graa: #eee9dd;
   --grbb: #1e293b;
 
   /* the /deals design-system scalars — --bg and --text flip together, so any
      component pairing them stays consistent */
-  --bg: #eef2f7;
+  --bg: #f4f1ea;
   --s1: #ffffff;
-  --s2: #f8fafc;
-  --s3: #f1f5f9;
-  --s4: #e2e8f0;
-  --text: #0f172a; /* 17.4:1 on white */
-  --tm: #475569; /* 7.4:1 on white */
-  --td: #94a3b8;
-  --border: rgb(15 23 42 / 0.12);
+  --s2: #fbf9f4;
+  --s3: #f7f4ec;
+  --s4: #e9e3d6;
+  --text: #0f172a; /* 17.9:1 on white, 15.8:1 on --bg */
+  --tm: #475569; /* 7.6:1 on white, 6.7:1 on --bg */
+  --td: #5f6d82; /* 5.2:1 on white, 4.6:1 on --bg */
+  --border: #ddd6c6;
   --border-g: rgb(29 78 216 / 0.28);
   --pink: #1d4ed8;
-  --pink-l: #3b82f6;
+  --pink-l: #2563eb;
+  --litt-font: 'Heebo'; /* `font-litt`, the ornamental serif of Personal */
+  --hot-rgb: 29 78 216;
+  --map-wishes: #0e7490;
+  --map-projects: #1e3a8a;
+  /* Pinks that a script writes with the pink itself as the fallback. */
+  --no-pink-80037e: 71 85 105; /* lev: who has not answered yet */
+  --no-pink-e11d74: 51 65 85; /* the first slice of a split, beside a blue one */
+  --no-pink-1a0010: 10 16 28; /* a deal's avatar, and its letter */
+  --no-pink-ff6fa8: 147 197 253;
+  /* and the dark-ground pages stand on the cream too; faint ink at 0.72 is 6.9:1 there */
+  --night-rgb: 244 241 234;
+  --night-ink-rgb: 15 23 42;
+  --night-ink-min: 0.72;
+  --night-wash-rgb: 110 92 58;
+  --night-line-rgb: 221 214 198;
+  --night-card-min: 1;
+  --night-well-rgb: 255 255 255;
+  --night-on-rgb: 29 78 216;
+  --night-gold-rgb: 30 58 138;
   --gold-l: #1e40af;
   --gold-ll: #dbeafe;
   --gold-d: rgb(29 78 216 / 0.12);
@@ -2033,35 +2104,51 @@ html.business {
   --success: #047857;
 
   /* shadcn tokens */
-  --background: #f8fafc;
+  --background: #f4f1ea;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
   --primary: #1d4ed8;
-  --primary-foreground: #f8fafc;
-  --secondary: #e2e8f0;
+  --primary-foreground: #fbf9f4;
+  --secondary: #e9e3d6;
   --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --muted: #f7f4ec;
   --muted-foreground: #475569;
-  --accent: #e0e7ff;
+  --accent: #e2ebfe;
   --accent-foreground: #1e3a8a;
   --destructive: #b91c1c; /* 6.2:1 on white */
-  --input: #cbd5e1;
+  --input: #d3cab8;
   --ring: #1d4ed8;
-  --sidebar: #f1f5f9;
+  --sidebar: #f7f4ec;
   --sidebar-foreground: #0f172a;
   --sidebar-primary: #1d4ed8;
-  --sidebar-primary-foreground: #f8fafc;
-  --sidebar-accent: #e2e8f0;
+  --sidebar-primary-foreground: #fbf9f4;
+  --sidebar-accent: #e9e3d6;
   --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: rgb(15 23 42 / 0.12);
+  --sidebar-border: #ddd6c6;
   --sidebar-ring: #1d4ed8;
 }
 
 /* --- BUSINESS · DARK ----------------------------------------------------- */
 html.business.dark {
+  --neutral-50: 248 250 252;
+  --neutral-100: 241 245 249;
+  --neutral-200: 226 232 240;
+  --neutral-300: 203 213 225;
+  --sand-50: 250 250 249;
+  --sand-100: 245 245 244;
+  --sand-200: 231 229 228;
+  --sand-300: 214 211 209;
+  --sand-400: 168 162 158;
+  --gra: #e8edf3;
+  --grb: #f8fafc;
+  --grc: #dde3ea;
+  --grd: #f1f5f9;
+  --gre: #e8edf3;
+  --graa: #e8edf3;
+
   /* --gold stays on the light side (see the contract above); it is only
      dimmed so it does not glare. --barbi-pink is the compromise token: at
      #2563eb it holds 4.8:1 against --gold for `bg-barbi text-gold`, and the
@@ -2084,7 +2171,7 @@ html.business.dark {
 
   --lturk: #7dd3fc;
   --mturk: #5eead4;
-  --mpink: #cbd5e1;
+  --mpink: #3b82f6; /* the far end of the blue buttons: white on it is 3.7:1, and it is 5:1 on the page */
   --blu: #93c5fd;
   --stgold: #cbd5e1;
   --neww: #67e8f9;
@@ -2105,11 +2192,21 @@ html.business.dark {
   --s4: #2a3c5e;
   --text: #e8eef7;
   --tm: #a3b3c9;
-  --td: #64748b;
+  --td: #8091ab; /* 4.3:1 on the lighter cards */
   --border: rgb(255 255 255 / 0.12);
   --border-g: rgb(96 165 250 / 0.30);
   --pink: #2563eb;
-  --pink-l: #60a5fa;
+  --pink-l: #3b82f6; /* 4.7:1 on --s1, and white on it in the buttons */
+  --hot-rgb: 59 130 246;
+  --night-rgb: 44 56 74;
+  --night-ink-rgb: 255 255 255;
+  --night-ink-min: 0;
+  --night-wash-rgb: 255 255 255;
+  --night-line-rgb: 255 255 255;
+  --night-card-min: 0;
+  --night-well-rgb: 0 0 0;
+  --night-on-rgb: 255 255 255;
+  --night-gold-rgb: var(--gold-rgb);
   --gold-l: #93c5fd;
   --gold-ll: #dbeafe;
   --gold-d: rgb(96 165 250 / 0.16);
@@ -2192,13 +2289,13 @@ html.personal.dark {
 html.business {
   --surface-rgb: 255 255 255;
   --surface: rgb(var(--surface-rgb));
-  --surface-2-rgb: 241 245 249;
+  --surface-2-rgb: 247 244 236;
   --surface-2: rgb(var(--surface-2-rgb));
   --surface-ink-rgb: 15 23 42;
-  --surface-ink: rgb(var(--surface-ink-rgb)); /* 17.4:1 */
+  --surface-ink: rgb(var(--surface-ink-rgb)); /* 17.9:1 */
   --surface-muted-rgb: 71 85 105;
-  --surface-muted: rgb(var(--surface-muted-rgb)); /* 7.4:1 */
-  --surface-line: rgb(15 23 42 / 0.12);
+  --surface-muted: rgb(var(--surface-muted-rgb)); /* 7.6:1, 6.9:1 on --surface-2 */
+  --surface-line: #ddd6c6;
   --surface-accent: var(--barbi-pink);
 }
 html.business.dark {
@@ -2480,17 +2577,18 @@ html.business.dark {
    structure, so existing `bg-x-100 text-x-700` pairings keep their contrast
    relationship — the light end turns neutral (less colour noise) while the
    strong end keeps a deliberate accent (more contrast).
-     pink/fuchsia/rose  light -> slate surfaces, strong -> brand blue
+     pink/fuchsia/rose  light -> cream surfaces, strong -> brand blue
      purple/violet      fully neutral; they were decoration only
-     amber/yellow       neutral backgrounds, but the ink stays amber so
+     amber/yellow       sand backgrounds, and the ink stays amber so
                         "needs attention" still reads as such, just darker.
    One ramp serves both light and dark: components already pick the right
    shade per mode via their own `dark:` variants, so inverting here would
-   fight them. */
+   fight them. Only the neutral end changes its temperature (--neutral-*,
+   --sand-* in the theme blocks above): cream by day, steel by night. */
 html.business {
-  --c-pink-50: 248 250 252;
-  --c-pink-100: 241 245 249;
-  --c-pink-200: 226 232 240;
+  --c-pink-50: var(--neutral-50);
+  --c-pink-100: var(--neutral-100);
+  --c-pink-200: var(--neutral-200);
   --c-pink-300: 191 219 254;
   --c-pink-400: 96 165 250;
   --c-pink-500: 37 99 235;
@@ -2500,9 +2598,9 @@ html.business {
   --c-pink-900: 23 37 84;
   --c-pink-950: 15 23 42;
 
-  --c-fuchsia-50: 248 250 252;
-  --c-fuchsia-100: 241 245 249;
-  --c-fuchsia-200: 226 232 240;
+  --c-fuchsia-50: var(--neutral-50);
+  --c-fuchsia-100: var(--neutral-100);
+  --c-fuchsia-200: var(--neutral-200);
   --c-fuchsia-300: 191 219 254;
   --c-fuchsia-400: 96 165 250;
   --c-fuchsia-500: 37 99 235;
@@ -2512,9 +2610,9 @@ html.business {
   --c-fuchsia-900: 23 37 84;
   --c-fuchsia-950: 15 23 42;
 
-  --c-rose-50: 248 250 252;
-  --c-rose-100: 241 245 249;
-  --c-rose-200: 226 232 240;
+  --c-rose-50: var(--neutral-50);
+  --c-rose-100: var(--neutral-100);
+  --c-rose-200: var(--neutral-200);
   --c-rose-300: 191 219 254;
   --c-rose-400: 96 165 250;
   --c-rose-500: 37 99 235;
@@ -2524,10 +2622,10 @@ html.business {
   --c-rose-900: 23 37 84;
   --c-rose-950: 15 23 42;
 
-  --c-purple-50: 248 250 252;
-  --c-purple-100: 241 245 249;
-  --c-purple-200: 226 232 240;
-  --c-purple-300: 203 213 225;
+  --c-purple-50: var(--neutral-50);
+  --c-purple-100: var(--neutral-100);
+  --c-purple-200: var(--neutral-200);
+  --c-purple-300: var(--neutral-300);
   --c-purple-400: 148 163 184;
   --c-purple-500: 100 116 139;
   --c-purple-600: 71 85 105;
@@ -2536,10 +2634,10 @@ html.business {
   --c-purple-900: 15 23 42;
   --c-purple-950: 2 6 23;
 
-  --c-violet-50: 248 250 252;
-  --c-violet-100: 241 245 249;
-  --c-violet-200: 226 232 240;
-  --c-violet-300: 203 213 225;
+  --c-violet-50: var(--neutral-50);
+  --c-violet-100: var(--neutral-100);
+  --c-violet-200: var(--neutral-200);
+  --c-violet-300: var(--neutral-300);
   --c-violet-400: 148 163 184;
   --c-violet-500: 100 116 139;
   --c-violet-600: 71 85 105;
@@ -2548,11 +2646,11 @@ html.business {
   --c-violet-900: 15 23 42;
   --c-violet-950: 2 6 23;
 
-  --c-amber-50: 250 250 249;
-  --c-amber-100: 245 245 244;
-  --c-amber-200: 231 229 228;
-  --c-amber-300: 214 211 209;
-  --c-amber-400: 168 162 158;
+  --c-amber-50: var(--sand-50);
+  --c-amber-100: var(--sand-100);
+  --c-amber-200: var(--sand-200);
+  --c-amber-300: var(--sand-300);
+  --c-amber-400: var(--sand-400);
   --c-amber-500: 180 83 9;
   --c-amber-600: 161 80 10;
   --c-amber-700: 146 64 14;
@@ -2560,11 +2658,11 @@ html.business {
   --c-amber-900: 99 48 13;
   --c-amber-950: 69 26 3;
 
-  --c-yellow-50: 250 250 249;
-  --c-yellow-100: 245 245 244;
-  --c-yellow-200: 231 229 228;
-  --c-yellow-300: 214 211 209;
-  --c-yellow-400: 168 162 158;
+  --c-yellow-50: var(--sand-50);
+  --c-yellow-100: var(--sand-100);
+  --c-yellow-200: var(--sand-200);
+  --c-yellow-300: var(--sand-300);
+  --c-yellow-400: var(--sand-400);
   --c-yellow-500: 180 83 9;
   --c-yellow-600: 161 80 10;
   --c-yellow-700: 146 64 14;
@@ -2579,6 +2677,24 @@ html.business {
 html.business body {
   background: var(--bg);
   color: var(--text);
+}
+/* The page's two corner glows are gold and pink. */
+html.business body::before {
+  background: none;
+}
+/* One clear face. The element rules at the top of this file hand every `h1`, `button`, `p` and
+   `span` a decorative face of its own; Business reads in the body's. Written at the weight of an
+   element rule, so a face that a component asks for by class still wins. First comes the heart of
+   the name 1💗1: the emoji is pink on every device, and ours takes the colour of the words
+   (scripts/gen-heart-font.mjs). */
+@font-face {
+  font-family: 'Heart';
+  src: url('/fonts/heart.ttf') format('truetype');
+  unicode-range: U+1F497;
+}
+:where(html.business)
+  :is(h1, h2, h3, h4, h5, h6, button, label, input, textarea, select, p, div, span) {
+  font-family: 'Heart', var(--body-font);
 }
 html.business .animate-shine,
 html.business .animate-gradientx,
@@ -2634,9 +2750,36 @@ html.business .boxleft {
    footer; the step is one widget plus a gap, so a widget one slot up never
    overlaps the one below it. */
 :root {
+  /* How much of the start side the menu's column takes: nothing, until there is one (below). */
+  --nav-w: 0px;
+  /* The same by physical side, for the screens that are laid out in `dir="ltr"`. */
+  --nav-left: 0px;
+  --nav-right: 0px;
+  /* The menu's height with its row of rooms, and without it (SiteNav.svelte). */
+  --dock-h: 124px;
+  --dock-low: 77px;
+  /* How much of the bottom the menu takes: `--foot-h` at its tallest, `--foot-now` at this
+     moment, its row of rooms being away or not. Nothing, on a page without it. */
+  --foot-now: var(--foot-h, 0px);
   --rail-inset: 0.75rem;
-  --rail-bottom: 5rem;
+  --rail-bottom: max(5rem, calc(var(--foot-now) + 0.5rem));
   --rail-step: 3.5rem;
+}
+
+html.business {
+  --dock-h: 114px;
+  --dock-low: 68px;
+}
+/* Known from the markup alone until the menu has measured the page, so what floats above it is
+   in its place from the first paint. */
+:root:has(.site-nav) {
+  --foot-h: var(--dock-h);
+}
+:root:has(.site-nav .bare) {
+  --foot-h: var(--dock-low);
+}
+:root:has(.site-nav .small) {
+  --foot-h: 3.25rem;
 }
 
 @media (min-width: 640px) {
@@ -2649,7 +2792,35 @@ html.business .boxleft {
    sets this class while mounted), so the rail starts above that row instead. */
 @media (max-width: 639px) {
   :root.has-cta-bar {
-    --rail-bottom: 8rem;
+    --rail-bottom: calc(var(--foot-h, 3.5rem) + 4.5rem);
+  }
+}
+
+/* On a wide screen a member's menu is a column at the start side (SideColumn.svelte), and the
+   page starts beside it. Known from the markup alone, so the server's first paint is already
+   right. Whatever is pinned to the start edge or is as wide as the window subtracts `--nav-w`. */
+@media (min-width: 1280px) {
+  :root:has(.site-nav .nav-column) {
+    --foot-h: 0px;
+  }
+  :root:has(.nav-column) {
+    --nav-w: 244px;
+    --rail-inset: calc(var(--nav-w) + 0.75rem);
+  }
+  :root[dir='ltr']:has(.nav-column) {
+    --nav-left: var(--nav-w);
+  }
+  :root[dir='rtl']:has(.nav-column) {
+    --nav-right: var(--nav-w);
+  }
+  :root:has(.nav-column) body {
+    margin-inline-start: var(--nav-w);
+  }
+  :root:has(.nav-column) .w-screen {
+    width: calc(100vw - var(--nav-w));
+  }
+  :root:has(.nav-column) .min-w-screen {
+    min-width: calc(100vw - var(--nav-w));
   }
 }
 

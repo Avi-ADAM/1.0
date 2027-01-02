@@ -96,6 +96,7 @@
   "proEmpty": "Aucune mission n’a encore de minuteur.",
   "proNoMatch": "Aucune mission ne correspond à ce filtre.",
   "proHours": "{{done}} h",
+  "month": "Ce mois-ci : {{hours}} h",
   "proHoursOf": "{{done}} sur {{target}} h",
   "proProgressLabel": "Avancement par rapport aux heures attribuées",
   "proStart": "Démarrer",

@@ -142,9 +142,9 @@
       },
       chips('missions', $t('lev.hevel.doneMissions'), '#7c3aed', '🛠️', doneMissions.map((name) => ({ name }))),
       catalogOrb('skills', $t('lev.hevel.skills'), '#16a34a', '🧠', user.skills?.data, 'skillName'),
-      catalogOrb('roles', $t('lev.hevel.roles'), '#db2777', '🎭', user.tafkidims?.data, 'roleDescription'),
+      catalogOrb('roles', $t('lev.hevel.roles'), 'rgb(var(--c-pink-600))', '🎭', user.tafkidims?.data, 'roleDescription'),
       chips('resources', $t('lev.hevel.resources'), '#8a9a0b', '🧰', (user.sps?.data ?? []).map((s) => ({ name: vocabName(s.attributes.name, $lang) }))),
-      catalogOrb('values', $t('lev.hevel.values'), '#c026d3', '💛', user.vallues?.data, 'valueName'),
+      catalogOrb('values', $t('lev.hevel.values'), 'rgb(var(--c-fuchsia-600))', '💛', user.vallues?.data, 'valueName'),
       catalogOrb('workways', $t('lev.hevel.waysOfCreation'), '#0d9488', '🌿', user.work_ways?.data, 'workWayName')
     ].filter((o) => o.items.length > 0 || o.hidden > 0);
   });
@@ -194,7 +194,7 @@
 <svelte:head>
   <title>{$t('common.misc.userProfileTitle', { name: user ? $nameOf(user) : $t('common.misc.profile') })}</title>
 </svelte:head>
-<svelte:window bind:innerWidth={vw} bind:innerHeight={vh} />
+<svelte:window bind:innerHeight={vh} />
 
 <!-- ── what each circle holds ─────────────────────────────────────────────── -->
 {#snippet chipsOrb(orb)}
@@ -264,7 +264,7 @@
       <p>{$t('lev.hevel.notFound')}</p>
     </div>
   {:else}
-    <div class="u-field" class:ready={vw > 0} style:height={ring ? `${ring.fieldHeight}px` : null}>
+    <div class="u-field" bind:clientWidth={vw} class:ready={vw > 0} style:height={ring ? `${ring.fieldHeight}px` : null}>
       <!-- The photo: name and bio on a fade across its lower part, links on its rim. -->
       <div
         class="u-center"
@@ -646,7 +646,7 @@
   .share-fab {
     position: fixed;
     top: 120px;
-    inset-inline-start: 0.75rem;
+    inset-inline-start: calc(0.75rem + var(--nav-w));
     z-index: 20;
     background: rgba(255, 255, 255, 0.92);
     border-radius: 9999px;

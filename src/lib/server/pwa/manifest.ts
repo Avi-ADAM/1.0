@@ -17,13 +17,13 @@ import {
 } from '$lib/pwa/registry.js';
 
 type Json = Record<string, any>;
-const files = import.meta.glob<Json>('/src/lib/translations/*/{common,home,pwa}.json', {
+const files = import.meta.glob<Json>('/src/lib/translations/*/{home,nav,pwa}.json', {
   eager: true,
   import: 'default'
 });
 
 /** A string out of the locale's JSON. Throws: a manifest with a blank label is a bug, not a fallback. */
-function text(lang: Locale, ns: 'common' | 'home' | 'pwa', key: string): string {
+function text(lang: Locale, ns: 'home' | 'nav' | 'pwa', key: string): string {
   const value = key
     .split('.')
     .reduce<any>((o, k) => o?.[k], files[`/src/lib/translations/${lang}/${ns}.json`]);
@@ -72,7 +72,7 @@ export function buildManifest(lang: Locale) {
       png('/brand/icon-maskable-512.png', 512, 'maskable')
     ],
     shortcuts: SHORTCUTS.map((s) => ({
-      name: text(lang, 'common', s.label),
+      name: text(lang, 'nav', s.label),
       description: text(lang, 'pwa', `shortcuts.${s.key}`),
       url: `${s.path}?source=pwa`,
       icons: SHORTCUT_ICON_SIZES.map((size) => png(shortcutIconPath(s.key, size), size))

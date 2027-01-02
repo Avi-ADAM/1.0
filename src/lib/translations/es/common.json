@@ -226,16 +226,16 @@
     "all": "Todas las conversaciones de la rikma"
   },
   "forumPage": {
-    "title": "Elige un foro de la lista",
-    "body": "Abre una conversación existente, búscala por proyecto o comparte un enlace directo al foro.",
+    "title": "Elige una conversación de la lista",
+    "body": "Abre una conversación existente, búscala por rikma o comparte un enlace directo a ella.",
     "hint": "En escritorio el hilo se abre aquí; en móvil la lista deja paso a la conversación."
   },
   "forumLayout": {
-    "title": "Foros",
+    "title": "Conversaciones",
     "subtitle": "Todas tus conversaciones relevantes en un mismo lugar",
-    "search": "Buscar por título, proyecto o mensaje",
-    "blocked": "No tienes permiso para ver ese foro.",
-    "loadError": "No pudimos cargar tus foros ahora mismo."
+    "search": "Buscar por título, rikma o mensaje",
+    "blocked": "No tienes permiso para ver esa conversación.",
+    "loadError": "No pudimos cargar tus conversaciones ahora mismo."
   },
   "forumThread": {
     "back": "Volver a la lista",
